@@ -1,0 +1,2771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>M2DE Beta v1.0 - Peak Free Game Design</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f4f4f4;
+      --text: #111111;
+      --muted: #555555;
+      --border: #cccccc;
+      --accent: #0055cc;
+      --btn-bg: #eeeeee;
+      --error: #b00020;
+      --ok: #1b6e2d;
+      --code-bg: #fafafa;
+      --syn-tag: #800000;
+      --syn-attr: #c0392b;
+      --syn-str: #0451a5;
+      --syn-kw: #af00db;
+      --syn-cmt: #008000;
+      --syn-prop: #001080;
+    }
+
+    body.dark {
+      --bg: #14161a;
+      --surface: #1e2128;
+      --text: #e8eaed;
+      --muted: #9aa0a6;
+      --border: #383d47;
+      --accent: #66a3ff;
+      --btn-bg: #2a2e38;
+      --error: #ff6b81;
+      --ok: #5cd67d;
+      --code-bg: #1e1e1e;
+      --syn-tag: #569cd6;
+      --syn-attr: #9cdcfe;
+      --syn-str: #ce9178;
+      --syn-kw: #c586c0;
+      --syn-cmt: #6a9955;
+      --syn-prop: #9cdcfe;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 16px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      background-color: var(--bg);
+      color: var(--text);
+    }
+
+    header, main, footer {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+
+    main {
+      flex: 1;
+      padding: 18px 0;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .version-tag {
+      font-size: 11px;
+      font-weight: normal;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 1px 5px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    nav a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover,
+    nav a.active {
+      text-decoration: underline;
+    }
+
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .status-bar a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .status-bar a:hover {
+      text-decoration: underline;
+    }
+
+    .avatar-sm {
+      width: 24px;
+      height: 24px;
+      border: 1px solid var(--border);
+      vertical-align: middle;
+      object-fit: cover;
+    }
+
+    .avatar-lg {
+      width: 72px;
+      height: 72px;
+      border: 1px solid var(--border);
+      object-fit: cover;
+    }
+
+    button {
+      padding: 6px 12px;
+      min-height: 32px;
+      font-size: 13px;
+      background-color: var(--btn-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    button:hover {
+      border-color: var(--accent);
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .hero-text {
+      flex: 1 1 300px;
+    }
+
+    .hero-image {
+      flex: 0 0 auto;
+    }
+
+    .projects {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .project-card {
+      flex: 1 1 240px;
+      max-width: 280px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      padding: 12px;
+    }
+
+    .asset-thumb {
+      width: 100%;
+      height: 110px;
+      object-fit: contain;
+      border: 1px solid var(--border);
+      background-color: #ffffff;
+      margin-bottom: 8px;
+      padding: 6px;
+    }
+
+    .project-thumb {
+      width: 100%;
+      height: 140px;
+      border: 1px solid var(--border);
+      background-color: #ffffff;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .project-creator {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 6px 0 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .card-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin: 14px 0;
+    }
+
+    .choice-card {
+      flex: 1 1 240px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      padding: 14px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding: 8px 10px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .quick-edit-bar,
+    .ai-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding: 8px 10px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .ai-bar input[type="text"] {
+      flex: 1 1 220px;
+    }
+
+    .tips-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+
+    .tips-box ol {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+
+    /* Resizable Workspace */
+    .editor-grid {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: stretch;
+      gap: 0;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      padding: 10px;
+      overflow-x: auto;
+    }
+
+    .editor-preview {
+      flex: 1 1 380px;
+      min-width: 240px;
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      padding: 10px;
+    }
+
+    .split-handle {
+      flex: 0 0 10px;
+      cursor: col-resize;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .split-handle::after {
+      content: "";
+      width: 2px;
+      height: 40px;
+      background-color: var(--border);
+    }
+
+    .split-handle:hover::after {
+      background-color: var(--accent);
+    }
+
+    .editor-inspector {
+      flex: 1 1 360px;
+      min-width: 260px;
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      padding: 10px;
+    }
+
+    .editor-toolbox {
+      flex: 0 0 175px;
+      margin-left: 10px;
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      padding: 10px;
+      max-height: 700px;
+      overflow-y: auto;
+    }
+
+    .editor-toolbox button {
+      display: block;
+      width: 100%;
+      margin-bottom: 5px;
+      text-align: left;
+      font-size: 13px;
+    }
+
+    /* VS Code-style syntax highlighted editor */
+    .code-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 8px 0 4px;
+    }
+
+    .err-badge {
+      display: inline-block;
+      padding: 1px 6px;
+      font-size: 12px;
+      font-weight: bold;
+      color: #ffffff;
+      background-color: var(--error);
+      border-radius: 3px;
+    }
+
+    .code-wrap {
+      position: relative;
+      height: 135px;
+      min-height: 100px;
+      resize: vertical;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background-color: var(--code-bg);
+    }
+
+    .code-wrap.has-error {
+      border-color: var(--error);
+    }
+
+    .code-highlight,
+    .code-input {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 8px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 13px;
+      line-height: 1.45;
+      tab-size: 2;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      overflow: auto;
+      border: 0;
+    }
+
+    .code-highlight {
+      pointer-events: none;
+      color: var(--text);
+      z-index: 1;
+    }
+
+    .code-input {
+      z-index: 2;
+      background: transparent;
+      color: transparent;
+      caret-color: var(--text);
+      resize: none;
+      outline: none;
+    }
+
+    .syn-tag { color: var(--syn-tag); }
+    .syn-attr { color: var(--syn-attr); }
+    .syn-str { color: var(--syn-str); }
+    .syn-kw { color: var(--syn-kw); font-weight: bold; }
+    .syn-cmt { color: var(--syn-cmt); font-style: italic; }
+    .syn-prop { color: var(--syn-prop); }
+
+    .preview-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .preview-header-row h2 {
+      margin: 0;
+    }
+
+    .preview-stage {
+      width: 100%;
+      overflow-x: auto;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      padding: 4px;
+    }
+
+    .preview-resize-wrap {
+      resize: both;
+      overflow: hidden;
+      min-width: 240px;
+      min-height: 260px;
+      width: 100%;
+      height: 380px;
+      max-width: 100%;
+      margin: 0 auto;
+      border: 1px solid var(--border);
+      background-color: #ffffff;
+    }
+
+    .preview-resize-wrap.full {
+      height: 540px;
+    }
+
+    .preview-frame {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .dev-console {
+      margin-top: 10px;
+      border: 1px solid var(--border);
+      background-color: var(--code-bg);
+      padding: 8px 10px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 12px;
+      max-height: 150px;
+      overflow-y: auto;
+    }
+
+    textarea, input[type="text"], input[type="password"], select {
+      width: 100%;
+      padding: 7px;
+      font-family: monospace;
+      font-size: 13px;
+      background-color: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .inline-input {
+      width: auto;
+      min-width: 160px;
+      max-width: 100%;
+    }
+
+    .hint {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .status-error {
+      color: var(--error);
+      font-weight: bold;
+    }
+
+    .status-ok {
+      color: var(--ok);
+    }
+
+    .forum-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .forum-topic {
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .forum-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .forum-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .forum-replies {
+      margin-top: 10px;
+      padding-left: 12px;
+      border-left: 2px solid var(--border);
+    }
+
+    .avatar-picker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 8px 0;
+    }
+
+    .avatar-option {
+      padding: 3px;
+      border: 2px solid var(--border);
+      background: var(--bg);
+      cursor: pointer;
+    }
+
+    .avatar-option.selected {
+      border-color: var(--accent);
+    }
+
+    .saved-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      padding: 10px;
+      margin-bottom: 8px;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px;
+      text-align: left;
+    }
+
+    th {
+      background-color: var(--surface);
+    }
+
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 0 24px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    footer a {
+      margin-right: 14px;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 860px) {
+      body {
+        padding: 0 12px;
+      }
+
+      .editor-grid {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .split-handle {
+        display: none;
+      }
+
+      .editor-preview,
+      .editor-inspector,
+      .editor-toolbox {
+        width: 100%;
+        flex: 1 1 auto;
+        min-width: 0;
+        margin-left: 0;
+      }
+
+      .editor-toolbox {
+        max-height: 280px;
+      }
+
+      .inline-input {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .project-card {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">M2DE <span class="version-tag">Beta v1.0</span></div>
+    <nav>
+      <a href="#home" data-view="home" class="active">Home</a>
+      <a href="#create" data-view="create">Create</a>
+      <a href="#assets" data-view="assets">Assets</a>
+      <a href="#forum" data-view="forum">Forum</a>
+      <a href="#profile" data-view="profile">Profile</a>
+    </nav>
+    <div class="status-bar">
+      <span>Status: Free</span>
+      <span>Server: Saigon, Vietnam</span>
+      <span>
+        <img id="header-avatar" class="avatar-sm" alt="Avatar" src="">
+        <a href="#profile" data-view="profile" id="header-account">Mk59.</a>
+      </span>
+      <button type="button" id="btn-theme">Dark Mode</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME VIEW -->
+    <section id="view-home">
+      <div class="hero">
+        <div class="hero-text">
+          <h1>Peak Free Game Design</h1>
+          <p>
+            This project make by Mk59. and open source, free and no limit.
+            You can add your AI API or using our AI assist.
+          </p>
+          <p>
+            <button type="button" class="btn-primary" id="btn-try">Try</button>
+            <button type="button" id="btn-learn">Learn</button>
+          </p>
+        </div>
+        <div class="hero-image">
+          <img
+            src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Crect width='240' height='240' fill='%23dddddd' stroke='%23888888'/%3E%3Ctext x='50%25' y='45%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='15' fill='%23222222'%3E676767.png%3C/text%3E%3Ctext x='50%25' y='58%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='12' fill='%23555555'%3EFeatured Image%3C/text%3E%3C/svg%3E"
+            alt="Featured project image"
+            width="240"
+            height="240"
+          >
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <div class="choice-card">
+          <h3>1. Build</h3>
+          <p>Start with a Blank Page, Template, or Starter Kit. Edit HTML, CSS, and JavaScript or use Quick Edit.</p>
+          <button type="button" id="btn-home-blank">New Blank Page</button>
+        </div>
+        <div class="choice-card">
+          <h3>2. Test</h3>
+          <p>See live updates in Preview Mode, upload your own images, and test desktop/tablet/mobile widths.</p>
+          <button type="button" id="btn-home-template">Open Template</button>
+        </div>
+        <div class="choice-card">
+          <h3>3. Export &amp; Share</h3>
+          <p>Download your finished page as a standalone .html file or publish it below to Relatest Project.</p>
+          <button type="button" id="btn-home-forum">Visit Forum</button>
+        </div>
+      </div>
+
+      <div id="published-section" hidden>
+        <h2><i>Relatest Project</i></h2>
+        <div class="projects" id="published-projects-list"></div>
+      </div>
+    </section>
+
+    <!-- CREATE VIEW -->
+    <section id="view-create" hidden>
+      <div id="create-setup">
+        <h1>Create</h1>
+        <p class="hint">Free to build, test, and export .html. Pick a starting mode:</p>
+        <p id="resume-current-wrap" hidden>
+          <button type="button" id="btn-back-current-editor">Back to Current Editor</button>
+        </p>
+
+        <div class="card-grid">
+          <div class="choice-card">
+            <h2>Blank Page</h2>
+            <p>Empty HTML, CSS, and JavaScript workspace.</p>
+            <button type="button" class="btn-primary" id="btn-start-blank">Start Blank Page</button>
+          </div>
+          <div class="choice-card">
+            <h2>Template</h2>
+            <p>M2DE starter template with image, border, and click action.</p>
+            <button type="button" class="btn-primary" id="btn-start-template">Use Template</button>
+          </div>
+        </div>
+
+        <h2>Starter Kits</h2>
+        <div class="card-grid">
+          <div class="choice-card">
+            <h3>Mini Clicker Game</h3>
+            <p>Click counter and reset button ready to edit.</p>
+            <button type="button" class="kit-btn" data-kit="game">Load Game</button>
+          </div>
+          <div class="choice-card">
+            <h3>Profile Card</h3>
+            <p>Simple bio card with image and message button.</p>
+            <button type="button" class="kit-btn" data-kit="portfolio">Load Card</button>
+          </div>
+          <div class="choice-card">
+            <h3>Info Page</h3>
+            <p>Title, feature list, and action button.</p>
+            <button type="button" class="kit-btn" data-kit="landing">Load Page</button>
+          </div>
+        </div>
+
+        <div id="setup-saved-wrap" hidden>
+          <h2>Saved in Browser</h2>
+          <div id="setup-saved-list"></div>
+        </div>
+      </div>
+
+      <div id="create-workspace" hidden>
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <label for="project-name"><strong>Project:</strong></label>
+            <input type="text" id="project-name" class="inline-input" value="my-m2de-page">
+            <button type="button" id="btn-change-mode">New / Switch Mode</button>
+            <button type="button" id="btn-import-trigger">Import .html</button>
+            <input type="file" id="file-import-html" accept=".html,.htm" hidden>
+            <button type="button" id="btn-upload-img-trigger">Upload Image</button>
+            <input type="file" id="file-upload-img" accept="image/*" hidden>
+          </div>
+          <div class="toolbar-group">
+            <label><input type="checkbox" id="chk-autorun" checked> Auto-Run</label>
+            <button type="button" id="btn-toggle-preview">Preview Mode</button>
+            <button type="button" id="btn-copy-code">Copy HTML</button>
+            <button type="button" id="btn-save-project">Save (Local)</button>
+            <button type="button" id="btn-publish-project">Publish to Home</button>
+            <button type="button" class="btn-primary" id="btn-export-html">Export .html</button>
+          </div>
+        </div>
+
+        <div class="quick-edit-bar">
+          <strong>Quick Edit:</strong>
+          <label>Background: <input type="color" id="quick-bg-color" value="#ffffff"></label>
+          <label>Text: <input type="color" id="quick-text-color" value="#111111"></label>
+          <button type="button" id="btn-quick-center">Center</button>
+          <button type="button" id="btn-quick-add-btn">+ Button</button>
+          <button type="button" id="btn-quick-add-text">+ Text</button>
+        </div>
+
+        <div class="ai-bar">
+          <label for="ai-prompt-input"><strong>AI Assist:</strong></label>
+          <input type="text" id="ai-prompt-input" placeholder="With Gemini API Key in Profile: ask anything. Without key: score, timer, dark, input, button...">
+          <button type="button" id="btn-ai-assist">Insert</button>
+        </div>
+
+        <details class="tips-box">
+          <summary><strong>Tips</strong></summary>
+          <ol>
+            <li>Drag the divider between <strong>Preview</strong> and <strong>Inspector</strong> to resize panels, or drag the bottom-right corner of any code box.</li>
+            <li>If a code box shows <strong>[!]</strong>, hover over it to see the syntax warning before running.</li>
+            <li>Add a Gemini API Key in <strong>Profile</strong> to use real AI generation in AI Assist, or use offline keywords anytime.</li>
+          </ol>
+        </details>
+
+        <div class="editor-grid" id="editor-grid">
+          <div class="editor-preview" id="editor-preview-pane">
+            <div class="preview-header-row">
+              <h2>Preview</h2>
+              <div class="toolbar-group">
+                <button type="button" class="device-btn" data-width="100%">Desktop</button>
+                <button type="button" class="device-btn" data-width="768px">Tablet</button>
+                <button type="button" class="device-btn" data-width="375px">Mobile</button>
+              </div>
+            </div>
+            <div class="preview-stage">
+              <div class="preview-resize-wrap" id="preview-resize-wrap">
+                <iframe id="live-preview-frame" class="preview-frame" title="Live Preview" sandbox="allow-scripts"></iframe>
+              </div>
+            </div>
+            <p class="hint" id="editor-status">Ready.</p>
+
+            <!-- Dev Debug Log Panel (visible when Dev Debug is enabled in Profile) -->
+            <div id="dev-debug-panel" class="dev-console" hidden>
+              <div class="toolbar-group" style="justify-content: space-between; margin-bottom: 4px;">
+                <strong>Dev Debug Log</strong>
+                <button type="button" id="btn-clear-debug">Clear</button>
+              </div>
+              <div id="dev-debug-logs"></div>
+            </div>
+          </div>
+
+          <div class="split-handle" id="split-handle" title="Drag to resize Preview and Inspector"></div>
+
+          <div class="editor-inspector" id="editor-inspector-pane">
+            <h2>Inspector</h2>
+
+            <div class="code-label-row">
+              <label for="code-html"><strong>HTML</strong></label>
+              <span class="err-badge" id="err-html" hidden>!</span>
+            </div>
+            <div class="code-wrap" id="wrap-html">
+              <pre class="code-highlight" id="hl-html" aria-hidden="true"></pre>
+              <textarea class="code-input" id="code-html" spellcheck="false"></textarea>
+            </div>
+
+            <div class="code-label-row">
+              <label for="code-css"><strong>CSS</strong></label>
+              <span class="err-badge" id="err-css" hidden>!</span>
+            </div>
+            <div class="code-wrap" id="wrap-css">
+              <pre class="code-highlight" id="hl-css" aria-hidden="true"></pre>
+              <textarea class="code-input" id="code-css" spellcheck="false"></textarea>
+            </div>
+
+            <div class="code-label-row">
+              <label for="code-js"><strong>JavaScript</strong></label>
+              <span class="err-badge" id="err-js" hidden>!</span>
+            </div>
+            <div class="code-wrap" id="wrap-js">
+              <pre class="code-highlight" id="hl-js" aria-hidden="true"></pre>
+              <textarea class="code-input" id="code-js" spellcheck="false"></textarea>
+            </div>
+
+            <p>
+              <button type="button" class="btn-primary" id="btn-apply-code">Run / Apply</button>
+              <button type="button" id="btn-undo-code">Undo</button>
+              <button type="button" id="btn-reset-code">Reset</button>
+            </p>
+          </div>
+
+          <div class="editor-toolbox" id="editor-toolbox-pane">
+            <h2>M2DE</h2>
+            <p><strong>HTML</strong></p>
+            <button type="button" class="tool-btn" data-tool="Image">Image (&lt;img&gt;)</button>
+            <button type="button" class="tool-btn" data-tool="Heading">Heading (&lt;h2&gt;)</button>
+            <button type="button" class="tool-btn" data-tool="Text">Text (&lt;p&gt;)</button>
+            <button type="button" class="tool-btn" data-tool="Button">Button (&lt;button&gt;)</button>
+            <button type="button" class="tool-btn" data-tool="Input">Input (&lt;input&gt;)</button>
+            <button type="button" class="tool-btn" data-tool="Link">Link (&lt;a&gt;)</button>
+            <button type="button" class="tool-btn" data-tool="Box">Box (&lt;div&gt;)</button>
+            <button type="button" class="tool-btn" data-tool="List">List (&lt;ul&gt;)</button>
+
+            <p><strong>CSS</strong></p>
+            <button type="button" class="tool-btn" data-tool="Color">Color</button>
+            <button type="button" class="tool-btn" data-tool="Background">Background</button>
+            <button type="button" class="tool-btn" data-tool="Border">Border</button>
+            <button type="button" class="tool-btn" data-tool="Padding">Padding</button>
+            <button type="button" class="tool-btn" data-tool="FontSize">Font Size</button>
+            <button type="button" class="tool-btn" data-tool="Center">Center</button>
+            <button type="button" class="tool-btn" data-tool="Round">Rounded</button>
+
+            <p><strong>JavaScript</strong></p>
+            <button type="button" class="tool-btn" data-tool="Click">Click Event</button>
+            <button type="button" class="tool-btn" data-tool="InputValue">Read Input</button>
+            <button type="button" class="tool-btn" data-tool="Counter">Counter</button>
+            <button type="button" class="tool-btn" data-tool="ToggleHide">Show / Hide</button>
+            <button type="button" class="tool-btn" data-tool="Check">If / Else</button>
+            <button type="button" class="tool-btn" data-tool="Timer">Timer</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ASSETS MARKET VIEW -->
+    <section id="view-assets" hidden>
+      <h1>Asset Market</h1>
+      <p class="hint">Free and paid assets you can import straight into Create or download.</p>
+
+      <div class="forum-controls">
+        <select id="asset-price-filter" class="inline-input">
+          <option value="All">All Prices</option>
+          <option value="Free">Free</option>
+          <option value="Paid">Paid (Coming Soon)</option>
+        </select>
+        <select id="asset-cat-filter" class="inline-input">
+          <option value="All">All Categories</option>
+          <option value="Sprites">Sprites</option>
+          <option value="UI">UI</option>
+          <option value="Backgrounds">Backgrounds</option>
+        </select>
+        <input type="text" id="asset-search" class="inline-input" placeholder="Search assets...">
+      </div>
+
+      <div class="projects" id="assets-list"></div>
+
+      <form id="asset-upload-form" class="forum-topic" style="margin-top: 18px;">
+        <h2>Share Your Asset</h2>
+        <p>
+          <label for="asset-title">Asset Name:</label><br>
+          <input type="text" id="asset-title" placeholder="e.g. Hero Sprite" required>
+        </p>
+        <p>
+          <label for="asset-category">Category:</label><br>
+          <select id="asset-category">
+            <option value="Sprites">Sprites</option>
+            <option value="UI">UI</option>
+            <option value="Backgrounds">Backgrounds</option>
+          </select>
+        </p>
+        <p>
+          <label for="asset-file">Image File (PNG/JPG/SVG):</label><br>
+          <input type="file" id="asset-file" accept="image/*" required>
+        </p>
+        <p><button type="submit" class="btn-primary">Publish Free Asset</button></p>
+        <p class="hint" id="asset-feedback"></p>
+      </form>
+    </section>
+
+    <!-- FORUM VIEW -->
+    <section id="view-forum" hidden>
+      <h1>Forum</h1>
+      <p class="hint">Share builds, report bugs, or ask for script help.</p>
+
+      <div class="forum-controls">
+        <select id="forum-filter" class="inline-input">
+          <option value="All">All Categories</option>
+          <option value="Showcase">Showcase</option>
+          <option value="Help & Debug">Help &amp; Debug</option>
+          <option value="AI API & Scripts">AI API &amp; Scripts</option>
+        </select>
+        <input type="text" id="forum-search" class="inline-input" placeholder="Search topics...">
+        <select id="forum-sort" class="inline-input">
+          <option value="newest">Newest</option>
+          <option value="top">Most Helpful</option>
+        </select>
+      </div>
+
+      <form id="forum-form" class="forum-topic">
+        <h2>New Post</h2>
+        <p>
+          <label for="post-category">Category:</label><br>
+          <select id="post-category">
+            <option value="Showcase">Showcase</option>
+            <option value="Help & Debug">Help &amp; Debug</option>
+            <option value="AI API & Scripts">AI API &amp; Scripts</option>
+          </select>
+        </p>
+        <p>
+          <label for="post-title">Title:</label><br>
+          <input type="text" id="post-title" placeholder="Topic title" required>
+        </p>
+        <p>
+          <label for="post-body">Body:</label><br>
+          <textarea id="post-body" rows="3" placeholder="Write your post..." required></textarea>
+        </p>
+        <p><button type="submit" class="btn-primary">Post</button></p>
+      </form>
+
+      <h2>Posts</h2>
+      <div id="forum-list"></div>
+    </section>
+
+    <!-- PROFILE VIEW -->
+    <section id="view-profile" hidden>
+      <h1>Profile</h1>
+      <div class="card-grid">
+        <div class="choice-card">
+          <h2>Account</h2>
+          <p>
+            <img id="profile-avatar-preview" class="avatar-lg" alt="Profile Avatar" src="">
+          </p>
+          <p><strong>Choose Avatar:</strong></p>
+          <div class="avatar-picker" id="avatar-picker"></div>
+          <p>
+            <label for="profile-avatar-upload">Or upload image:</label><br>
+            <input type="file" id="profile-avatar-upload" accept="image/*">
+          </p>
+          <form id="profile-form">
+            <p>
+              <label for="profile-username">Username:</label><br>
+              <input type="text" id="profile-username" value="Mk59." required>
+            </p>
+            <p>
+              <label for="profile-bio">Bio:</label><br>
+              <textarea id="profile-bio" rows="2">Creator of M2DE. Open source game design.</textarea>
+            </p>
+            <p>
+              <label for="profile-api">Gemini AI API Key (optional, stored locally):</label><br>
+              <input type="password" id="profile-api" placeholder="AIza...">
+            </p>
+            <p>
+              <label>
+                <input type="checkbox" id="profile-dev-debug"> Dev Debug (show execution log on Save / Apply)
+              </label>
+            </p>
+            <p>
+              <button type="submit" class="btn-primary">Save Profile</button>
+            </p>
+          </form>
+          <p class="hint" id="profile-feedback"></p>
+        </div>
+
+        <div class="choice-card">
+          <h2>Status</h2>
+          <p><strong>Plan:</strong> Free (Build &amp; Export)</p>
+          <p><strong>Cloud Storage (Rent):</strong> Coming Soon</p>
+          <p><strong>Server:</strong> Saigon, Vietnam</p>
+          <p><strong>Local Saved Projects:</strong> <span id="profile-project-count">0</span></p>
+        </div>
+      </div>
+
+      <h2>Saved Projects (Local)</h2>
+      <div id="saved-projects-list"></div>
+    </section>
+
+    <!-- LEARN VIEW -->
+    <section id="view-learn" hidden>
+      <h1>Learn M2DE</h1>
+      <ol>
+        <li>Open <strong>Create</strong> and pick <strong>Blank Page</strong>, <strong>Template</strong>, or a <strong>Starter Kit</strong>.</li>
+        <li>Use <strong>Quick Edit</strong> or <strong>Upload Image</strong> to customize without writing code from scratch.</li>
+        <li>Watch the <strong>[!]</strong> indicator next to HTML, CSS, or JavaScript to spot syntax errors early.</li>
+        <li>Turn on <strong>Dev Debug</strong> in Profile if you want to inspect the exact commands run on Save or Apply.</li>
+      </ol>
+      <p><button type="button" id="btn-back-home">Back to Home</button></p>
+    </section>
+
+    <!-- ABOUT US VIEW -->
+    <section id="view-about" hidden>
+      <h1>About us</h1>
+      <p>M2DE Beta v1.0 is a free, open-source web and game design tool by Mk59. Build, test, and export HTML directly in your browser.</p>
+      <p>Server: Saigon, Vietnam | Status: Free</p>
+    </section>
+
+    <!-- CONTACT VIEW -->
+    <section id="view-contact" hidden>
+      <h1>Contact</h1>
+      <form id="contact-form">
+        <p>
+          <label for="contact-name">Name:</label><br>
+          <input type="text" id="contact-name" required>
+        </p>
+        <p>
+          <label for="contact-msg">Message:</label><br>
+          <textarea id="contact-msg" rows="3" required></textarea>
+        </p>
+        <p><button type="submit" class="btn-primary">Send</button></p>
+      </form>
+      <p id="contact-feedback"></p>
+    </section>
+
+    <!-- RENT VIEW -->
+    <section id="view-rent" hidden>
+      <h1>Rent (Coming Soon)</h1>
+      <p>Hosted on server Saigon, Vietnam. The M2DE editor and .html export are free; Rent plans cover cloud project storage and extra features.</p>
+      <div class="table-wrap">
+        <table>
+          <tr>
+            <th>Plan</th>
+            <th>Cloud Storage &amp; Features</th>
+            <th>Price</th>
+            <th>Status</th>
+          </tr>
+          <tr>
+            <td>Free</td>
+            <td>Full editor, local browser save, unlimited .html export</td>
+            <td>$0 / month</td>
+            <td>Active</td>
+          </tr>
+          <tr>
+            <td>Basic</td>
+            <td>1 GB cloud storage, public project link, Saigon, Vietnam server</td>
+            <td>$5 / month</td>
+            <td>Coming Soon</td>
+          </tr>
+          <tr>
+            <td>Pro + Extra</td>
+            <td>3 GB cloud storage, custom domain, extra AI &amp; asset hosting</td>
+            <td>$10 / month</td>
+            <td>Coming Soon</td>
+          </tr>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      <a href="#about" data-view="about">About us</a>
+      <a href="#contact" data-view="contact">Contact</a>
+      <a href="#rent" data-view="rent">Rent</a>
+    </div>
+    <div class="hint">M2DE Beta v1.0 | Server: Saigon, Vietnam</div>
+  </footer>
+
+  <script>
+    (function () {
+      function safeGet(key, fallback) {
+        try {
+          var raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function safeSet(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function makeAvatarSvg(bg, fg, label) {
+        return "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Crect width='72' height='72' fill='" +
+          encodeURIComponent(bg) + "'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-size='26' font-weight='bold' fill='" +
+          encodeURIComponent(fg) + "'%3E" + encodeURIComponent(label) + "%3C/text%3E%3C/svg%3E";
+      }
+
+      var avatarPresets = [
+        makeAvatarSvg('#0055cc', '#ffffff', 'M'),
+        makeAvatarSvg('#222222', '#ffffff', '59'),
+        makeAvatarSvg('#1b6e2d', '#ffffff', 'G'),
+        makeAvatarSvg('#7a3e00', '#ffffff', 'A'),
+        makeAvatarSvg('#555555', '#ffffff', 'U')
+      ];
+
+      var views = {
+        home: document.getElementById('view-home'),
+        create: document.getElementById('view-create'),
+        assets: document.getElementById('view-assets'),
+        forum: document.getElementById('view-forum'),
+        profile: document.getElementById('view-profile'),
+        learn: document.getElementById('view-learn'),
+        about: document.getElementById('view-about'),
+        contact: document.getElementById('view-contact'),
+        rent: document.getElementById('view-rent')
+      };
+
+      function showView(name, updateHash) {
+        if (!views[name]) name = 'home';
+        Object.keys(views).forEach(function (key) {
+          views[key].hidden = key !== name;
+        });
+        document.querySelectorAll('nav a[data-view]').forEach(function (link) {
+          if (link.getAttribute('data-view') === name) {
+            link.classList.add('active');
+          } else {
+            link.classList.remove('active');
+          }
+        });
+        if (updateHash !== false) {
+          try {
+            history.replaceState(null, '', '#' + name);
+          } catch (e) {
+            // Ignore
+          }
+        }
+        if (name === 'home') {
+          renderPublishedProjects();
+        }
+        if (name === 'profile') {
+          renderSavedProjects();
+        }
+        if (name === 'create') {
+          renderSetupSavedList();
+        }
+      }
+
+      document.querySelectorAll('a[data-view]').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          e.preventDefault();
+          showView(link.getAttribute('data-view'));
+        });
+      });
+
+      document.getElementById('btn-try').addEventListener('click', function () {
+        showView('create');
+      });
+
+      document.getElementById('btn-learn').addEventListener('click', function () {
+        showView('learn');
+      });
+
+      document.getElementById('btn-back-home').addEventListener('click', function () {
+        showView('home');
+      });
+
+      document.getElementById('btn-home-blank').addEventListener('click', function () {
+        showView('create');
+        openWorkspace(presets.blank, 'blank');
+      });
+
+      document.getElementById('btn-home-template').addEventListener('click', function () {
+        showView('create');
+        openWorkspace(presets.template, 'template');
+      });
+
+      document.getElementById('btn-home-forum').addEventListener('click', function () {
+        showView('forum');
+      });
+
+      // Dark Mode
+      var themeBtn = document.getElementById('btn-theme');
+      var savedTheme = safeGet('m2de_theme', 'light');
+      if (savedTheme === 'dark') {
+        document.body.classList.add('dark');
+        themeBtn.textContent = 'Light Mode';
+      }
+
+      themeBtn.addEventListener('click', function () {
+        var isDark = document.body.classList.toggle('dark');
+        themeBtn.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+        safeSet('m2de_theme', isDark ? 'dark' : 'light');
+      });
+
+      // Profile & Dev Debug state
+      var profile = safeGet('m2de_profile', {
+        username: 'Mk59.',
+        bio: 'Creator of M2DE. Open source game design.',
+        apiKey: '',
+        devDebug: false,
+        avatar: avatarPresets[0]
+      });
+      if (!profile.avatar) profile.avatar = avatarPresets[0];
+
+      var headerAccountEl = document.getElementById('header-account');
+      var headerAvatarEl = document.getElementById('header-avatar');
+      var profileAvatarPreviewEl = document.getElementById('profile-avatar-preview');
+      var avatarPickerEl = document.getElementById('avatar-picker');
+      var avatarUploadEl = document.getElementById('profile-avatar-upload');
+      var profileUsernameEl = document.getElementById('profile-username');
+      var profileBioEl = document.getElementById('profile-bio');
+      var profileApiEl = document.getElementById('profile-api');
+      var profileDevDebugEl = document.getElementById('profile-dev-debug');
+      var profileFeedbackEl = document.getElementById('profile-feedback');
+      var devDebugPanel = document.getElementById('dev-debug-panel');
+      var devDebugLogs = document.getElementById('dev-debug-logs');
+
+      function logDevDebug(cmd, detail) {
+        if (!profile.devDebug) return;
+        var time = new Date().toTimeString().slice(0, 8);
+        var line = document.createElement('div');
+        line.textContent = '[' + time + '] ' + cmd + ' -> ' + detail;
+        devDebugLogs.prepend(line);
+      }
+
+      document.getElementById('btn-clear-debug').addEventListener('click', function () {
+        devDebugLogs.innerHTML = '';
+      });
+
+      function renderAvatarPicker() {
+        avatarPickerEl.innerHTML = '';
+        avatarPresets.forEach(function (src) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'avatar-option' + (profile.avatar === src ? ' selected' : '');
+          var img = document.createElement('img');
+          img.src = src;
+          img.alt = 'Avatar option';
+          img.width = 36;
+          img.height = 36;
+          btn.appendChild(img);
+          btn.addEventListener('click', function () {
+            profile.avatar = src;
+            safeSet('m2de_profile', profile);
+            syncProfileUI();
+            renderAvatarPicker();
+            renderForum();
+            renderPublishedProjects();
+          });
+          avatarPickerEl.appendChild(btn);
+        });
+      }
+
+      avatarUploadEl.addEventListener('change', function () {
+        var file = avatarUploadEl.files && avatarUploadEl.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          profile.avatar = String(reader.result || avatarPresets[0]);
+          var ok = safeSet('m2de_profile', profile);
+          syncProfileUI();
+          renderAvatarPicker();
+          renderForum();
+          renderPublishedProjects();
+          profileFeedbackEl.textContent = ok ? 'Avatar updated.' : 'Avatar too large to save locally.';
+        };
+        reader.readAsDataURL(file);
+      });
+
+      function syncProfileUI() {
+        headerAccountEl.textContent = profile.username;
+        headerAvatarEl.src = profile.avatar;
+        profileAvatarPreviewEl.src = profile.avatar;
+        profileUsernameEl.value = profile.username;
+        profileBioEl.value = profile.bio;
+        profileApiEl.value = profile.apiKey;
+        profileDevDebugEl.checked = Boolean(profile.devDebug);
+        devDebugPanel.hidden = !profile.devDebug;
+      }
+      syncProfileUI();
+      renderAvatarPicker();
+
+      document.getElementById('profile-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        profile.username = profileUsernameEl.value.trim() || 'Mk59.';
+        profile.bio = profileBioEl.value.trim();
+        profile.apiKey = profileApiEl.value.trim();
+        profile.devDebug = profileDevDebugEl.checked;
+        var ok = safeSet('m2de_profile', profile);
+        syncProfileUI();
+        renderForum();
+        renderPublishedProjects();
+        if (profile.devDebug) {
+          logDevDebug('PROFILE_SAVE', 'devDebug=true, apiKey=' + (profile.apiKey ? 'set' : 'none'));
+        }
+        profileFeedbackEl.textContent = ok ? 'Profile saved.' : 'Could not save profile (storage full).';
+      });
+
+      // Create Editor state
+      var createSetupEl = document.getElementById('create-setup');
+      var createWorkspaceEl = document.getElementById('create-workspace');
+      var resumeCurrentWrap = document.getElementById('resume-current-wrap');
+      var previewResizeWrap = document.getElementById('preview-resize-wrap');
+      var previewFrame = document.getElementById('live-preview-frame');
+      var previewPane = document.getElementById('editor-preview-pane');
+      var splitHandle = document.getElementById('split-handle');
+      var inspectorPane = document.getElementById('editor-inspector-pane');
+      var toolboxPane = document.getElementById('editor-toolbox-pane');
+      var editorGrid = document.getElementById('editor-grid');
+      var statusEl = document.getElementById('editor-status');
+      var projectNameInput = document.getElementById('project-name');
+      var htmlInput = document.getElementById('code-html');
+      var cssInput = document.getElementById('code-css');
+      var jsInput = document.getElementById('code-js');
+      var hlHtml = document.getElementById('hl-html');
+      var hlCss = document.getElementById('hl-css');
+      var hlJs = document.getElementById('hl-js');
+      var errHtml = document.getElementById('err-html');
+      var errCss = document.getElementById('err-css');
+      var errJs = document.getElementById('err-js');
+      var wrapHtml = document.getElementById('wrap-html');
+      var wrapCss = document.getElementById('wrap-css');
+      var wrapJs = document.getElementById('wrap-js');
+      var autoRunChk = document.getElementById('chk-autorun');
+      var togglePreviewBtn = document.getElementById('btn-toggle-preview');
+      var fileImportInput = document.getElementById('file-import-html');
+      var fileUploadImgInput = document.getElementById('file-upload-img');
+      var aiPromptInput = document.getElementById('ai-prompt-input');
+      var quickBgInput = document.getElementById('quick-bg-color');
+      var quickTextInput = document.getElementById('quick-text-color');
+
+      var currentMode = 'template';
+      var isFullPreview = false;
+      var hasActiveWorkspace = false;
+      var debounceTimer = null;
+      var typingUndoTimer = null;
+      var undoStack = [];
+
+      var sampleSvgDataUri = "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='100'%3E%3Crect width='140' height='100' fill='%23dddddd' stroke='%23888888'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='13' fill='%23222222'%3E676767.png%3C/text%3E%3C/svg%3E";
+
+      var presets = {
+        blank: {
+          name: 'blank-page',
+          html: '<h1>My Page</h1>\n<p id="status">Start building here.</p>',
+          css: 'body {\n  font-family: Arial, sans-serif;\n  padding: 16px;\n}',
+          js: '// Write your JavaScript here'
+        },
+        template: {
+          name: 'm2de-starter',
+          html: '<h2>Peak Free Game Design</h2>\n<p id="status">Click the image below to test JavaScript.</p>\n<img id="img1" src="676767.png" alt="676767.png" width="140">',
+          css: 'body {\n  font-family: Arial, sans-serif;\n  padding: 16px;\n}\n#img1 {\n  border: 2px solid #0055cc;\n  cursor: pointer;\n}',
+          js: 'var img = document.getElementById("img1");\nif (img) {\n  img.onclick = function() {\n    document.getElementById("status").textContent = "Image clicked!";\n  };\n}'
+        },
+        game: {
+          name: 'mini-clicker-game',
+          html: '<h1>Click Challenge</h1>\n<p id="score-text">Score: 0</p>\n<button id="hit-btn" type="button">Click Fast!</button>\n<button id="reset-btn" type="button">Reset</button>',
+          css: 'body {\n  font-family: Arial, sans-serif;\n  text-align: center;\n  padding: 24px;\n  background-color: #f4f7fb;\n}\nbutton {\n  padding: 10px 18px;\n  font-size: 16px;\n  margin: 6px;\n  cursor: pointer;\n}',
+          js: 'var score = 0;\nvar scoreEl = document.getElementById("score-text");\ndocument.getElementById("hit-btn").onclick = function() {\n  score = score + 1;\n  scoreEl.textContent = "Score: " + score;\n};\ndocument.getElementById("reset-btn").onclick = function() {\n  score = 0;\n  scoreEl.textContent = "Score: 0";\n};'
+        },
+        portfolio: {
+          name: 'profile-card',
+          html: '<div class="card">\n  <img id="avatar" src="676767.png" alt="Avatar" width="120">\n  <h1>Mk59.</h1>\n  <p>Game &amp; Web Creator</p>\n  <button id="hello-btn" type="button">Say Hello</button>\n  <p id="msg"></p>\n</div>',
+          css: 'body {\n  font-family: Arial, sans-serif;\n  background-color: #eef2f7;\n  padding: 24px;\n}\n.card {\n  max-width: 340px;\n  margin: 0 auto;\n  background: #ffffff;\n  border: 1px solid #cccccc;\n  padding: 20px;\n  text-align: center;\n}',
+          js: 'document.getElementById("hello-btn").onclick = function() {\n  document.getElementById("msg").textContent = "Hello from my page!";\n};'
+        },
+        landing: {
+          name: 'info-page',
+          html: '<h1>Project Title</h1>\n<p>Short description of your project.</p>\n<ul>\n  <li>Feature 1</li>\n  <li>Feature 2</li>\n</ul>\n<button id="cta-btn" type="button">Action</button>\n<p id="cta-status"></p>',
+          css: 'body {\n  font-family: Arial, sans-serif;\n  max-width: 600px;\n  margin: 0 auto;\n  padding: 24px;\n}\n#cta-btn {\n  background-color: #0055cc;\n  color: #ffffff;\n  border: none;\n  padding: 10px 16px;\n  cursor: pointer;\n}',
+          js: 'document.getElementById("cta-btn").onclick = function() {\n  document.getElementById("cta-status").textContent = "Button clicked.";\n};'
+        }
+      };
+
+      // VS Code-style Syntax Highlighting + [!] Error Linting
+      function escHtml(str) {
+        return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      function highlightHtml(code) {
+        return escHtml(code).replace(/(&lt;!--[\s\S]*?--&gt;)|(&lt;\/?[a-zA-Z0-9-]+)([\s\S]*?)(\/?&gt;)/g, function (m, cmt, tagOpen, attrs, tagClose) {
+          if (cmt) return '<span class="syn-cmt">' + cmt + '</span>';
+          var styledAttrs = attrs.replace(/([a-zA-Z0-9-]+)(=)(&quot;[^&]*&quot;|"[^"]*"|'[^']*')/g, '<span class="syn-attr">$1</span>$2<span class="syn-str">$3</span>');
+          return '<span class="syn-tag">' + tagOpen + '</span>' + styledAttrs + '<span class="syn-tag">' + tagClose + '</span>';
+        }) + '\n';
+      }
+
+      function highlightCss(code) {
+        return escHtml(code)
+          .replace(/(\/\*[\s\S]*?\*\/)/g, '<span class="syn-cmt">$1</span>')
+          .replace(/([a-zA-Z-]+)(\s*:\s*)([^;}\n]+)(;?)/g, '<span class="syn-prop">$1</span>$2<span class="syn-str">$3</span>$4') + '\n';
+      }
+
+      function highlightJs(code) {
+        return escHtml(code)
+          .replace(/(\/\/[^\n]*)/g, '<span class="syn-cmt">$1</span>')
+          .replace(/("[^"\n]*"|'[^'\n]*')/g, '<span class="syn-str">$1</span>')
+          .replace(/\b(var|let|const|function|if|else|return|for|while|true|false|null|document|window)\b/g, '<span class="syn-kw">$1</span>') + '\n';
+      }
+
+      function validateCode() {
+        // HTML check
+        var h = htmlInput.value;
+        var openCount = (h.match(/</g) || []).length;
+        var closeCount = (h.match(/>/g) || []).length;
+        if (openCount !== closeCount) {
+          errHtml.hidden = false;
+          errHtml.title = 'Unclosed < or > bracket in HTML';
+          errHtml.textContent = '! Unclosed < >';
+          wrapHtml.classList.add('has-error');
+        } else {
+          errHtml.hidden = true;
+          wrapHtml.classList.remove('has-error');
+        }
+
+        // CSS check
+        var c = cssInput.value;
+        var lBrace = (c.match(/\{/g) || []).length;
+        var rBrace = (c.match(/\}/g) || []).length;
+        if (lBrace !== rBrace) {
+          errCss.hidden = false;
+          errCss.title = 'Unmatched { or } in CSS';
+          errCss.textContent = '! Unmatched { }';
+          wrapCss.classList.add('has-error');
+        } else {
+          errCss.hidden = true;
+          wrapCss.classList.remove('has-error');
+        }
+
+        // JS syntax check
+        var j = jsInput.value;
+        try {
+          new Function(j);
+          errJs.hidden = true;
+          wrapJs.classList.remove('has-error');
+        } catch (err) {
+          errJs.hidden = false;
+          errJs.title = err.message;
+          errJs.textContent = '! ' + err.message;
+          wrapJs.classList.add('has-error');
+        }
+      }
+
+      function syncHighlights() {
+        hlHtml.innerHTML = highlightHtml(htmlInput.value);
+        hlCss.innerHTML = highlightCss(cssInput.value);
+        hlJs.innerHTML = highlightJs(jsInput.value);
+        validateCode();
+      }
+
+      function bindScrollSync(ta, pre) {
+        ta.addEventListener('scroll', function () {
+          pre.scrollTop = ta.scrollTop;
+          pre.scrollLeft = ta.scrollLeft;
+        });
+      }
+      bindScrollSync(htmlInput, hlHtml);
+      bindScrollSync(cssInput, hlCss);
+      bindScrollSync(jsInput, hlJs);
+
+      // Draggable split handle between Preview & Inspector
+      var isDraggingSplit = false;
+      splitHandle.addEventListener('pointerdown', function (e) {
+        isDraggingSplit = true;
+        splitHandle.setPointerCapture(e.pointerId);
+      });
+
+      splitHandle.addEventListener('pointermove', function (e) {
+        if (!isDraggingSplit) return;
+        var gridRect = editorGrid.getBoundingClientRect();
+        var toolboxW = toolboxPane.hidden ? 0 : (toolboxPane.offsetWidth + 10);
+        var availW = gridRect.width - toolboxW - 30;
+        if (availW < 480) return;
+        var newPreviewW = Math.max(240, Math.min(availW - 240, e.clientX - gridRect.left - 10));
+        var newInspectorW = availW - newPreviewW;
+        previewPane.style.flex = '0 0 ' + newPreviewW + 'px';
+        inspectorPane.style.flex = '0 0 ' + newInspectorW + 'px';
+      });
+
+      splitHandle.addEventListener('pointerup', function () {
+        isDraggingSplit = false;
+      });
+
+      document.querySelectorAll('.device-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var w = btn.getAttribute('data-width');
+          previewResizeWrap.style.width = w;
+          setStatus('Preview width: ' + w, false);
+          logDevDebug('PREVIEW_WIDTH', w);
+        });
+      });
+
+      function pushUndo() {
+        var top = undoStack[undoStack.length - 1];
+        if (top && top.html === htmlInput.value && top.css === cssInput.value && top.js === jsInput.value) {
+          return;
+        }
+        undoStack.push({
+          html: htmlInput.value,
+          css: cssInput.value,
+          js: jsInput.value
+        });
+        if (undoStack.length > 30) {
+          undoStack.shift();
+        }
+      }
+
+      function setStatus(msg, isError) {
+        statusEl.textContent = msg;
+        statusEl.className = isError ? 'hint status-error' : 'hint status-ok';
+      }
+
+      function escapeScriptClose(code) {
+        return code.replace(/<\/script>/gi, '<\\/script>');
+      }
+
+      function buildExportHtml(title, htmlCode, cssCode, jsCode) {
+        var safeTitle = title.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        return '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">\n<title>' +
+          safeTitle +
+          '</title>\n<style>\n' + cssCode + '\n</style>\n</head>\n<body>\n' +
+          htmlCode + '\n<script>\n' + escapeScriptClose(jsCode) + '\n<\/script>\n</body>\n</html>';
+      }
+
+      function buildPreviewHtml(title, htmlCode, cssCode, jsCode) {
+        var safeTitle = title.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        var previewBodyHtml = htmlCode.replace(/src=(["'])676767\.png\1/gi, 'src="' + sampleSvgDataUri + '"');
+        var wrappedJs =
+          'window.onerror = function(msg, src, line) {\n' +
+          '  window.parent.postMessage({ type: "m2de-preview-error", message: msg + " (line " + line + ")" }, "*");\n' +
+          '  return true;\n' +
+          '};\n' +
+          'try {\n' +
+          escapeScriptClose(jsCode) + '\n' +
+          '} catch (err) {\n' +
+          '  window.parent.postMessage({ type: "m2de-preview-error", message: err.message }, "*");\n' +
+          '}';
+
+        return '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">\n<title>' +
+          safeTitle +
+          '</title>\n<style>\n' + cssCode + '\n</style>\n</head>\n<body>\n' +
+          previewBodyHtml + '\n<script>\n' + wrappedJs + '\n<\/script>\n</body>\n</html>';
+      }
+
+      window.addEventListener('message', function (e) {
+        if (e.data && e.data.type === 'm2de-preview-error') {
+          setStatus('JS Error: ' + e.data.message, true);
+          errJs.hidden = false;
+          errJs.textContent = '! ' + e.data.message;
+          wrapJs.classList.add('has-error');
+          logDevDebug('RUNTIME_ERR', e.data.message);
+        }
+      });
+
+      function renderPreview(reason) {
+        syncHighlights();
+        var doc = buildPreviewHtml(
+          projectNameInput.value.trim() || 'M2DE Preview',
+          htmlInput.value,
+          cssInput.value,
+          jsInput.value
+        );
+        previewFrame.srcdoc = doc;
+        setStatus('Preview updated.', false);
+        if (reason) {
+          logDevDebug(reason, 'html=' + htmlInput.value.length + 'B, css=' + cssInput.value.length + 'B, js=' + jsInput.value.length + 'B');
+        }
+      }
+
+      function handleCodeInput() {
+        syncHighlights();
+        clearTimeout(typingUndoTimer);
+        typingUndoTimer = setTimeout(pushUndo, 600);
+        if (!autoRunChk.checked) return;
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(function () {
+          renderPreview('AUTO_RUN');
+        }, 350);
+      }
+
+      htmlInput.addEventListener('input', handleCodeInput);
+      cssInput.addEventListener('input', handleCodeInput);
+      jsInput.addEventListener('input', handleCodeInput);
+
+      function setFullPreview(full) {
+        isFullPreview = full;
+        inspectorPane.hidden = full;
+        toolboxPane.hidden = full;
+        splitHandle.hidden = full;
+        if (full) {
+          previewPane.style.flex = '1 1 100%';
+          previewResizeWrap.classList.add('full');
+          togglePreviewBtn.textContent = 'Back to Editor';
+        } else {
+          previewPane.style.flex = '';
+          inspectorPane.style.flex = '';
+          previewResizeWrap.classList.remove('full');
+          togglePreviewBtn.textContent = 'Preview Mode';
+        }
+      }
+
+      function openWorkspace(preset, modeLabel) {
+        hasActiveWorkspace = true;
+        undoStack = [];
+        currentMode = modeLabel || 'template';
+        projectNameInput.value = preset.name;
+        htmlInput.value = preset.html;
+        cssInput.value = preset.css;
+        jsInput.value = preset.js;
+        quickBgInput.value = '#ffffff';
+        quickTextInput.value = '#111111';
+        createSetupEl.hidden = true;
+        createWorkspaceEl.hidden = false;
+        setFullPreview(false);
+        renderPreview('INIT_' + currentMode.toUpperCase());
+      }
+
+      document.getElementById('btn-start-blank').addEventListener('click', function () {
+        openWorkspace(presets.blank, 'blank');
+      });
+
+      document.getElementById('btn-start-template').addEventListener('click', function () {
+        openWorkspace(presets.template, 'template');
+      });
+
+      document.querySelectorAll('.kit-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var kitKey = btn.getAttribute('data-kit');
+          if (presets[kitKey]) {
+            openWorkspace(presets[kitKey], kitKey);
+          }
+        });
+      });
+
+      document.getElementById('btn-change-mode').addEventListener('click', function () {
+        setFullPreview(false);
+        createWorkspaceEl.hidden = true;
+        createSetupEl.hidden = false;
+        resumeCurrentWrap.hidden = !hasActiveWorkspace;
+        renderSetupSavedList();
+      });
+
+      document.getElementById('btn-back-current-editor').addEventListener('click', function () {
+        createSetupEl.hidden = true;
+        createWorkspaceEl.hidden = false;
+        setFullPreview(false);
+        renderPreview('RESUME');
+      });
+
+      togglePreviewBtn.addEventListener('click', function () {
+        setFullPreview(!isFullPreview);
+        renderPreview('TOGGLE_PREVIEW');
+      });
+
+      document.getElementById('btn-apply-code').addEventListener('click', function () {
+        renderPreview('APPLY');
+      });
+
+      document.getElementById('btn-undo-code').addEventListener('click', function () {
+        if (undoStack.length === 0) {
+          setStatus('Nothing to undo.', false);
+          return;
+        }
+        var prev = undoStack.pop();
+        htmlInput.value = prev.html;
+        cssInput.value = prev.css;
+        jsInput.value = prev.js;
+        renderPreview('UNDO');
+        setStatus('Undid last change.', false);
+      });
+
+      document.getElementById('btn-reset-code').addEventListener('click', function () {
+        pushUndo();
+        var preset = presets[currentMode] || presets.template;
+        htmlInput.value = preset.html;
+        cssInput.value = preset.css;
+        jsInput.value = preset.js;
+        renderPreview('RESET');
+        setStatus('Reset to ' + currentMode + ' default.', false);
+      });
+
+      document.getElementById('btn-copy-code').addEventListener('click', function () {
+        var fullCode = buildExportHtml(
+          projectNameInput.value.trim() || 'm2de-project',
+          htmlInput.value,
+          cssInput.value,
+          jsInput.value
+        );
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(fullCode).then(function () {
+            setStatus('Copied full HTML to clipboard.', false);
+            logDevDebug('COPY_HTML', fullCode.length + ' bytes');
+          }, function () {
+            fallbackCopy(fullCode);
+          });
+        } else {
+          fallbackCopy(fullCode);
+        }
+      });
+
+      function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          setStatus('Copied full HTML to clipboard.', false);
+          logDevDebug('COPY_HTML', text.length + ' bytes');
+        } catch (e) {
+          setStatus('Copy failed.', true);
+        }
+        document.body.removeChild(ta);
+      }
+
+      function upsertCssRule(prop, value) {
+        pushUndo();
+        var css = cssInput.value;
+        var re = new RegExp('(body\\s*\\{[^}]*?' + prop + '\\s*:\\s*)[^;\\n}]+(;?)', 'i');
+        if (re.test(css)) {
+          cssInput.value = css.replace(re, '$1' + value + '$2');
+        } else if (/body\s*\{/i.test(css)) {
+          cssInput.value = css.replace(/body\s*\{/i, 'body {\n  ' + prop + ': ' + value + ';');
+        } else {
+          cssInput.value = (css ? css + '\n' : '') + 'body {\n  ' + prop + ': ' + value + ';\n}';
+        }
+        renderPreview('QUICK_EDIT');
+      }
+
+      quickBgInput.addEventListener('input', function () {
+        upsertCssRule('background-color', quickBgInput.value);
+        setStatus('Background color: ' + quickBgInput.value, false);
+      });
+
+      quickTextInput.addEventListener('input', function () {
+        upsertCssRule('color', quickTextInput.value);
+        setStatus('Text color: ' + quickTextInput.value, false);
+      });
+
+      document.getElementById('btn-quick-center').addEventListener('click', function () {
+        if (/text-align\s*:\s*center/i.test(cssInput.value)) {
+          upsertCssRule('text-align', 'left');
+        } else {
+          upsertCssRule('text-align', 'center');
+        }
+      });
+
+      document.getElementById('btn-quick-add-btn').addEventListener('click', function () {
+        applyTool('Click');
+      });
+
+      document.getElementById('btn-quick-add-text').addEventListener('click', function () {
+        applyTool('Text');
+      });
+
+      document.getElementById('btn-import-trigger').addEventListener('click', function () {
+        fileImportInput.click();
+      });
+
+      fileImportInput.addEventListener('change', function () {
+        var file = fileImportInput.files && fileImportInput.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          pushUndo();
+          var raw = String(reader.result || '');
+          var styleMatch = raw.match(/<style[^>]*>([\s\S]*?)<\/style>/i);
+          var scriptMatch = raw.match(/<script[^>]*>([\s\S]*?)<\/script>/i);
+          var bodyMatch = raw.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
+
+          var extractedCss = styleMatch ? styleMatch[1].trim() : '';
+          var extractedJs = scriptMatch ? scriptMatch[1].trim() : '';
+          var extractedHtml = bodyMatch ? bodyMatch[1].replace(/<script[^>]*>[\s\S]*?<\/script>/gi, '').trim() : raw;
+
+          projectNameInput.value = file.name.replace(/\.html?$/i, '');
+          htmlInput.value = extractedHtml;
+          cssInput.value = extractedCss;
+          jsInput.value = extractedJs;
+          renderPreview('IMPORT_HTML');
+          setStatus('Imported ' + file.name, false);
+          fileImportInput.value = '';
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById('btn-upload-img-trigger').addEventListener('click', function () {
+        fileUploadImgInput.click();
+      });
+
+      fileUploadImgInput.addEventListener('change', function () {
+        var file = fileUploadImgInput.files && fileUploadImgInput.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          pushUndo();
+          var dataUrl = String(reader.result || '');
+          appendSnippet(htmlInput, '<img src="' + dataUrl + '" alt="' + file.name.replace(/"/g, '') + '" width="160">');
+          renderPreview('UPLOAD_IMG');
+          setStatus('Uploaded ' + file.name + ' into HTML.', false);
+          fileUploadImgInput.value = '';
+        };
+        reader.readAsDataURL(file);
+      });
+
+      function appendSnippet(textarea, snippet) {
+        var current = textarea.value;
+        if (current.indexOf(snippet.trim()) !== -1) {
+          return false;
+        }
+        textarea.value = current ? current.replace(/\s+$/, '') + '\n' + snippet : snippet;
+        textarea.scrollTop = textarea.scrollHeight;
+        return true;
+      }
+
+      function ensureHtmlElement(idAttr, htmlSnippet) {
+        if (htmlInput.value.indexOf('id="' + idAttr + '"') === -1) {
+          appendSnippet(htmlInput, htmlSnippet);
+        }
+      }
+
+      function applyTool(tool) {
+        pushUndo();
+        if (tool === 'Image') {
+          appendSnippet(htmlInput, '<img id="img1" src="676767.png" alt="Sample Image" width="140">');
+          setStatus('Inserted <img>.', false);
+        } else if (tool === 'Heading') {
+          appendSnippet(htmlInput, '<h2 id="title1">Section Title</h2>');
+          setStatus('Inserted <h2>.', false);
+        } else if (tool === 'Text') {
+          appendSnippet(htmlInput, '<p id="text1">Sample text block.</p>');
+          setStatus('Inserted <p>.', false);
+        } else if (tool === 'Button') {
+          appendSnippet(htmlInput, '<button id="btn1" type="button">Click Me</button>');
+          setStatus('Inserted <button>.', false);
+        } else if (tool === 'Input') {
+          appendSnippet(htmlInput, '<input id="input1" type="text" placeholder="Type something...">');
+          setStatus('Inserted <input>.', false);
+        } else if (tool === 'Link') {
+          appendSnippet(htmlInput, '<a href="#top">Sample Link</a>');
+          setStatus('Inserted <a>.', false);
+        } else if (tool === 'Box') {
+          appendSnippet(htmlInput, '<div id="box1">Content inside a box</div>');
+          setStatus('Inserted <div>.', false);
+        } else if (tool === 'List') {
+          appendSnippet(htmlInput, '<ul>\n  <li>Item 1</li>\n  <li>Item 2</li>\n</ul>');
+          setStatus('Inserted <ul>.', false);
+        } else if (tool === 'Color') {
+          ensureHtmlElement('text1', '<p id="text1">Colored text block.</p>');
+          appendSnippet(cssInput, '#text1 {\n  color: #0055cc;\n}');
+          setStatus('Added CSS color.', false);
+        } else if (tool === 'Background') {
+          upsertCssRule('background-color', '#eef5ff');
+          setStatus('Added CSS background-color.', false);
+        } else if (tool === 'Border') {
+          ensureHtmlElement('box1', '<div id="box1">Bordered box</div>');
+          appendSnippet(cssInput, '#box1 {\n  border: 2px solid #333333;\n}');
+          setStatus('Added CSS border.', false);
+        } else if (tool === 'Padding') {
+          ensureHtmlElement('box1', '<div id="box1">Box with padding</div>');
+          appendSnippet(cssInput, '#box1 {\n  padding: 12px;\n}');
+          setStatus('Added CSS padding.', false);
+        } else if (tool === 'FontSize') {
+          ensureHtmlElement('text1', '<p id="text1">Resized text block.</p>');
+          appendSnippet(cssInput, '#text1 {\n  font-size: 20px;\n}');
+          setStatus('Added CSS font-size.', false);
+        } else if (tool === 'Center') {
+          upsertCssRule('text-align', 'center');
+          setStatus('Centered text.', false);
+        } else if (tool === 'Round') {
+          ensureHtmlElement('box1', '<div id="box1">Rounded box</div>');
+          appendSnippet(cssInput, '#box1 {\n  border: 1px solid #888888;\n  border-radius: 10px;\n  padding: 10px;\n}');
+          setStatus('Added CSS border-radius.', false);
+        } else if (tool === 'Click') {
+          ensureHtmlElement('btn1', '<button id="btn1" type="button">Click Me</button>');
+          ensureHtmlElement('status', '<p id="status">Waiting for click...</p>');
+          appendSnippet(jsInput, 'var btn = document.getElementById("btn1");\nif (btn) {\n  btn.onclick = function() {\n    document.getElementById("status").textContent = "Button clicked!";\n  };\n}');
+          setStatus('Added onclick event.', false);
+        } else if (tool === 'InputValue') {
+          ensureHtmlElement('input1', '<input id="input1" type="text" placeholder="Enter your name">');
+          ensureHtmlElement('btn1', '<button id="btn1" type="button">Submit</button>');
+          ensureHtmlElement('status', '<p id="status">Enter text and click Submit.</p>');
+          appendSnippet(jsInput, 'var submitBtn = document.getElementById("btn1");\nif (submitBtn) {\n  submitBtn.onclick = function() {\n    var val = document.getElementById("input1").value;\n    document.getElementById("status").textContent = "Hello, " + (val || "Guest");\n  };\n}');
+          setStatus('Added input reader.', false);
+        } else if (tool === 'Counter') {
+          ensureHtmlElement('btn1', '<button id="btn1" type="button">Add Score</button>');
+          ensureHtmlElement('status', '<p id="status">Score: 0</p>');
+          appendSnippet(jsInput, 'var score = 0;\nvar scoreBtn = document.getElementById("btn1");\nif (scoreBtn) {\n  scoreBtn.onclick = function() {\n    score = score + 1;\n    document.getElementById("status").textContent = "Score: " + score;\n  };\n}');
+          setStatus('Added score counter.', false);
+        } else if (tool === 'ToggleHide') {
+          ensureHtmlElement('btn1', '<button id="btn1" type="button">Toggle Box</button>');
+          ensureHtmlElement('box1', '<div id="box1">Now you see me!</div>');
+          appendSnippet(jsInput, 'var togBtn = document.getElementById("btn1");\nvar targetBox = document.getElementById("box1");\nif (togBtn && targetBox) {\n  togBtn.onclick = function() {\n    targetBox.hidden = !targetBox.hidden;\n  };\n}');
+          setStatus('Added show/hide toggle.', false);
+        } else if (tool === 'Check') {
+          ensureHtmlElement('status', '<p id="status">Ready</p>');
+          appendSnippet(jsInput, 'var st = document.getElementById("status");\nif (st) {\n  st.textContent = "Check passed: #status exists.";\n}');
+          setStatus('Added if/else check.', false);
+        } else if (tool === 'Timer') {
+          ensureHtmlElement('status', '<p id="status">Seconds: 0</p>');
+          appendSnippet(jsInput, 'var sec = 0;\nsetInterval(function() {\n  sec = sec + 1;\n  var el = document.getElementById("status");\n  if (el) { el.textContent = "Seconds: " + sec; }\n}, 1000);');
+          setStatus('Added 1s timer.', false);
+        }
+        renderPreview('TOOL_' + tool.toUpperCase());
+      }
+
+      document.querySelectorAll('.tool-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyTool(btn.getAttribute('data-tool'));
+        });
+      });
+
+      function runOfflineAiAssist(prompt) {
+        if (prompt.indexOf('score') >= 0 || prompt.indexOf('counter') >= 0 || prompt.indexOf('diem') >= 0 || prompt.indexOf('dem') >= 0) {
+          applyTool('Counter');
+        } else if (prompt.indexOf('timer') >= 0 || prompt.indexOf('time') >= 0 || prompt.indexOf('dong ho') >= 0) {
+          applyTool('Timer');
+        } else if (prompt.indexOf('dark') >= 0 || prompt.indexOf('background') >= 0 || prompt.indexOf('nen') >= 0 || prompt.indexOf('toi') >= 0) {
+          upsertCssRule('background-color', '#181a20');
+          upsertCssRule('color', '#f0f0f0');
+          setStatus('Applied dark background.', false);
+        } else if (prompt.indexOf('input') >= 0 || prompt.indexOf('name') >= 0 || prompt.indexOf('ten') >= 0 || prompt.indexOf('nhap') >= 0) {
+          applyTool('InputValue');
+        } else if (prompt.indexOf('button') >= 0 || prompt.indexOf('click') >= 0 || prompt.indexOf('nut') >= 0) {
+          applyTool('Click');
+        } else if (prompt.indexOf('hide') >= 0 || prompt.indexOf('toggle') >= 0 || prompt.indexOf('an') >= 0) {
+          applyTool('ToggleHide');
+        } else if (prompt.indexOf('center') >= 0 || prompt.indexOf('giua') >= 0) {
+          applyTool('Center');
+        } else if (prompt.indexOf('image') >= 0 || prompt.indexOf('anh') >= 0 || prompt.indexOf('hinh') >= 0) {
+          applyTool('Image');
+        } else {
+          applyTool('Box');
+          applyTool('Border');
+          applyTool('Padding');
+        }
+      }
+
+      // Real Gemini API call when user provides API key in Profile, with offline fallback
+      document.getElementById('btn-ai-assist').addEventListener('click', function () {
+        var rawPrompt = aiPromptInput.value.trim();
+        var prompt = rawPrompt.toLowerCase();
+        if (!rawPrompt) {
+          setStatus('Enter a request for AI Assist first.', true);
+          return;
+        }
+
+        if (!profile.apiKey) {
+          runOfflineAiAssist(prompt);
+          logDevDebug('AI_ASSIST', 'offline keyword match ("' + rawPrompt + '")');
+          aiPromptInput.value = '';
+          return;
+        }
+
+        setStatus('Calling Gemini API...', false);
+        logDevDebug('AI_ASSIST_API', 'POST generativelanguage.googleapis.com ("' + rawPrompt + '")');
+
+        var endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(profile.apiKey);
+        var instruction = 'Return ONLY valid JSON with keys "html", "css", "js" (all strings) to implement this beginner web/game snippet: ' + rawPrompt;
+
+        fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: instruction }] }]
+          })
+        }).then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        }).then(function (data) {
+          var text = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text;
+          if (!text) throw new Error('Empty API response');
+          var cleaned = text.replace(/```json|```/gi, '').trim();
+          var parsed = JSON.parse(cleaned);
+          pushUndo();
+          if (parsed.html) appendSnippet(htmlInput, parsed.html);
+          if (parsed.css) appendSnippet(cssInput, parsed.css);
+          if (parsed.js) appendSnippet(jsInput, parsed.js);
+          renderPreview('AI_API_OK');
+          setStatus('AI Assist generated code via your Gemini API key.', false);
+          aiPromptInput.value = '';
+        }).catch(function (err) {
+          logDevDebug('AI_API_FALLBACK', err.message);
+          runOfflineAiAssist(prompt);
+          setStatus('API error (' + err.message + '), used offline helper.', true);
+          aiPromptInput.value = '';
+        });
+      });
+
+      // Save, Publish to Home & Export
+      function getSavedProjects() {
+        return safeGet('m2de_projects', []);
+      }
+
+      function getPublishedProjects() {
+        return safeGet('m2de_published', []);
+      }
+
+      function saveCurrentProject() {
+        var name = projectNameInput.value.trim() || 'untitled-project';
+        projectNameInput.value = name;
+        var projects = getSavedProjects();
+        var item = {
+          id: Date.now(),
+          name: name,
+          mode: currentMode,
+          html: htmlInput.value,
+          css: cssInput.value,
+          js: jsInput.value,
+          updatedAt: new Date().toLocaleString()
+        };
+        var idx = projects.findIndex(function (p) { return p.name === name; });
+        if (idx >= 0) {
+          projects[idx] = item;
+        } else {
+          projects.unshift(item);
+        }
+        var ok = safeSet('m2de_projects', projects);
+        logDevDebug('SAVE', 'localStorage["m2de_projects"] name="' + name + '" status=' + (ok ? 'OK' : 'QUOTA_ERR'));
+        if (ok) {
+          setStatus('Saved "' + name + '" locally.', false);
+        } else {
+          setStatus('Storage full (image too large for local save). Use Export .html instead.', true);
+        }
+      }
+
+      function publishCurrentProject() {
+        var name = projectNameInput.value.trim() || 'untitled-project';
+        projectNameInput.value = name;
+        var published = getPublishedProjects();
+        var entry = {
+          id: Date.now(),
+          name: name,
+          mode: currentMode,
+          author: profile.username,
+          avatar: profile.avatar,
+          html: htmlInput.value,
+          css: cssInput.value,
+          js: jsInput.value,
+          publishedAt: new Date().toISOString().slice(0, 10)
+        };
+        var idx = published.findIndex(function (p) { return p.name === name && p.author === profile.username; });
+        if (idx >= 0) {
+          published[idx] = entry;
+        } else {
+          published.unshift(entry);
+        }
+        var ok = safeSet('m2de_published', published);
+        renderPublishedProjects();
+        logDevDebug('PUBLISH', 'localStorage["m2de_published"] name="' + name + '" status=' + (ok ? 'OK' : 'QUOTA_ERR'));
+        if (ok) {
+          setStatus('Published "' + name + '" to Relatest Project on Home.', false);
+        } else {
+          setStatus('Storage full (image too large to publish locally). Use Export .html instead.', true);
+        }
+      }
+
+      function renderPublishedProjects() {
+        var sectionEl = document.getElementById('published-section');
+        var listEl = document.getElementById('published-projects-list');
+        var published = getPublishedProjects();
+        listEl.innerHTML = '';
+
+        if (published.length === 0) {
+          sectionEl.hidden = true;
+          return;
+        }
+
+        sectionEl.hidden = false;
+        published.forEach(function (proj) {
+          var card = document.createElement('div');
+          card.className = 'project-card';
+
+          var thumb = document.createElement('iframe');
+          thumb.className = 'project-thumb';
+          thumb.setAttribute('sandbox', 'allow-scripts');
+          thumb.title = proj.name;
+          thumb.srcdoc = buildPreviewHtml(proj.name, proj.html, proj.css, proj.js);
+
+          var title = document.createElement('strong');
+          title.textContent = proj.name;
+
+          var creator = document.createElement('div');
+          creator.className = 'project-creator';
+          var av = document.createElement('img');
+          av.className = 'avatar-sm';
+          av.alt = proj.author;
+          av.src = proj.author === profile.username ? profile.avatar : (proj.avatar || avatarPresets[4]);
+          var authorSpan = document.createElement('span');
+          authorSpan.textContent = 'Cre: ' + proj.author;
+          creator.appendChild(av);
+          creator.appendChild(authorSpan);
+
+          var actions = document.createElement('div');
+          actions.className = 'toolbar-group';
+
+          var openBtn = document.createElement('button');
+          openBtn.type = 'button';
+          openBtn.textContent = 'Open';
+          openBtn.addEventListener('click', function () {
+            showView('create');
+            openWorkspace(proj, proj.mode || 'template');
+            setFullPreview(true);
+          });
+
+          var remixBtn = document.createElement('button');
+          remixBtn.type = 'button';
+          remixBtn.textContent = 'Edit';
+          remixBtn.addEventListener('click', function () {
+            showView('create');
+            openWorkspace(proj, proj.mode || 'template');
+          });
+
+          actions.appendChild(openBtn);
+          actions.appendChild(remixBtn);
+
+          if (proj.author === profile.username) {
+            var removeBtn = document.createElement('button');
+            removeBtn.type = 'button';
+            removeBtn.textContent = 'Unpublish';
+            removeBtn.addEventListener('click', function () {
+              var next = getPublishedProjects().filter(function (p) { return p.id !== proj.id; });
+              safeSet('m2de_published', next);
+              renderPublishedProjects();
+            });
+            actions.appendChild(removeBtn);
+          }
+
+          card.appendChild(thumb);
+          card.appendChild(title);
+          card.appendChild(creator);
+          card.appendChild(actions);
+          listEl.appendChild(card);
+        });
+      }
+
+      function exportHtmlFile(name, htmlCode, cssCode, jsCode) {
+        var content = buildExportHtml(name, htmlCode, cssCode, jsCode);
+        var blob = new Blob([content], { type: 'text/html;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = (name.replace(/[^a-z0-9_-]/gi, '_') || 'm2de-project') + '.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        logDevDebug('EXPORT', a.download + ' (' + content.length + 'B)');
+        setStatus('Exported ' + a.download, false);
+      }
+
+      document.getElementById('btn-save-project').addEventListener('click', saveCurrentProject);
+      document.getElementById('btn-publish-project').addEventListener('click', publishCurrentProject);
+      document.getElementById('btn-export-html').addEventListener('click', function () {
+        exportHtmlFile(
+          projectNameInput.value.trim() || 'm2de-project',
+          htmlInput.value,
+          cssInput.value,
+          jsInput.value
+        );
+      });
+
+      function renderSetupSavedList() {
+        var wrap = document.getElementById('setup-saved-wrap');
+        var list = document.getElementById('setup-saved-list');
+        var projects = getSavedProjects();
+        resumeCurrentWrap.hidden = !hasActiveWorkspace;
+        list.innerHTML = '';
+        if (projects.length === 0) {
+          wrap.hidden = true;
+          return;
+        }
+        wrap.hidden = false;
+        projects.forEach(function (proj) {
+          var row = document.createElement('div');
+          row.className = 'saved-item';
+          var label = document.createElement('span');
+          label.textContent = proj.name + ' (' + proj.updatedAt + ')';
+          var openBtn = document.createElement('button');
+          openBtn.type = 'button';
+          openBtn.textContent = 'Open';
+          openBtn.addEventListener('click', function () {
+            openWorkspace(proj, proj.mode || 'template');
+          });
+          row.appendChild(label);
+          row.appendChild(openBtn);
+          list.appendChild(row);
+        });
+      }
+
+      function renderSavedProjects() {
+        var listEl = document.getElementById('saved-projects-list');
+        var countEl = document.getElementById('profile-project-count');
+        var projects = getSavedProjects();
+        countEl.textContent = String(projects.length);
+        listEl.innerHTML = '';
+
+        if (projects.length === 0) {
+          var empty = document.createElement('p');
+          empty.className = 'hint';
+          empty.textContent = 'No local saved projects yet. Open Create and click Save (Local).';
+          listEl.appendChild(empty);
+          return;
+        }
+
+        projects.forEach(function (proj) {
+          var row = document.createElement('div');
+          row.className = 'saved-item';
+
+          var info = document.createElement('div');
+          var title = document.createElement('strong');
+          title.textContent = proj.name;
+          var meta = document.createElement('div');
+          meta.className = 'hint';
+          meta.textContent = 'Updated: ' + proj.updatedAt;
+          info.appendChild(title);
+          info.appendChild(meta);
+
+          var actions = document.createElement('div');
+          actions.className = 'toolbar-group';
+
+          var openBtn = document.createElement('button');
+          openBtn.type = 'button';
+          openBtn.textContent = 'Open in Editor';
+          openBtn.addEventListener('click', function () {
+            showView('create');
+            openWorkspace(proj, proj.mode || 'template');
+          });
+
+          var exportBtn = document.createElement('button');
+          exportBtn.type = 'button';
+          exportBtn.textContent = 'Export .html';
+          exportBtn.addEventListener('click', function () {
+            exportHtmlFile(proj.name, proj.html, proj.css, proj.js);
+          });
+
+          var delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.textContent = 'Delete';
+          delBtn.addEventListener('click', function () {
+            var remaining = getSavedProjects().filter(function (p) { return p.id !== proj.id; });
+            safeSet('m2de_projects', remaining);
+            renderSavedProjects();
+          });
+
+          actions.appendChild(openBtn);
+          actions.appendChild(exportBtn);
+          actions.appendChild(delBtn);
+          row.appendChild(info);
+          row.appendChild(actions);
+          listEl.appendChild(row);
+        });
+      }
+
+      // Asset Market state
+      function makeAssetSvg(svgBody) {
+        return 'data:image/svg+xml;utf8,' + encodeURIComponent(
+          '<svg xmlns="http://www.w3.org/2000/svg" width="160" height="100">' + svgBody + '</svg>'
+        );
+      }
+
+      var defaultAssets = [
+        {
+          id: 1,
+          name: 'Player Box',
+          category: 'Sprites',
+          price: 'Free',
+          author: 'Mk59.',
+          type: 'html',
+          preview: makeAssetSvg('<rect x="55" y="25" width="50" height="50" fill="#0055cc" stroke="#111111" stroke-width="2"/><circle cx="72" cy="45" r="4" fill="#ffffff"/><circle cx="88" cy="45" r="4" fill="#ffffff"/>'),
+          code: '<img id="player1" src="' + makeAssetSvg('<rect x="55" y="25" width="50" height="50" fill="#0055cc" stroke="#111111" stroke-width="2"/><circle cx="72" cy="45" r="4" fill="#ffffff"/><circle cx="88" cy="45" r="4" fill="#ffffff"/>') + '" alt="Player Box" width="100">'
+        },
+        {
+          id: 2,
+          name: 'Gold Coin',
+          category: 'Sprites',
+          price: 'Free',
+          author: 'Mk59.',
+          type: 'html',
+          preview: makeAssetSvg('<circle cx="80" cy="50" r="26" fill="#f5b700" stroke="#8a6200" stroke-width="3"/><text x="80" y="56" font-family="Arial,sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="#5c4000">$</text>'),
+          code: '<img id="coin1" src="' + makeAssetSvg('<circle cx="80" cy="50" r="26" fill="#f5b700" stroke="#8a6200" stroke-width="3"/><text x="80" y="56" font-family="Arial,sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="#5c4000">$</text>') + '" alt="Gold Coin" width="80">'
+        },
+        {
+          id: 3,
+          name: 'Grid Tile BG',
+          category: 'Backgrounds',
+          price: 'Free',
+          author: 'Mk59.',
+          type: 'css',
+          preview: makeAssetSvg('<rect width="160" height="100" fill="#f4f6fa"/><path d="M0 25 H160 M0 50 H160 M0 75 H160 M40 0 V100 M80 0 V100 M120 0 V100" stroke="#cfd8e3" stroke-width="1"/>'),
+          code: 'body {\n  background-color: #f4f6fa;\n  background-image: linear-gradient(#cfd8e3 1px, transparent 1px), linear-gradient(90deg, #cfd8e3 1px, transparent 1px);\n  background-size: 24px 24px;\n}'
+        },
+        {
+          id: 4,
+          name: 'Arcade Button',
+          category: 'UI',
+          price: 'Free',
+          author: 'Mk59.',
+          type: 'html_css',
+          preview: makeAssetSvg('<rect x="30" y="30" width="100" height="40" rx="6" fill="#0055cc"/><text x="80" y="55" font-family="Arial,sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">PLAY</text>'),
+          htmlCode: '<button id="arcade-btn" type="button">PLAY</button>',
+          cssCode: '#arcade-btn {\n  background-color: #0055cc;\n  color: #ffffff;\n  border: 2px solid #003380;\n  padding: 10px 22px;\n  font-weight: bold;\n  cursor: pointer;\n}'
+        },
+        {
+          id: 5,
+          name: 'RPG Tile Pack',
+          category: 'Sprites',
+          price: '$2',
+          author: 'Mk59.',
+          type: 'paid',
+          preview: makeAssetSvg('<rect x="20" y="20" width="40" height="40" fill="#4caf50" stroke="#2e7d32"/><rect x="60" y="20" width="40" height="40" fill="#8d6e63" stroke="#4e342e"/><rect x="100" y="20" width="40" height="40" fill="#42a5f5" stroke="#1565c0"/>')
+        },
+        {
+          id: 6,
+          name: 'Dark HUD Kit',
+          category: 'UI',
+          price: '$5',
+          author: 'Mk59.',
+          type: 'paid',
+          preview: makeAssetSvg('<rect x="15" y="20" width="130" height="60" fill="#1e2128" stroke="#66a3ff" stroke-width="2"/><rect x="25" y="34" width="80" height="10" fill="#5cd67d"/><rect x="25" y="52" width="55" height="8" fill="#66a3ff"/>')
+        }
+      ];
+
+      var marketAssets = safeGet('m2de_assets', defaultAssets);
+      var assetPriceFilterEl = document.getElementById('asset-price-filter');
+      var assetCatFilterEl = document.getElementById('asset-cat-filter');
+      var assetSearchEl = document.getElementById('asset-search');
+      var assetsListEl = document.getElementById('assets-list');
+      var assetFeedbackEl = document.getElementById('asset-feedback');
+
+      function importAssetToCreate(asset) {
+        if (!hasActiveWorkspace) {
+          openWorkspace(presets.blank, 'blank');
+          showView('create');
+        } else {
+          showView('create');
+          createSetupEl.hidden = true;
+          createWorkspaceEl.hidden = false;
+        }
+        pushUndo();
+        if (asset.type === 'css') {
+          appendSnippet(cssInput, asset.code);
+        } else if (asset.type === 'html_css') {
+          appendSnippet(htmlInput, asset.htmlCode);
+          appendSnippet(cssInput, asset.cssCode);
+        } else {
+          appendSnippet(htmlInput, asset.code);
+        }
+        renderPreview('IMPORT_ASSET');
+        setStatus('Imported asset "' + asset.name + '" into editor.', false);
+      }
+
+      function renderAssets() {
+        var priceF = assetPriceFilterEl.value;
+        var catF = assetCatFilterEl.value;
+        var q = assetSearchEl.value.trim().toLowerCase();
+        assetsListEl.innerHTML = '';
+
+        var filtered = marketAssets.filter(function (a) {
+          var isFree = a.price === 'Free';
+          var matchPrice = priceF === 'All' || (priceF === 'Free' && isFree) || (priceF === 'Paid' && !isFree);
+          var matchCat = catF === 'All' || a.category === catF;
+          var matchQ = !q || a.name.toLowerCase().indexOf(q) >= 0;
+          return matchPrice && matchCat && matchQ;
+        });
+
+        if (filtered.length === 0) {
+          var empty = document.createElement('p');
+          empty.className = 'hint';
+          empty.textContent = 'No matching assets found.';
+          assetsListEl.appendChild(empty);
+          return;
+        }
+
+        filtered.forEach(function (asset) {
+          var card = document.createElement('div');
+          card.className = 'project-card';
+
+          var img = document.createElement('img');
+          img.className = 'asset-thumb';
+          img.src = asset.preview;
+          img.alt = asset.name;
+
+          var title = document.createElement('strong');
+          title.textContent = asset.name;
+
+          var meta = document.createElement('div');
+          meta.className = 'hint';
+          meta.textContent = asset.category + ' | ' + asset.price + ' | by ' + asset.author;
+
+          var actions = document.createElement('div');
+          actions.className = 'toolbar-group';
+          actions.style.marginTop = '8px';
+
+          if (asset.price === 'Free') {
+            var impBtn = document.createElement('button');
+            impBtn.type = 'button';
+            impBtn.className = 'btn-primary';
+            impBtn.textContent = 'Import to Create';
+            impBtn.addEventListener('click', function () {
+              importAssetToCreate(asset);
+            });
+
+            var dlBtn = document.createElement('button');
+            dlBtn.type = 'button';
+            dlBtn.textContent = 'Download';
+            dlBtn.addEventListener('click', function () {
+              var a = document.createElement('a');
+              a.href = asset.preview;
+              a.download = asset.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.svg';
+              document.body.appendChild(a);
+              a.click();
+              document.body.removeChild(a);
+            });
+
+            actions.appendChild(impBtn);
+            actions.appendChild(dlBtn);
+          } else {
+            var soonBtn = document.createElement('button');
+            soonBtn.type = 'button';
+            soonBtn.textContent = 'Coming Soon (' + asset.price + ')';
+            soonBtn.disabled = true;
+            actions.appendChild(soonBtn);
+          }
+
+          card.appendChild(img);
+          card.appendChild(title);
+          card.appendChild(meta);
+          card.appendChild(actions);
+          assetsListEl.appendChild(card);
+        });
+      }
+
+      assetPriceFilterEl.addEventListener('change', renderAssets);
+      assetCatFilterEl.addEventListener('change', renderAssets);
+      assetSearchEl.addEventListener('input', renderAssets);
+
+      document.getElementById('asset-upload-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var title = document.getElementById('asset-title').value.trim();
+        var category = document.getElementById('asset-category').value;
+        var fileInput = document.getElementById('asset-file');
+        var file = fileInput.files && fileInput.files[0];
+        if (!title || !file) return;
+
+        var reader = new FileReader();
+        reader.onload = function () {
+          var dataUrl = String(reader.result || '');
+          var newAsset = {
+            id: Date.now(),
+            name: title,
+            category: category,
+            price: 'Free',
+            author: profile.username,
+            type: 'html',
+            preview: dataUrl,
+            code: '<img src="' + dataUrl + '" alt="' + title.replace(/"/g, '') + '" width="140">'
+          };
+          marketAssets.unshift(newAsset);
+          var ok = safeSet('m2de_assets', marketAssets);
+          renderAssets();
+          document.getElementById('asset-upload-form').reset();
+          assetFeedbackEl.textContent = ok ? 'Published free asset "' + title + '".' : 'Asset added (session only, file too large for localStorage).';
+        };
+        reader.readAsDataURL(file);
+      });
+
+      renderAssets();
+
+      // Forum state
+      var defaultTopics = [
+        {
+          id: 1,
+          category: 'Showcase',
+          author: 'noone',
+          avatar: avatarPresets[2],
+          createdAt: '2026-12-05',
+          votes: 3,
+          title: 'Relatest Project showcase',
+          body: 'First test build uploaded using M2DE template.',
+          replies: [
+            { author: 'Mk59.', avatar: avatarPresets[0], text: 'Clean layout! Try adding an onclick score counter.' }
+          ]
+        },
+        {
+          id: 2,
+          category: 'Help & Debug',
+          author: 'aiihoi',
+          avatar: avatarPresets[3],
+          createdAt: '2026-12-06',
+          votes: 5,
+          title: 'How to fix image border in CSS?',
+          body: 'I wrote IMG1 { color: blue; } and nothing changed.',
+          replies: [
+            { author: 'Mk59.', avatar: avatarPresets[0], text: 'Use #img1 { border: 2px solid blue; } with a # for ID.' }
+          ]
+        },
+        {
+          id: 3,
+          category: 'AI API & Scripts',
+          author: 'Mk59.',
+          avatar: avatarPresets[0],
+          createdAt: '2026-12-06',
+          votes: 2,
+          title: 'Connecting your own AI API key',
+          body: 'Go to Profile -> Account to store your Gemini API key locally.',
+          replies: []
+        }
+      ];
+
+      var topics = safeGet('m2de_forum', defaultTopics);
+      var forumFilterEl = document.getElementById('forum-filter');
+      var forumSearchEl = document.getElementById('forum-search');
+      var forumSortEl = document.getElementById('forum-sort');
+      var forumListEl = document.getElementById('forum-list');
+
+      function renderForum() {
+        var cat = forumFilterEl.value;
+        var q = forumSearchEl.value.trim().toLowerCase();
+        var sortBy = forumSortEl.value;
+        forumListEl.innerHTML = '';
+
+        var filtered = topics.filter(function (t) {
+          var matchCat = cat === 'All' || t.category === cat;
+          var matchQ = !q || t.title.toLowerCase().indexOf(q) >= 0 || t.body.toLowerCase().indexOf(q) >= 0;
+          return matchCat && matchQ;
+        });
+
+        if (sortBy === 'top') {
+          filtered.sort(function (a, b) { return (b.votes || 0) - (a.votes || 0); });
+        } else {
+          filtered.sort(function (a, b) { return (b.id || 0) - (a.id || 0); });
+        }
+
+        if (filtered.length === 0) {
+          var none = document.createElement('p');
+          none.className = 'hint';
+          none.textContent = 'No matching posts found.';
+          forumListEl.appendChild(none);
+          return;
+        }
+
+        filtered.forEach(function (topic) {
+          var replies = topic.replies || [];
+          var card = document.createElement('div');
+          card.className = 'forum-topic';
+
+          var header = document.createElement('div');
+          header.className = 'forum-header';
+          var av = document.createElement('img');
+          av.className = 'avatar-sm';
+          av.alt = topic.author;
+          av.src = topic.author === profile.username ? profile.avatar : (topic.avatar || avatarPresets[4]);
+
+          var titleWrap = document.createElement('div');
+          var h3 = document.createElement('strong');
+          h3.textContent = topic.title;
+          var meta = document.createElement('div');
+          meta.className = 'hint';
+          meta.textContent = '[' + topic.category + '] by ' + topic.author + ' | ' + (topic.createdAt || 'Today') + ' | Replies: ' + replies.length;
+          titleWrap.appendChild(h3);
+          titleWrap.appendChild(meta);
+
+          header.appendChild(av);
+          header.appendChild(titleWrap);
+
+          var body = document.createElement('p');
+          body.textContent = topic.body;
+
+          var actions = document.createElement('div');
+          actions.className = 'forum-actions';
+
+          var voteBtn = document.createElement('button');
+          voteBtn.type = 'button';
+          voteBtn.textContent = 'Helpful (' + (topic.votes || 0) + ')';
+          voteBtn.addEventListener('click', function () {
+            topic.votes = (topic.votes || 0) + 1;
+            safeSet('m2de_forum', topics);
+            renderForum();
+          });
+          actions.appendChild(voteBtn);
+
+          if (topic.author === profile.username) {
+            var delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.textContent = 'Delete';
+            delBtn.addEventListener('click', function () {
+              topics = topics.filter(function (t) { return t.id !== topic.id; });
+              safeSet('m2de_forum', topics);
+              renderForum();
+            });
+            actions.appendChild(delBtn);
+          }
+
+          var repliesWrap = document.createElement('div');
+          repliesWrap.className = 'forum-replies';
+          replies.forEach(function (r) {
+            var rp = document.createElement('p');
+            var rav = document.createElement('img');
+            rav.className = 'avatar-sm';
+            rav.alt = r.author;
+            rav.src = r.author === profile.username ? profile.avatar : (r.avatar || avatarPresets[4]);
+            var strong = document.createElement('strong');
+            strong.textContent = ' ' + r.author + ': ';
+            rp.appendChild(rav);
+            rp.appendChild(strong);
+            rp.appendChild(document.createTextNode(r.text));
+            repliesWrap.appendChild(rp);
+          });
+
+          var replyForm = document.createElement('form');
+          replyForm.className = 'forum-actions';
+          var replyInput = document.createElement('input');
+          replyInput.type = 'text';
+          replyInput.className = 'inline-input';
+          replyInput.placeholder = 'Write a reply...';
+          replyInput.required = true;
+
+          var replyBtn = document.createElement('button');
+          replyBtn.type = 'submit';
+          replyBtn.textContent = 'Reply';
+
+          replyForm.appendChild(replyInput);
+          replyForm.appendChild(replyBtn);
+
+          replyForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var txt = replyInput.value.trim();
+            if (!txt) return;
+            topic.replies = topic.replies || [];
+            topic.replies.push({ author: profile.username, avatar: profile.avatar, text: txt });
+            safeSet('m2de_forum', topics);
+            renderForum();
+          });
+
+          card.appendChild(header);
+          card.appendChild(body);
+          card.appendChild(actions);
+          if (replies.length > 0) {
+            card.appendChild(repliesWrap);
+          }
+          card.appendChild(replyForm);
+          forumListEl.appendChild(card);
+        });
+      }
+
+      forumFilterEl.addEventListener('change', renderForum);
+      forumSearchEl.addEventListener('input', renderForum);
+      forumSortEl.addEventListener('change', renderForum);
+
+      document.getElementById('forum-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var category = document.getElementById('post-category').value;
+        var title = document.getElementById('post-title').value.trim();
+        var body = document.getElementById('post-body').value.trim();
+        if (!title || !body) return;
+        topics.unshift({
+          id: Date.now(),
+          category: category,
+          author: profile.username,
+          avatar: profile.avatar,
+          createdAt: new Date().toISOString().slice(0, 10),
+          votes: 0,
+          title: title,
+          body: body,
+          replies: []
+        });
+        safeSet('m2de_forum', topics);
+        document.getElementById('post-title').value = '';
+        document.getElementById('post-body').value = '';
+        renderForum();
+      });
+
+      renderForum();
+      renderPublishedProjects();
+
+      document.getElementById('contact-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = document.getElementById('contact-name').value.trim();
+        document.getElementById('contact-feedback').textContent =
+          'Message received from ' + name + '.';
+        document.getElementById('contact-form').reset();
+      });
+
+      var initialHash = (window.location.hash || '#home').replace('#', '');
+      showView(views[initialHash] ? initialHash : 'home', false);
+    })();
+  </script>
+
+</body>
+</html>
