@@ -2184,6 +2184,7 @@
             syncProfileUI();
             renderForum();
             renderPublishedProjects();
+            if (typeof syncRemoteMessages === 'function') syncRemoteMessages();
             if (sessionTokenParam) showToast('Signed in via GitHub as ' + sessionUser.username);
           }
         } catch (e) {
@@ -4411,14 +4412,17 @@
               headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
               body: JSON.stringify({ action: 'publish', project: entry })
             });
+            var data = await res.json().catch(function () { return {}; });
             if (res.ok) {
-              var data = await res.json();
-              if (Array.isArray(data.projects)) { safeSet('m2de_published', data.projects); renderPublishedProjects(); }
+              if (Array.isArray(data.projects)) { safeSet('m2de_published', data.projects); renderPublishedProjects(); if (typeof renderWorksGallery === 'function') renderWorksGallery(); }
               showToast('Published "' + name + '" to Cloud!');
               setStatus('Published "' + name + '" to Cloud & Home.', false);
               return;
             }
-          } catch (e) {}
+            showToast('Cloud save failed (' + res.status + '): ' + (data.error || 'Check Cloudflare KV binding'), true);
+          } catch (e) {
+            showToast('Cloud unreachable; saved locally only.', true);
+          }
         }
         logDevDebug('PUBLISH', 'name="' + name + '" status=' + (ok ? 'OK' : 'QUOTA_ERR'));
         setStatus(ok ? 'Published "' + name + '" to Latest Projects.' : 'Storage full; use Export .html.', !ok);
@@ -4453,7 +4457,18 @@
           actions.appendChild(openBtn); actions.appendChild(remixBtn);
           if (proj.author === profile.username) {
             var removeBtn = document.createElement('button'); removeBtn.type = 'button'; removeBtn.textContent = 'Unpublish';
-            removeBtn.addEventListener('click', function () { safeSet('m2de_published', getPublishedProjects().filter(function (p) { return p.id !== proj.id; })); renderPublishedProjects(); });
+            removeBtn.addEventListener('click', async function () {
+              safeSet('m2de_published', getPublishedProjects().filter(function (p) { return p.id !== proj.id; }));
+              renderPublishedProjects();
+              if (typeof renderWorksGallery === 'function') renderWorksGallery();
+              var wUrl = getAuthWorkerUrl(), token = getSessionToken();
+              if (wUrl && token) {
+                try {
+                  var r = await fetch(wUrl + '/api/projects', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token }, body: JSON.stringify({ action: 'unpublish', projectId: proj.id }) });
+                  if (r.ok) { var d = await r.json(); if (Array.isArray(d.projects)) { safeSet('m2de_published', d.projects); renderPublishedProjects(); if (typeof renderWorksGallery === 'function') renderWorksGallery(); } }
+                } catch (e) {}
+              }
+            });
             actions.appendChild(removeBtn);
           }
           card.appendChild(thumb); card.appendChild(title); card.appendChild(creator); card.appendChild(actions);
@@ -4790,11 +4805,29 @@
           var body = document.createElement('p'); body.textContent = topic.body;
           var actions = document.createElement('div'); actions.className = 'forum-actions';
           var voteBtn = document.createElement('button'); voteBtn.type = 'button'; voteBtn.textContent = 'Helpful (' + (topic.votes || 0) + ')';
-          voteBtn.addEventListener('click', function () { topic.votes = (topic.votes || 0) + 1; safeSet('m2de_forum', topics); renderForum(); });
+          voteBtn.addEventListener('click', async function () {
+            topic.votes = (topic.votes || 0) + 1; safeSet('m2de_forum', topics); renderForum();
+            var wUrl = getAuthWorkerUrl(), token = getSessionToken();
+            if (wUrl && token) {
+              try {
+                var r = await fetch(wUrl + '/api/forum', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token }, body: JSON.stringify({ action: 'vote', postId: topic.id }) });
+                if (r.ok) { var d = await r.json(); if (Array.isArray(d.posts)) { topics = d.posts; safeSet('m2de_forum', topics); renderForum(); } }
+              } catch (e) {}
+            }
+          });
           actions.appendChild(voteBtn);
           if (topic.author === profile.username) {
             var delBtn = document.createElement('button'); delBtn.type = 'button'; delBtn.textContent = 'Delete';
-            delBtn.addEventListener('click', function () { topics = topics.filter(function (t) { return t.id !== topic.id; }); safeSet('m2de_forum', topics); renderForum(); });
+            delBtn.addEventListener('click', async function () {
+              topics = topics.filter(function (t) { return t.id !== topic.id; }); safeSet('m2de_forum', topics); renderForum(); renderForumSidebars();
+              var wUrl = getAuthWorkerUrl(), token = getSessionToken();
+              if (wUrl && token) {
+                try {
+                  var r = await fetch(wUrl + '/api/forum', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token }, body: JSON.stringify({ action: 'delete', postId: topic.id }) });
+                  if (r.ok) { var d = await r.json(); if (Array.isArray(d.posts)) { topics = d.posts; safeSet('m2de_forum', topics); renderForum(); renderForumSidebars(); } }
+                } catch (e) {}
+              }
+            });
             actions.appendChild(delBtn);
           }
           var repliesWrap = document.createElement('div'); repliesWrap.className = 'forum-replies';
@@ -4809,10 +4842,17 @@
           var replyInput = document.createElement('input'); replyInput.type = 'text'; replyInput.className = 'inline-input'; replyInput.placeholder = 'Write a reply...'; replyInput.required = true;
           var replyBtn = document.createElement('button'); replyBtn.type = 'submit'; replyBtn.textContent = 'Reply';
           replyForm.appendChild(replyInput); replyForm.appendChild(replyBtn);
-          replyForm.addEventListener('submit', function (e) {
+          replyForm.addEventListener('submit', async function (e) {
             e.preventDefault(); var txt = replyInput.value.trim(); if (!txt) return;
             topic.replies = topic.replies || []; topic.replies.push({ author: profile.username, avatar: profile.avatar, text: txt });
             safeSet('m2de_forum', topics); renderForum();
+            var wUrl = getAuthWorkerUrl(), token = getSessionToken();
+            if (wUrl && token) {
+              try {
+                var r = await fetch(wUrl + '/api/forum', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token }, body: JSON.stringify({ action: 'reply', postId: topic.id, text: txt }) });
+                if (r.ok) { var d = await r.json(); if (Array.isArray(d.posts)) { topics = d.posts; safeSet('m2de_forum', topics); renderForum(); } }
+              } catch (e) {}
+            }
           });
           card.appendChild(header); card.appendChild(body);
           if (topic.image) {
@@ -4996,14 +5036,18 @@
             var res = await fetch(wUrl + '/api/forum', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
-              body: JSON.stringify({ action: 'create', category: category, title: title, body: body, image: imgData || '', license: postLicense, project: attachedProj || null })
+              body: JSON.stringify({ action: 'create', category: category, style: postStyleVal, title: title, body: body, image: imgData || '', license: postLicense, project: attachedProj || null })
             });
+            var data = await res.json().catch(function () { return {}; });
             if (res.ok) {
-              var data = await res.json();
-              if (Array.isArray(data.posts)) { topics = data.posts; safeSet('m2de_forum', topics); renderForum(); }
+              if (Array.isArray(data.posts)) { topics = data.posts; safeSet('m2de_forum', topics); renderForum(); renderForumSidebars(); }
               showToast('Posted to Cloud Forum!');
+            } else {
+              showToast('Cloud Forum save failed (' + res.status + '): ' + (data.error || 'Check Cloudflare KV binding'), true);
             }
-          } catch (e) {}
+          } catch (e) {
+            showToast('Cloud unreachable; post saved locally only.', true);
+          }
         }
       }
 
@@ -5257,14 +5301,29 @@
         activateForumFeedTab(forumFilterEl.value || 'All');
       });
 
-      document.getElementById('messenger-send-form').addEventListener('submit', function (e) {
+      async function syncRemoteMessages() {
+        var wUrl = getAuthWorkerUrl(), token = getSessionToken();
+        if (!wUrl || !token) return;
+        try {
+          var r = await fetch(wUrl + '/api/messages', { headers: { 'Authorization': 'Bearer ' + token } });
+          if (!r.ok) return;
+          var d = await r.json();
+          if (Array.isArray(d.messages) && d.messages.length > 0) {
+            chatMessages = d.messages;
+            safeSet('m2de_messages', chatMessages);
+            renderMessenger();
+          }
+        } catch (e) {}
+      }
+
+      document.getElementById('messenger-send-form').addEventListener('submit', async function (e) {
         e.preventDefault();
         var inp = document.getElementById('messenger-input');
         var text = inp.value.trim();
         if (!text) return;
         var sender = profile.username || 'Guest';
         var isAdmin = Boolean(sessionUser && sessionUser.username === 'Mk59.');
-        chatMessages.push({
+        var msgObj = {
           id: Date.now(),
           thread: isAdmin ? activeChatThread : sender,
           from: sender,
@@ -5272,18 +5331,28 @@
           text: text,
           time: new Date().toTimeString().slice(0, 5),
           source: 'Chat'
-        });
+        };
+        chatMessages.push(msgObj);
         safeSet('m2de_messages', chatMessages);
         inp.value = '';
         renderMessenger();
+        var wUrl = getAuthWorkerUrl(), token = getSessionToken();
+        if (wUrl && token) {
+          try {
+            var r = await fetch(wUrl + '/api/messages', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token }, body: JSON.stringify(msgObj) });
+            var d = await r.json().catch(function () { return {}; });
+            if (r.ok && Array.isArray(d.messages)) { chatMessages = d.messages; safeSet('m2de_messages', chatMessages); renderMessenger(); }
+            else if (!r.ok) showToast('Chat cloud sync failed (' + r.status + '): ' + (d.error || 'Check KV binding'), true);
+          } catch (err) {}
+        }
       });
 
-      document.getElementById('contact-form').addEventListener('submit', function (e) {
+      document.getElementById('contact-form').addEventListener('submit', async function (e) {
         e.preventDefault();
         var name = document.getElementById('contact-name').value.trim();
         var msg = document.getElementById('contact-msg').value.trim();
         if (!name || !msg) return;
-        chatMessages.push({
+        var msgObj = {
           id: Date.now(),
           thread: name,
           from: name,
@@ -5291,11 +5360,21 @@
           text: msg,
           time: new Date().toTimeString().slice(0, 5),
           source: 'Contact'
-        });
+        };
+        chatMessages.push(msgObj);
         safeSet('m2de_messages', chatMessages);
         document.getElementById('contact-feedback').textContent = 'Message sent to Mk59. Admin Inbox in Forum!';
         document.getElementById('contact-form').reset();
         showToast('Sent to Mk59. Inbox!');
+        var wUrl = getAuthWorkerUrl();
+        if (wUrl) {
+          try {
+            var token = getSessionToken();
+            var hdrs = { 'Content-Type': 'application/json' };
+            if (token) hdrs['Authorization'] = 'Bearer ' + token;
+            await fetch(wUrl + '/api/messages', { method: 'POST', headers: hdrs, body: JSON.stringify(msgObj) });
+          } catch (err) {}
+        }
       });
 
       checkGithubSessionFromWorker();
