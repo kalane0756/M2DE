@@ -1,21 +1,35 @@
-MIT License
+M2DE PROPRIETARY LICENSE — ALL RIGHTS RESERVED
 
-Copyright (c) 2026 Mk59.
+Copyright (c) 2026 Mk59
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Mango's 2D Engine (M2DE), including its original source code, branding, user
+interface, documentation, and original assets (collectively, the "M2DE
+Materials"), is proprietary intellectual property owned by Mk59.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+All rights are reserved. No general license or other right to reuse the
+M2DE Materials is granted by the publication, display, or availability of
+this repository. Except as permitted by applicable law or with prior written
+permission from the copyright holder, you may not reproduce, redistribute,
+modify, sublicense, sell, commercially exploit, or create derivative works
+from the M2DE Materials.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+This notice applies to distributions made under this notice. It does not
+purport to revoke or retroactively alter permissions already granted under
+an earlier license for copies previously obtained. Earlier public versions
+that were distributed with an MIT License remain subject to the MIT License
+terms applicable to those copies.
+
+This notice does not claim ownership of:
+
+- Third-party software, libraries, services, or assets, which remain subject
+to their respective owners' terms and licenses.
+- Original projects and assets created or uploaded by M2DE users. Those remain
+the property of their respective creators and are governed by the terms or
+licenses selected by those creators.
+
+The acknowledgement of Google Gemini as an AI-assisted development tool does
+not make Google or Gemini a co-owner, copyright holder, or independent author
+of M2DE.
+
+THE M2DE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW.
