@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>M2DE Beta v1.2 - Mango's 2D Engine</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230055cc'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='18' font-weight='bold' text-anchor='middle' fill='%23ffffff'%3EM%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" href="data:image/png;base64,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">
   <style>
     :root {
       --bg: #ffffff;
@@ -83,7 +83,8 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .brand { font-size: 22px; font-weight: bold; }
+    .brand { display: flex; align-items: center; gap: 8px; font-size: 22px; font-weight: bold; }
+    .brand-logo { width: 32px; height: 32px; object-fit: contain; border: 1px solid var(--border); background: #ffffff; border-radius: 4px; }
     .version-tag {
       font-size: 11px;
       font-weight: normal;
@@ -285,6 +286,93 @@
       padding: 0;
       border-radius: 50%;
       border: 2px solid var(--border);
+    }
+
+    /* Customize (Smart Properties: Easy / Intermediate / Advanced) */
+    .customize-panel {
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      padding: 10px;
+      margin-bottom: 12px;
+    }
+    .customize-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .customize-head h2 { margin: 0; font-size: 16px; }
+    .tier-tabs {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+    .tier-btn {
+      flex: 1;
+      padding: 5px 8px;
+      min-height: 28px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+    .tier-btn.active {
+      background-color: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    .prop-row {
+      padding: 7px 8px;
+      margin-bottom: 6px;
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+    }
+    .prop-row-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 5px;
+      font-size: 12.5px;
+    }
+    .prop-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      align-items: center;
+    }
+    .prop-preset-btn {
+      padding: 3px 8px;
+      min-height: 26px;
+      font-size: 12px;
+    }
+    .prop-preset-btn.active {
+      background-color: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    .explain-btn {
+      padding: 2px 7px;
+      min-height: 22px;
+      font-size: 11px;
+    }
+    .explain-box {
+      padding: 10px;
+      margin-top: 8px;
+      background-color: var(--bg);
+      border: 1px solid var(--accent);
+      border-left: 4px solid var(--accent);
+      font-size: 12.5px;
+    }
+    .explain-badge {
+      display: inline-block;
+      padding: 1px 6px;
+      font-size: 11px;
+      font-weight: bold;
+      background-color: var(--ok);
+      color: #ffffff;
+      border-radius: 3px;
+      margin-left: 6px;
     }
 
     /* Inspector Simplified Summary Cards */
@@ -686,9 +774,9 @@
       <span><span class="srv-dot" id="header-srv-dot"></span>Server: <strong id="header-server">Detecting...</strong></span>
       <span>
         <img id="header-avatar" class="avatar-sm" alt="Avatar" src="">
-        <a href="#profile" data-view="profile" id="header-account">Guest</a><span id="header-admin-badge" class="admin-badge" hidden>ADMIN</span>
+        <a href="#profile" data-view="profile" id="header-account">Guest</a>
       </span>
-      <button type="button" id="btn-open-auth">Sign In / Sign Up</button>
+      <button type="button" id="btn-open-auth">Continue with GitHub</button>
       <button type="button" id="btn-sign-out" hidden>Log Out</button>
       <button type="button" id="btn-nav-settings" class="btn-icon-sm">Settings</button>
     </div>
@@ -701,7 +789,7 @@
         <div class="hero-text">
           <h1>Mango's 2D Engine (M2DE)</h1>
           <p>
-            Made by Mk59. Open source, free, and no limits.
+            Made by Mk59. Free to use, with no limits.
             Click ready-made modules to build websites and 2D mini-games visually or with real HTML, CSS, and JavaScript.
           </p>
           <p>
@@ -837,7 +925,7 @@
           <button type="button" id="btn-quick-center">Center</button>
           <button type="button" id="btn-quick-add-btn">+ Button</button>
           <button type="button" id="btn-quick-add-text">+ Text</button>
-          <span>| <strong>CDN:</strong></span>
+          <span>| <strong>Packs (Offline):</strong></span>
           <label><input type="checkbox" class="cdn-chk" value="bootstrap"> Bootstrap 5</label>
           <label><input type="checkbox" class="cdn-chk" value="tailwind"> Tailwind</label>
           <label><input type="checkbox" class="cdn-chk" value="phaser"> Phaser 3</label>
@@ -855,6 +943,10 @@
             <div class="preview-header-row">
               <h2>Preview</h2>
               <div class="toolbar-group">
+                <select id="preview-engine-mode" class="inline-input" title="Preview Engine v2 Mode">
+                  <option value="quick">Quick Preview</option>
+                  <option value="liveserver">Live Server (VFS)</option>
+                </select>
                 <button type="button" id="btn-preview-edit-mode" title="Drag, resize & position elements from center (0,0)">Edit Layout</button>
                 <button type="button" class="device-btn" data-width="100%">Desktop</button>
                 <button type="button" class="device-btn" data-width="768px">Tablet</button>
@@ -888,6 +980,36 @@
           <div class="split-handle" id="split-handle" title="Drag to resize Preview and Editor"></div>
 
           <div class="editor-inspector" id="editor-inspector-pane">
+            <!-- CUSTOMIZE (SMART PROPERTIES: EASY / INTERMEDIATE / ADVANCED) -->
+            <div id="customize-panel" class="customize-panel">
+              <div class="customize-head">
+                <h2>Customize</h2>
+                <button type="button" id="btn-toggle-customize">Hide</button>
+              </div>
+              <div id="customize-body">
+                <div class="toolbar-group" style="justify-content: space-between; margin-bottom: 8px;">
+                  <label for="customize-target-select"><strong>Editing:</strong></label>
+                  <select id="customize-target-select" class="inline-input" style="flex: 1;">
+                    <option value="body">Page (body)</option>
+                  </select>
+                </div>
+                <div class="tier-tabs">
+                  <button type="button" class="tier-btn active" data-tier="easy">Easy</button>
+                  <button type="button" class="tier-btn" data-tier="intermediate">Intermediate</button>
+                  <button type="button" class="tier-btn" data-tier="advanced">Advanced</button>
+                </div>
+                <div id="customize-props-list"></div>
+                <div id="explain-this-box" class="explain-box" hidden>
+                  <div class="toolbar-group" style="justify-content: space-between; margin-bottom: 4px;">
+                    <div><strong id="explain-title"></strong><span class="explain-badge">Beginner Friendly</span></div>
+                    <button type="button" class="explain-btn" id="btn-close-explain">Close</button>
+                  </div>
+                  <div id="explain-desc"></div>
+                  <div id="explain-example" class="hint" style="margin-top: 4px;"></div>
+                </div>
+              </div>
+            </div>
+
             <div id="visual-builder-panel" hidden>
               <h2>Visual Builder (No Code)</h2>
               <p class="hint">Add blocks below and edit their text or color directly. Code is generated automatically.</p>
@@ -1281,7 +1403,8 @@
         </aside>
       </div>
       <div class="forum-bg-credit">
-        Default Background Credit: Castle landscape photo by <strong>tama66</strong> (<code>tama66-castle-10573188.jpg</code>). See <a href="#licenses" data-view="licenses">Licenses</a> for full copyright &amp; license details.
+        Default Background Credit: Castle landscape photo by <strong>tama66</strong> (<code>tama66-castle-10573188.jpg</code>). See <a href="#editions" data-view="editions">Editions &amp; Versions</a>
+      <a href="#licenses" data-view="licenses">Credits &amp; Licenses</a> for full copyright &amp; license details.
       </div>
     </section>
 
@@ -1311,10 +1434,7 @@
               <label for="profile-api">Gemini AI API Key (optional, stored locally):</label><br>
               <input type="password" id="profile-api" placeholder="AIza...">
             </p>
-            <p id="admin-pass-wrap" hidden>
-              <label for="profile-admin-pass">New Admin Password (leave blank to keep current):</label><br>
-              <input type="password" id="profile-admin-pass" minlength="6" placeholder="Min 6 characters...">
-            </p>
+
             <p>
               <label>
                 <input type="checkbox" id="profile-dev-debug"> Dev Debug (show console &amp; execution log)
@@ -1327,7 +1447,8 @@
 
         <div class="choice-card">
           <h2>Status &amp; Backup</h2>
-          <p><strong>Signed In As:</strong> <span id="profile-auth-status">Guest (Local)</span></p>
+          <p><strong>Signed In As:</strong> <span id="profile-auth-status">Guest (Offline Mode)</span></p>
+          <p id="profile-github-id-row" hidden><strong>GitHub Account ID:</strong> <span id="profile-github-id"></span></p>
           <p class="toolbar-group" id="profile-auth-actions" hidden>
             <button type="button" id="btn-profile-logout">Log Out</button>
             <button type="button" class="btn-danger" id="btn-delete-account">Delete Account</button>
@@ -1442,6 +1563,13 @@
             </div>
             <label><input type="checkbox" id="set-dev-debug"> Show Debug Panel</label>
           </div>
+          <div class="setting-row">
+            <div>
+              <strong>GitHub Auth Worker URL</strong>
+              <div class="hint">Cloudflare Worker URL for GitHub OAuth (optional; leave blank for Offline)</div>
+            </div>
+            <input type="text" id="set-auth-worker-url" class="inline-input" placeholder="https://m2de-auth.xxx.workers.dev">
+          </div>
         </div>
       </div>
 
@@ -1460,7 +1588,7 @@
     <!-- ABOUT US VIEW -->
     <section id="view-about" hidden>
       <h1>About us</h1>
-      <p>M2DE (Mango's 2D Engine) Beta v1.2 is a free, open-source web and game design tool by Mk59.</p>
+      <p>M2DE (Mango's 2D Engine) Beta v1.2 is a free web and game design tool created by Mk59.</p>
       <p>Active Server: <strong id="about-server">Detecting...</strong> | Status: Free</p>
     </section>
 
@@ -1519,14 +1647,13 @@
     <section id="view-changelog" hidden>
       <h1>Changelog (Beta v1.0 to Beta v1.2)</h1>
       <div class="lesson-card">
-        <h3>Beta v1.2 (Current)</h3>
+        <h3>Beta v1.2 (Current - Web Edition)</h3>
         <ul>
-          <li><strong>Dynamic Server Status:</strong> Automatically detects the live host (including GitHub Pages, Localhost, or Local File) and live Online/Offline status across Header, Profile, About, Rent, and Footer.</li>
-          <li><strong>Color-Coded Toolbox &amp; Pro 2D Commands:</strong> Added color-coded category borders and advanced commands: Gravity &amp; Jump, Particle Burst, 2D Camera Follow, Tilemap Grid, Sprite Frame Animation, Mouse Aim, Local High Score, Bootstrap 5, Flex Card Grid, and CSS Keyframes.</li>
-          <li><strong>Asset Treasure Trove &amp; Free Command Guide:</strong> Added <code>Commands &amp; Frameworks</code> category (including Add Bootstrap 5), custom command publishing, and a built-in Free Command &amp; Code Guide explaining all ready-made snippets.</li>
-          <li><strong>Saved Assets Bar &amp; Custom Engine Commands:</strong> Sprites/UI/BG saved from Assets appear in a drag-and-drop bar below Create; saved Commands are added directly to the M2DE 2D Game Engine toolbox.</li>
-          <li><strong>Settings, Dark Mode &amp; Account Management:</strong> Added dedicated Settings page (Dark Mode, Accent Color, Code Font Size, Auto-Run Delay, Tab Indent, Dev Console, Reset Data), Log Out &amp; Delete Account modal, and one-time Starter Guide.</li>
-          <li><strong>Editor Power-Ups &amp; Bug Fixes:</strong> Added <code>Ctrl+S</code> / <code>Ctrl+Enter</code> shortcuts, <code>console.log()</code> forwarding, 8-bit Sound Lab, Fix with AI, Version History, Visual Mode preservation, and JSON Backup/Restore sync.</li>
+          <li><strong>GitHub OAuth &amp; Email Check:</strong> Replaced local password auth with <strong>Continue with GitHub</strong> via Cloudflare Worker (<code>read:user</code>, <code>user:email</code>), verified-email enforcement, GitHub numeric ID profiles, and expiring signed sessions.</li>
+          <li><strong>Preview Engine v2 &amp; Edit Layout:</strong> Per-project isolated iframe runtimes, <code>projectId</code>/<code>buildId</code> guards, Quick Preview vs. Live Server (VFS Blob), and direct drag/resize with center-origin <code>(0, 0)</code> X/Y coordinates.</li>
+          <li><strong>Object-Scoped Customize &amp; Explain This:</strong> 3-tier Smart Properties (Easy / Intermediate / Advanced) targeting selected elements, 12 live CSS properties, single-step Undo sliders, and beginner-friendly explanations.</li>
+          <li><strong>Color-Coded Toolbox, Hover Tooltips &amp; Offline Packs:</strong> 2D Canvas, Physics, HUD, Patrol AI, Screen Shake, Gradient, Glass Card, Bootstrap-style &amp; 3D projection packs with zero external CDN dependencies.</li>
+          <li><strong>Multi-Tab Create, 8-Bit Sound Lab &amp; Community Forum:</strong> Chrome-style project tabs, Web Audio SFX generator, 2-column Forum with <code>tama66</code> landscape background + Mini Messenger, Settings + Dark Mode, <code>Editions &amp; Versions</code>, and 4-section <code>Credits &amp; Licenses</code> (Copyright &copy; 2026 Mk59. All Rights Reserved.).</li>
         </ul>
       </div>
       <div class="lesson-card">
@@ -1547,41 +1674,77 @@
         </ul>
       </div>
     </section>
-    <!-- LICENSES VIEW -->
-    <section id="view-licenses" hidden>
-      <h1>Licenses &amp; Copyright</h1>
+    <!-- CREDITS & LICENSES VIEW -->
+    <section id="view-licenses" class="bg-themed-view" hidden>
+      <h1>Credits &amp; Licenses</h1>
       <div class="lesson-card">
-        <h3>1. M2DE Engine Copyright &amp; MIT License</h3>
-        <p><strong>Copyright (c) 2026 Mk59.</strong> Mango's 2D Engine (M2DE) Beta v1.2 is open-source software released under the <strong>MIT License</strong>.</p>
-        <p class="hint">Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files, to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, provided that the above copyright notice and this permission notice appear in all copies.</p>
-      </div>
-      <div class="lesson-card">
-        <h3>2. Default Background Image Credit</h3>
-        <p><strong>Default Background (Forum, Assets, Learn, Profile, Settings):</strong> Castle mountain landscape photograph (<code>tama66-castle-10573188.jpg</code>) by <strong>tama66</strong>.</p>
-        <p class="hint">Used under free content / Pixabay license with attribution to <strong>tama66</strong>. Users may switch to a solid color or upload their own custom background in <strong>Settings</strong>.</p>
-      </div>
-      <div class="lesson-card">
-        <h3>3. Built-in Assets, Commands &amp; 8-Bit Sound Lab</h3>
+        <h3>1. Credits &amp; Acknowledgements</h3>
         <ul>
-          <li><strong>Built-in SVG Sprites, UI &amp; Code Commands:</strong> Created by <strong>Mk59.</strong> (CC0 / Free for personal and commercial use).</li>
-          <li><strong>8-Bit Sound Generator:</strong> Real-time Web Audio API synthesizer code generated client-side; free to export and use in any game.</li>
+          <li><strong>Mk59:</strong> Creator, owner, and copyright holder of Mango's 2D Engine (M2DE).</li>
+          <li><strong>Google Gemini:</strong> Acknowledged as an AI-assisted development tool used during implementation; not a co-owner, copyright holder, or independent author of M2DE.</li>
         </ul>
       </div>
       <div class="lesson-card">
-        <h3>4. Community Projects &amp; Forum Content</h3>
+        <h3>2. Open-source Licenses (Third-Party Dependencies)</h3>
+        <p class="hint">Any third-party dependencies retain their own respective licenses; this does not make M2DE itself MIT-licensed or open source.</p>
         <ul>
-          <li><strong>All Rights Reserved:</strong> Protected view-only builds; cannot be remixed without author permission.</li>
-          <li><strong>CC BY 4.0:</strong> Free to remix and adapt with visible credit to the original author.</li>
-          <li><strong>MIT Open Source:</strong> Free to use, modify, and remix in any project.</li>
+          <li><strong>Runtime Libraries:</strong> None — this single-file Web edition has no third-party npm or external CDN dependencies bundled at runtime.</li>
         </ul>
       </div>
       <div class="lesson-card">
-        <h3>5. Third-Party Optional CDN Libraries</h3>
+        <h3>3. Asset Attributions &amp; User-Created Content</h3>
         <ul>
-          <li><strong>Bootstrap 5:</strong> MIT License (The Bootstrap Authors).</li>
-          <li><strong>Tailwind CSS:</strong> MIT License (Tailwind Labs, Inc.).</li>
-          <li><strong>Phaser 3:</strong> MIT License (Photon Storm Ltd.).</li>
-          <li><strong>Three.js:</strong> MIT License (mrdoob &amp; contributors).</li>
+          <li><strong>Default Background Photograph:</strong> Castle mountain landscape (<code>tama66-castle-10573188.jpg</code>) by <strong>tama66</strong>, used under the Pixabay Content License with attribution.</li>
+          <li><strong>Built-in Graphics &amp; Sound Synthesizer:</strong> Inline SVG graphics and Web Audio API sound code bundled in M2DE.</li>
+          <li><strong>User-Created Content:</strong> Users retain ownership of their original creations and uploaded assets. Any license selected by a user for their own project applies solely to that project—never to M2DE itself or to other users' work—and no open-source license is automatically assigned without the user's choice.</li>
+        </ul>
+      </div>
+      <div class="lesson-card">
+        <h3>4. M2DE License</h3>
+        <p><strong>Copyright &copy; 2026 Mk59. All Rights Reserved.</strong></p>
+        <p class="hint">M2DE's original source code, branding, UI, documentation, and original assets are proprietary materials owned by Mk59. Reproduction, redistribution, modification, or commercial use of M2DE's proprietary materials requires permission from the copyright holder, unless otherwise permitted by applicable law.</p>
+      </div>
+    </section>
+
+    <!-- EDITIONS & VERSIONS VIEW -->
+    <section id="view-editions" class="bg-themed-view" hidden>
+      <h1>M2DE Editions &amp; Versions</h1>
+      <p class="hint">Complete overview of all M2DE Web and Offline builds.</p>
+      <div class="table-wrap">
+        <table>
+          <tr>
+            <th>Edition</th>
+            <th>Version</th>
+            <th>Runtime &amp; Storage</th>
+            <th>Target Use</th>
+          </tr>
+          <tr>
+            <td><strong>M2DE Web (GitHub Pages + OAuth)</strong></td>
+            <td>Beta v1.2</td>
+            <td>Single-file <code>index.html</code> + optional Cloudflare Worker (GitHub OAuth <code>read:user</code>, <code>user:email</code>) + LocalStorage</td>
+            <td>Static hosting on GitHub Pages with optional GitHub login</td>
+          </tr>
+          <tr>
+            <td><strong>M2DE Web (Modular Cloud)</strong></td>
+            <td>Beta V1.2.75a</td>
+            <td>Vite + modular <code>src/</code> + Supabase (PostgreSQL, RLS, Storage, Edge Functions, SHA-256 Creator Records)</td>
+            <td>Multi-user cloud projects, versioning, and community publishing</td>
+          </tr>
+          <tr>
+            <td><strong>M2DE Offline Desktop</strong></td>
+            <td>Offline v1.2</td>
+            <td>Zero-dependency native Windows launcher (<code>M2DE-Offline.exe</code>) + IExpress Setup, air-gapped network block, LocalStorage</td>
+            <td>100% offline creative studio isolated from the Internet</td>
+          </tr>
+        </table>
+      </div>
+      <div class="lesson-card" style="margin-top: 14px;">
+        <h3>Release History Summary</h3>
+        <ul>
+          <li><strong>Beta v1.0:</strong> Initial M2DE release (Home, Create, Forum, Profile, Dark Mode, Export/Import <code>.html</code>).</li>
+          <li><strong>Beta v1.1:</strong> Asset Market, syntax highlighting, error badges, Dev Debug, resizable split &amp; responsive layout.</li>
+          <li><strong>Beta v1.2:</strong> Multi-tab Create, Preview Engine v2 (Quick Preview &amp; Live Server VFS), Edit Layout X/Y, 3-tier Customize + Explain This, 8-bit Sound Lab, Settings, <code>tama66</code> background, and Credits &amp; Licenses.</li>
+          <li><strong>Beta V1.2.75a / Offline v1.2:</strong> Modular Supabase Cloud edition &amp; Air-Gapped Zero-Dependency Desktop edition with custom icon installer.</li>
         </ul>
       </div>
     </section>
@@ -1593,7 +1756,8 @@
       <a href="#contact" data-view="contact">Contact</a>
       <a href="#rent" data-view="rent">Rent</a>
       <a href="#changelog" data-view="changelog">Changelog</a>
-      <a href="#licenses" data-view="licenses">Licenses</a>
+      <a href="#editions" data-view="editions">Editions &amp; Versions</a>
+      <a href="#licenses" data-view="licenses">Credits &amp; Licenses</a>
     </div>
     <div class="hint">Copyright &copy; 2026 Mk59. | M2DE Beta v1.2 | Server: <span id="footer-server">Detecting...</span></div>
   </footer>
@@ -1633,46 +1797,19 @@
     </div>
   </div>
 
-  <!-- SIGN IN / SIGN UP MODAL -->
+  <!-- GITHUB OAUTH MODAL -->
   <div id="auth-modal" class="modal-overlay" hidden>
     <div class="modal-box">
       <div class="toolbar-group" style="justify-content: space-between; margin-bottom: 10px;">
-        <div class="toolbar-group">
-          <button type="button" id="tab-signin" class="btn-primary">Sign In</button>
-          <button type="button" id="tab-signup">Sign Up</button>
-        </div>
+        <strong>Sign In to M2DE Web</strong>
         <button type="button" id="btn-auth-close">Close</button>
       </div>
-
-      <form id="signin-form">
-        <p>
-          <label for="signin-user">Username or Email:</label><br>
-          <input type="text" id="signin-user" required>
-        </p>
-        <p>
-          <label for="signin-pass">Password:</label><br>
-          <input type="password" id="signin-pass" required>
-        </p>
-        <p><button type="submit" class="btn-primary">Sign In</button></p>
-      </form>
-
-      <form id="signup-form" hidden>
-        <p>
-          <label for="signup-user">Username:</label><br>
-          <input type="text" id="signup-user" placeholder="e.g. Alex99" required>
-        </p>
-        <p>
-          <label for="signup-email">Email:</label><br>
-          <input type="email" id="signup-email" placeholder="alex@example.com" required>
-        </p>
-        <p>
-          <label for="signup-pass">Password (min 4 chars):</label><br>
-          <input type="password" id="signup-pass" minlength="4" required>
-        </p>
-        <p><button type="submit" class="btn-primary">Create Account</button></p>
-      </form>
-
-      <p class="hint" id="auth-feedback"></p>
+      <p>Sign in with your GitHub account. M2DE only requests minimal permissions (<code>read:user</code> and <code>user:email</code>) and requires a verified GitHub email.</p>
+      <p class="hint">Using M2DE Offline? You can close this window and build locally without signing in.</p>
+      <div class="toolbar-group" style="margin-top: 12px;">
+        <button type="button" class="btn-primary" id="btn-github-login">Continue with GitHub</button>
+      </div>
+      <p class="hint" id="auth-feedback" style="margin-top: 10px;"></p>
     </div>
   </div>
 
@@ -1767,7 +1904,8 @@
         contact: document.getElementById('view-contact'),
         rent: document.getElementById('view-rent'),
         changelog: document.getElementById('view-changelog'),
-        licenses: document.getElementById('view-licenses')
+        licenses: document.getElementById('view-licenses'),
+        editions: document.getElementById('view-editions')
       };
 
       function showView(name, updateHash) {
@@ -1852,102 +1990,156 @@
         guideModal.hidden = false;
       }
 
-      // 4. Auth (Sign In, Sign Up, Log Out, Delete Account)
+      // 4. GitHub OAuth & Session (Cloudflare Worker, no M2DE passwords)
       var authModal = document.getElementById('auth-modal');
-      var tabSignin = document.getElementById('tab-signin');
-      var tabSignup = document.getElementById('tab-signup');
-      var signinForm = document.getElementById('signin-form');
-      var signupForm = document.getElementById('signup-form');
       var authFeedback = document.getElementById('auth-feedback');
       var openAuthBtn = document.getElementById('btn-open-auth');
       var signOutBtn = document.getElementById('btn-sign-out');
       var profileAuthStatus = document.getElementById('profile-auth-status');
+      var profileGithubIdRow = document.getElementById('profile-github-id-row');
+      var profileGithubIdEl = document.getElementById('profile-github-id');
       var profileAuthActions = document.getElementById('profile-auth-actions');
       var profileLogoutBtn = document.getElementById('btn-profile-logout');
       var deleteAccountBtn = document.getElementById('btn-delete-account');
       var deleteAccountModal = document.getElementById('delete-account-modal');
       var deleteAccountNameEl = document.getElementById('delete-account-name');
 
-      function hashPassword(raw) {
-        var str = 'm2de_salt_59::' + String(raw || '');
-        var h1 = 0x811c9dc5, h2 = 0xdeadbeef;
-        for (var i = 0; i < str.length; i++) {
-          h1 ^= str.charCodeAt(i);
-          h1 = Math.imul(h1, 0x01000193);
-          h2 ^= str.charCodeAt(i) + i;
-          h2 = Math.imul(h2, 0x85ebca6b);
-        }
-        return 'h$' + (h1 >>> 0).toString(16) + '_' + (h2 >>> 0).toString(16);
-      }
-      var ADMIN_DEFAULT_HASH = hashPassword('Mk59@Admin2026');
-      var defaultUsers = [{ username: 'Mk59.', email: 'mk59@m2de.local', passHash: ADMIN_DEFAULT_HASH, role: 'admin', avatar: avatarPresets[0], bio: 'Creator & Admin of M2DE.' }];
-      var users = safeGet('m2de_users', defaultUsers).map(function (u) {
-        if (u.username === 'Mk59.') {
-          u.role = 'admin';
-          if (!u.passHash) { u.passHash = ADMIN_DEFAULT_HASH; delete u.pass; }
-        } else if (u.pass && !u.passHash) {
-          u.passHash = hashPassword(u.pass);
-          delete u.pass;
-        }
-        return u;
-      });
-      safeSet('m2de_users', users);
-      var sessionUser = safeGet('m2de_session', null);
+      var profilesByGithubId = safeGet('m2de_profiles_by_id', {});
+      var sessionUser = null; // Loaded only from verified Worker /auth/me session
       var profile = safeGet('m2de_profile', {
-        username: sessionUser ? sessionUser.username : 'Guest',
-        bio: sessionUser ? sessionUser.bio : 'Learning web & game design with M2DE.',
+        githubId: null,
+        username: 'Guest',
+        bio: 'Learning web & game design with M2DE.',
         apiKey: '',
         devDebug: false,
-        avatar: sessionUser ? sessionUser.avatar : avatarPresets[4]
+        avatar: avatarPresets[4]
       });
       if (!profile.avatar) profile.avatar = avatarPresets[4];
 
-      function syncSignedInUserRecord() {
-        if (!sessionUser) return;
-        sessionUser.username = profile.username;
-        sessionUser.bio = profile.bio;
-        sessionUser.avatar = profile.avatar;
-        safeSet('m2de_session', sessionUser);
-        var idx = users.findIndex(function (u) { return u.email === sessionUser.email; });
-        if (idx >= 0) {
-          users[idx].username = profile.username;
-          users[idx].bio = profile.bio;
-          users[idx].avatar = profile.avatar;
-          safeSet('m2de_users', users);
-        }
+      function getAuthWorkerUrl() {
+        var raw = (settings && settings.authWorkerUrl) || window.M2DE_AUTH_WORKER_URL || '';
+        return String(raw).trim().replace(/\/+$/, '');
       }
 
-      function switchAuthTab(mode) {
-        var isIn = mode === 'in';
-        signinForm.hidden = !isIn;
-        signupForm.hidden = isIn;
-        tabSignin.className = isIn ? 'btn-primary' : '';
-        tabSignup.className = isIn ? '' : 'btn-primary';
-        authFeedback.textContent = '';
+      function upsertProfileForGithubUser(ghUser) {
+        var gid = String(ghUser.githubId);
+        var existing = profilesByGithubId[gid];
+        var record = {
+          githubId: gid,
+          username: ghUser.username,
+          email: ghUser.email,
+          avatar: ghUser.avatarUrl || (existing && existing.avatar) || avatarPresets[0],
+          bio: (existing && existing.bio) || 'M2DE Creator',
+          createdAt: (existing && existing.createdAt) || new Date().toISOString(),
+          updatedAt: new Date().toISOString()
+        };
+        profilesByGithubId[gid] = record;
+        safeSet('m2de_profiles_by_id', profilesByGithubId);
+        profile.githubId = gid;
+        profile.username = record.username;
+        profile.email = record.email;
+        profile.avatar = record.avatar;
+        profile.bio = record.bio;
+        safeSet('m2de_profile', profile);
       }
-      tabSignin.addEventListener('click', function () { switchAuthTab('in'); });
-      tabSignup.addEventListener('click', function () { switchAuthTab('up'); });
-      openAuthBtn.addEventListener('click', function () {
-        if (sessionUser || (profile.username && profile.username !== 'Guest')) {
-          syncProfileUI();
+
+      function getSessionToken() {
+        return safeGet('m2de_worker_session_token', '');
+      }
+
+      async function checkGithubSessionFromWorker() {
+        var params = new URLSearchParams(window.location.search || '');
+        var authErr = params.get('m2de_auth_error');
+        var sessionTokenParam = params.get('m2de_session');
+        if (sessionTokenParam) {
+          safeSet('m2de_worker_session_token', sessionTokenParam);
+        }
+        if (authErr || sessionTokenParam) {
+          try { history.replaceState(null, '', window.location.pathname + window.location.hash); } catch (e) {}
+        }
+        if (authErr) {
+          authModal.hidden = false;
+          authFeedback.className = 'hint status-error';
+          if (authErr === 'unverified_email') {
+            authFeedback.textContent = 'GitHub account has no verified email. Please verify an email in GitHub Settings -> Emails and try again.';
+          } else {
+            authFeedback.textContent = 'GitHub login failed (' + authErr + '). Please try again.';
+          }
           return;
         }
-        switchAuthTab('in');
-        authModal.hidden = false;
-      });
-      document.getElementById('btn-auth-close').addEventListener('click', function () { authModal.hidden = true; });
 
-      function performLogOut() {
+        var workerUrl = getAuthWorkerUrl();
+        var token = getSessionToken();
+        if (!workerUrl || !token) return;
+        try {
+          var res = await fetch(workerUrl + '/auth/me', {
+            headers: { 'Authorization': 'Bearer ' + token }
+          });
+          if (!res.ok) {
+            safeSet('m2de_worker_session_token', '');
+            if (sessionUser) performLocalResetToGuest();
+            return;
+          }
+          var data = await res.json();
+          if (data && data.authenticated && data.user && data.user.githubId && data.user.email) {
+            sessionUser = data.user;
+            upsertProfileForGithubUser(sessionUser);
+            syncProfileUI();
+            renderForum();
+            renderPublishedProjects();
+            if (sessionTokenParam) showToast('Signed in via GitHub as ' + sessionUser.username);
+          }
+        } catch (e) {
+          // Offline or Worker unreachable: M2DE Offline continues normally
+        }
+      }
+
+      function performLocalResetToGuest() {
         sessionUser = null;
-        safeSet('m2de_session', null);
+        profile.githubId = null;
         profile.username = 'Guest';
+        profile.email = '';
         profile.avatar = avatarPresets[4];
         safeSet('m2de_profile', profile);
         syncProfileUI();
         renderForum();
         renderPublishedProjects();
+      }
+
+      async function performLogOut() {
+        var workerUrl = getAuthWorkerUrl();
+        var token = getSessionToken();
+        if (workerUrl && token) {
+          try {
+            await fetch(workerUrl + '/auth/logout', {
+              method: 'POST',
+              headers: { 'Authorization': 'Bearer ' + token }
+            });
+          } catch (e) {}
+        }
+        safeSet('m2de_worker_session_token', '');
+        performLocalResetToGuest();
         showToast('Logged out.');
       }
+
+      openAuthBtn.addEventListener('click', function () {
+        if (sessionUser) { syncProfileUI(); return; }
+        authFeedback.textContent = '';
+        authModal.hidden = false;
+      });
+      document.getElementById('btn-auth-close').addEventListener('click', function () { authModal.hidden = true; });
+
+      document.getElementById('btn-github-login').addEventListener('click', function () {
+        var workerUrl = getAuthWorkerUrl();
+        if (!workerUrl) {
+          authFeedback.className = 'hint status-error';
+          authFeedback.textContent = 'GitHub Auth Worker URL is not set. Configure it in Settings -> GitHub Auth Worker URL, or use M2DE Offline as Guest.';
+          return;
+        }
+        var returnOrigin = window.location.origin + window.location.pathname;
+        window.location.href = workerUrl + '/auth/login?origin=' + encodeURIComponent(returnOrigin);
+      });
+
       signOutBtn.addEventListener('click', performLogOut);
       profileLogoutBtn.addEventListener('click', performLogOut);
 
@@ -1958,55 +2150,15 @@
       document.getElementById('btn-del-acc-cancel').addEventListener('click', function () {
         deleteAccountModal.hidden = true;
       });
-      document.getElementById('btn-del-acc-confirm').addEventListener('click', function () {
-        var targetName = (sessionUser && sessionUser.username) || profile.username;
-        users = users.filter(function (u) {
-          return u.username.toLowerCase() !== String(targetName).toLowerCase();
-        });
-        safeSet('m2de_users', users);
+      document.getElementById('btn-del-acc-confirm').addEventListener('click', async function () {
+        var gid = sessionUser && sessionUser.githubId ? String(sessionUser.githubId) : null;
+        if (gid && profilesByGithubId[gid]) {
+          delete profilesByGithubId[gid];
+          safeSet('m2de_profiles_by_id', profilesByGithubId);
+        }
         deleteAccountModal.hidden = true;
-        performLogOut();
-        showToast('Account "' + targetName + '" deleted.');
-      });
-
-      signinForm.addEventListener('submit', function (e) {
-        e.preventDefault();
-        var idInput = document.getElementById('signin-user').value.trim();
-        var pass = document.getElementById('signin-pass').value;
-        var passH = hashPassword(pass);
-        var found = users.find(function (u) {
-          var matchId = u.username.toLowerCase() === idInput.toLowerCase() || u.email.toLowerCase() === idInput.toLowerCase();
-          return matchId && (u.passHash ? u.passHash === passH : u.pass === pass);
-        });
-        if (!found) { authFeedback.textContent = 'Invalid username/email or password.'; authFeedback.className = 'hint status-error'; return; }
-        sessionUser = found; safeSet('m2de_session', sessionUser);
-        profile.username = found.username; profile.bio = found.bio || profile.bio; profile.avatar = found.avatar || avatarPresets[0];
-        safeSet('m2de_profile', profile);
-        syncProfileUI(); renderForum(); renderPublishedProjects();
-        authModal.hidden = true; signinForm.reset();
-        showToast('Signed in as ' + profile.username);
-      });
-
-      signupForm.addEventListener('submit', function (e) {
-        e.preventDefault();
-        var uname = document.getElementById('signup-user').value.trim();
-        var email = document.getElementById('signup-email').value.trim();
-        var pass = document.getElementById('signup-pass').value;
-        var reserved = ['mk59.', 'mk59', 'admin', 'administrator'];
-        if (reserved.indexOf(uname.toLowerCase()) >= 0 || email.toLowerCase() === 'mk59@m2de.local') {
-          authFeedback.textContent = 'That username/email is reserved for Admin.'; authFeedback.className = 'hint status-error'; return;
-        }
-        if (users.some(function (u) { return u.username.toLowerCase() === uname.toLowerCase() || u.email.toLowerCase() === email.toLowerCase(); })) {
-          authFeedback.textContent = 'Username or email already exists.'; authFeedback.className = 'hint status-error'; return;
-        }
-        var newUser = { username: uname, email: email, passHash: hashPassword(pass), role: 'user', avatar: makeAvatarSvg('#0055cc', '#ffffff', uname.slice(0, 1).toUpperCase() || 'U'), bio: 'M2DE Creator' };
-        users.push(newUser); safeSet('m2de_users', users);
-        sessionUser = newUser; safeSet('m2de_session', sessionUser);
-        profile.username = newUser.username; profile.bio = newUser.bio; profile.avatar = newUser.avatar;
-        safeSet('m2de_profile', profile);
-        syncProfileUI(); renderForum(); renderPublishedProjects();
-        authModal.hidden = true; signupForm.reset();
-        showToast('Account created: ' + profile.username);
+        await performLogOut();
+        showToast('M2DE profile deleted.');
       });
 
       // 5. Profile & Dev Debug
@@ -2068,20 +2220,18 @@
         reader.readAsDataURL(file);
       });
 
-      function syncProfileUI() {
-        if (!sessionUser && profile.username && profile.username !== 'Guest') {
-          var matched = users.find(function (u) { return u.username.toLowerCase() === profile.username.toLowerCase(); });
-          if (matched) {
-            sessionUser = matched;
-            safeSet('m2de_session', sessionUser);
-          }
+      function syncSignedInUserRecord() {
+        if (profile.githubId && profilesByGithubId[String(profile.githubId)]) {
+          profilesByGithubId[String(profile.githubId)].username = profile.username;
+          profilesByGithubId[String(profile.githubId)].bio = profile.bio;
+          profilesByGithubId[String(profile.githubId)].avatar = profile.avatar;
+          profilesByGithubId[String(profile.githubId)].updatedAt = new Date().toISOString();
+          safeSet('m2de_profiles_by_id', profilesByGithubId);
         }
-        var isSignedIn = Boolean(sessionUser) || (Boolean(profile.username) && profile.username !== 'Guest');
-        var isAdmin = Boolean(sessionUser && sessionUser.role === 'admin');
-        var adminBadgeEl = document.getElementById('header-admin-badge');
-        var adminPassWrap = document.getElementById('admin-pass-wrap');
-        if (adminBadgeEl) adminBadgeEl.hidden = !isAdmin;
-        if (adminPassWrap) adminPassWrap.hidden = !isAdmin;
+      }
+
+      function syncProfileUI() {
+        var isSignedIn = Boolean(sessionUser && sessionUser.githubId);
         headerAccountEl.textContent = profile.username || 'Guest';
         headerAvatarEl.src = profile.avatar;
         profileAvatarPreviewEl.src = profile.avatar;
@@ -2095,35 +2245,23 @@
         signOutBtn.hidden = !isSignedIn;
         signOutBtn.style.display = isSignedIn ? '' : 'none';
         if (profileAuthActions) profileAuthActions.hidden = !isSignedIn;
-        if (deleteAccountBtn) deleteAccountBtn.hidden = isAdmin;
+        if (deleteAccountBtn) deleteAccountBtn.hidden = !isSignedIn;
+        if (profileGithubIdRow) profileGithubIdRow.hidden = !isSignedIn;
+        if (profileGithubIdEl) profileGithubIdEl.textContent = isSignedIn ? String(sessionUser.githubId) : '';
         if (isSignedIn) authModal.hidden = true;
-        profileAuthStatus.textContent = sessionUser
-          ? sessionUser.username + ' (' + sessionUser.email + ')'
-          : (isSignedIn ? profile.username + ' (Local Account)' : 'Guest (Not signed in)');
+        profileAuthStatus.textContent = isSignedIn
+          ? sessionUser.username + ' (' + sessionUser.email + ' - Verified via GitHub)'
+          : 'Guest (Offline Mode)';
       }
       syncProfileUI();
       renderAvatarPicker();
 
       document.getElementById('profile-form').addEventListener('submit', function (e) {
         e.preventDefault();
-        var nextName = profileUsernameEl.value.trim() || 'Guest';
-        var isAdminUser = Boolean(sessionUser && sessionUser.role === 'admin');
-        if (!isAdminUser && ['mk59.', 'mk59', 'admin', 'administrator'].indexOf(nextName.toLowerCase()) >= 0) {
-          profileFeedbackEl.textContent = 'Username "' + nextName + '" is reserved for Admin.';
-          profileFeedbackEl.className = 'hint status-error';
-          return;
-        }
-        profile.username = nextName;
+        profile.username = profileUsernameEl.value.trim() || 'Guest';
         profile.bio = profileBioEl.value.trim();
         profile.apiKey = profileApiEl.value.trim();
         profile.devDebug = profileDevDebugEl.checked;
-        var newAdminPassEl = document.getElementById('profile-admin-pass');
-        if (isAdminUser && newAdminPassEl && newAdminPassEl.value.trim().length >= 6) {
-          sessionUser.passHash = hashPassword(newAdminPassEl.value.trim());
-          var aIdx = users.findIndex(function (u) { return u.role === 'admin'; });
-          if (aIdx >= 0) { users[aIdx].passHash = sessionUser.passHash; safeSet('m2de_users', users); }
-          newAdminPassEl.value = '';
-        }
         var ok = safeSet('m2de_profile', profile);
         syncSignedInUserRecord();
         syncProfileUI(); renderForum(); renderPublishedProjects();
@@ -2140,6 +2278,7 @@
       var setDebounceEl = document.getElementById('set-debounce');
       var setTabIndentEl = document.getElementById('set-tab-indent');
       var setDevDebugEl = document.getElementById('set-dev-debug');
+      var setAuthWorkerEl = document.getElementById('set-auth-worker-url');
       var setBgModeEl = document.getElementById('set-bg-mode');
       var setBgUploadEl = document.getElementById('set-bg-upload');
 
@@ -2152,6 +2291,15 @@
         setDebounceEl.value = String(settings.debounceMs || 350);
         setTabIndentEl.checked = settings.tabIndent !== false;
         setDevDebugEl.checked = Boolean(profile.devDebug);
+        if (setAuthWorkerEl) setAuthWorkerEl.value = settings.authWorkerUrl || '';
+      }
+      if (setAuthWorkerEl) {
+        setAuthWorkerEl.addEventListener('change', function () {
+          settings.authWorkerUrl = setAuthWorkerEl.value.trim().replace(/\/+$/, '');
+          safeSet('m2de_settings', settings);
+          showToast('GitHub Auth Worker URL saved.');
+          checkGithubSessionFromWorker();
+        });
       }
 
       setBgModeEl.addEventListener('change', function () {
@@ -2219,15 +2367,15 @@
       document.getElementById('btn-open-reset-modal').addEventListener('click', function () { resetModal.hidden = false; });
       document.getElementById('btn-reset-cancel').addEventListener('click', function () { resetModal.hidden = true; });
       document.getElementById('btn-reset-confirm').addEventListener('click', function () {
-        ['m2de_theme', 'm2de_settings', 'm2de_custom_bg', 'm2de_users', 'm2de_session', 'm2de_profile', 'm2de_history', 'm2de_projects', 'm2de_published', 'm2de_assets', 'm2de_saved_bar', 'm2de_saved_cmds', 'm2de_forum', 'm2de_course_done'].forEach(function (k) {
+        ['m2de_theme', 'm2de_settings', 'm2de_custom_bg', 'm2de_profiles_by_id', 'm2de_profile', 'm2de_history', 'm2de_projects', 'm2de_published', 'm2de_assets', 'm2de_saved_bar', 'm2de_saved_cmds', 'm2de_forum', 'm2de_course_done'].forEach(function (k) {
           try { localStorage.removeItem(k); } catch (e) {}
         });
         resetModal.hidden = true;
-        settings = { accent: 'blue', fontSize: '13px', defaultMode: 'code', debounceMs: 350, tabIndent: true };
+        settings = { accent: 'blue', fontSize: '13px', defaultMode: 'code', debounceMs: 350, tabIndent: true, authWorkerUrl: '' };
         applyAppearance();
-        users = defaultUsers.slice();
+        profilesByGithubId = {};
         sessionUser = null;
-        profile = { username: 'Guest', bio: 'Learning web & game design with M2DE.', apiKey: '', devDebug: false, avatar: avatarPresets[4] };
+        profile = { githubId: null, username: 'Guest', bio: 'Learning web & game design with M2DE.', apiKey: '', devDebug: false, avatar: avatarPresets[4] };
         versionHistory = [];
         completedLessons = [];
         marketAssets = defaultAssets.slice();
@@ -2263,6 +2411,327 @@
       var paneHtml = document.getElementById('pane-html');
       var paneCss = document.getElementById('pane-css');
       var paneJs = document.getElementById('pane-js');
+      // Smart Properties v2 (Object-Scoped Customize + 12 Properties + Optimized Undo)
+      var customizeTier = safeGet('m2de_custom_tier', 'easy');
+      var customizeTarget = 'body';
+      var customTargetStates = {};
+      var sliderUndoCaptured = false;
+
+      function getTargetState(sel) {
+        if (!customTargetStates[sel]) {
+          customTargetStates[sel] = {
+            fontSize: 15, padding: 14, margin: 10, radius: 8, opacity: 1,
+            align: 'left', direction: 'column', bg: '', color: '',
+            border: 'none', width: 'auto', height: 'auto'
+          };
+        }
+        return customTargetStates[sel];
+      }
+
+      var smartPropDefs = [
+        {
+          key: 'bg', type: 'color',
+          easyLabel: 'Background Color', interLabel: 'background-color', advLabel: '--m2de-bg',
+          presets: [{ label: 'White', val: '#ffffff' }, { label: 'Sky', val: '#eaf3ff' }, { label: 'Mint', val: '#eafaf1' }, { label: 'Dark', val: '#1e2128' }],
+          explainTitle: 'Background Color (background-color)',
+          explainDesc: 'Fills the inside background of the selected button, box, or page.',
+          explainEx: 'Example: Give a Play button a bright blue background so users notice it.'
+        },
+        {
+          key: 'color', type: 'color',
+          easyLabel: 'Text Color', interLabel: 'color', advLabel: '--m2de-color',
+          presets: [{ label: 'Black', val: '#111111' }, { label: 'White', val: '#ffffff' }, { label: 'Blue', val: '#0055cc' }, { label: 'Green', val: '#1b6e2d' }],
+          explainTitle: 'Text Color (color)',
+          explainDesc: 'Changes the color of letters inside the selected element.',
+          explainEx: 'Example: Use White text on a Dark background so it stays easy to read.'
+        },
+        {
+          key: 'border', type: 'choice',
+          easyLabel: 'Border', interLabel: 'border', advLabel: '--m2de-border',
+          presets: [
+            { label: 'None', val: 'none' },
+            { label: 'Thin', val: '1px solid #999999' },
+            { label: 'Bold Blue', val: '2px solid #0055cc' },
+            { label: 'Dashed', val: '2px dashed #7c3aed' }
+          ],
+          explainTitle: 'Border (border)',
+          explainDesc: 'Draws an outline frame around a box, card, or button.',
+          explainEx: 'Example: "Bold Blue" highlights your main game box.'
+        },
+        {
+          key: 'width', type: 'choice',
+          easyLabel: 'Width', interLabel: 'width', advLabel: '--m2de-width',
+          presets: [
+            { label: 'Auto', val: 'auto' },
+            { label: 'Small (140px)', val: '140px' },
+            { label: 'Medium (260px)', val: '260px' },
+            { label: 'Full (100%)', val: '100%' }
+          ],
+          explainTitle: 'Width (width)',
+          explainDesc: 'Controls how wide the selected element stretches horizontally.',
+          explainEx: 'Example: Set a button to "Full (100%)" on mobile screens.'
+        },
+        {
+          key: 'height', type: 'choice',
+          easyLabel: 'Height', interLabel: 'height', advLabel: '--m2de-height',
+          presets: [
+            { label: 'Auto', val: 'auto' },
+            { label: 'Short (42px)', val: '42px' },
+            { label: 'Box (120px)', val: '120px' },
+            { label: 'Tall (220px)', val: '220px' }
+          ],
+          explainTitle: 'Height (height)',
+          explainDesc: 'Controls how tall the selected element is vertically.',
+          explainEx: 'Example: Use "Box (120px)" for cards or mini game panels.'
+        },
+        {
+          key: 'fontSize', unit: 'px', min: 11, max: 32, step: 1,
+          easyLabel: 'Text Size', interLabel: 'font-size', advLabel: '--m2de-font-size',
+          presets: [{ label: 'Small', val: 12 }, { label: 'Medium', val: 15 }, { label: 'Large', val: 20 }, { label: 'Huge', val: 28 }],
+          explainTitle: 'Text Size (font-size)',
+          explainDesc: 'Controls how big or small your words appear on the screen.',
+          explainEx: 'Example: Use "Huge" for game titles and "Medium" for normal reading.'
+        },
+        {
+          key: 'padding', unit: 'px', min: 0, max: 40, step: 2,
+          easyLabel: 'Inner Space', interLabel: 'padding', advLabel: '--m2de-padding',
+          presets: [{ label: 'Tight', val: 6 }, { label: 'Normal', val: 14 }, { label: 'Spacious', val: 24 }],
+          explainTitle: 'Inner Space (padding)',
+          explainDesc: 'Padding is the breathing room between your text and the inside edge of a box or button.',
+          explainEx: 'Example: Increasing Inner Space on a button gives the words inside more room so it looks less cramped.'
+        },
+        {
+          key: 'margin', unit: 'px', min: 0, max: 40, step: 2,
+          easyLabel: 'Outer Space', interLabel: 'margin', advLabel: '--m2de-margin',
+          presets: [{ label: 'Tight', val: 4 }, { label: 'Normal', val: 12 }, { label: 'Wide', val: 24 }],
+          explainTitle: 'Outer Space (margin)',
+          explainDesc: 'Margin is the empty gap outside a box that pushes neighboring items away.',
+          explainEx: 'Example: Adding Outer Space keeps buttons from touching each other.'
+        },
+        {
+          key: 'radius', unit: 'px', min: 0, max: 30, step: 2,
+          easyLabel: 'Corners', interLabel: 'border-radius', advLabel: '--m2de-radius',
+          presets: [{ label: 'Sharp', val: 0 }, { label: 'Rounded', val: 8 }, { label: 'Pill', val: 24 }],
+          explainTitle: 'Corners (border-radius)',
+          explainDesc: 'Rounds the sharp corners of buttons, cards, and boxes.',
+          explainEx: 'Example: Set to "Pill" for smooth, modern game buttons.'
+        },
+        {
+          key: 'opacity', unit: '', min: 0.2, max: 1, step: 0.1,
+          easyLabel: 'See-Through', interLabel: 'opacity', advLabel: '--m2de-opacity',
+          presets: [{ label: 'Solid', val: 1 }, { label: 'Soft', val: 0.75 }, { label: 'Ghost', val: 0.4 }],
+          explainTitle: 'See-Through (opacity)',
+          explainDesc: 'Controls how solid or transparent your selected element looks (1 = solid, 0.4 = ghost).',
+          explainEx: 'Example: Use "Soft" or "Ghost" for floating pause menus.'
+        },
+        {
+          key: 'align', type: 'choice',
+          easyLabel: 'Alignment', interLabel: 'text-align', advLabel: '--m2de-align',
+          presets: [{ label: 'Left', val: 'left' }, { label: 'Center', val: 'center' }, { label: 'Right', val: 'right' }],
+          explainTitle: 'Alignment (text-align)',
+          explainDesc: 'Lines up text inside the selected element to the Left, Center, or Right.',
+          explainEx: 'Example: Center alignment works great for game start screens.'
+        },
+        {
+          key: 'direction', type: 'choice',
+          easyLabel: 'Arrange Items', interLabel: 'flex-direction', advLabel: '--m2de-direction',
+          presets: [{ label: 'Top to Bottom', val: 'column' }, { label: 'Side by Side', val: 'row' }],
+          explainTitle: 'Arrange Items (flex-direction)',
+          explainDesc: 'Decides whether items inside this container stack vertically or sit side by side.',
+          explainEx: 'Example: Choose "Side by Side" to place buttons next to each other.'
+        }
+      ];
+
+      var customizeTargetSelect = document.getElementById('customize-target-select');
+      var customizePropsEl = document.getElementById('customize-props-list');
+      var explainBoxEl = document.getElementById('explain-this-box');
+      var explainTitleEl = document.getElementById('explain-title');
+      var explainDescEl = document.getElementById('explain-desc');
+      var explainExEl = document.getElementById('explain-example');
+      var customizeBodyEl = document.getElementById('customize-body');
+      var toggleCustomizeBtn = document.getElementById('btn-toggle-customize');
+
+      toggleCustomizeBtn.addEventListener('click', function () {
+        customizeBodyEl.hidden = !customizeBodyEl.hidden;
+        toggleCustomizeBtn.textContent = customizeBodyEl.hidden ? 'Open' : 'Hide';
+      });
+      document.getElementById('btn-close-explain').addEventListener('click', function () { explainBoxEl.hidden = true; });
+
+      function showExplainFor(def) {
+        explainTitleEl.textContent = def.explainTitle;
+        explainDescEl.textContent = def.explainDesc;
+        explainExEl.textContent = def.explainEx;
+        explainBoxEl.hidden = false;
+      }
+
+      function refreshCustomizeTargets() {
+        if (!customizeTargetSelect) return;
+        var prev = customizeTargetSelect.value || customizeTarget || 'body';
+        var opts = [{ val: 'body', label: 'Page (body)' }];
+        var doc = new DOMParser().parseFromString(htmlInput.value || '', 'text/html');
+        Array.prototype.forEach.call(doc.body.querySelectorAll('[id]'), function (el) {
+          var sel = '#' + el.id;
+          if (!opts.some(function (o) { return o.val === sel; })) {
+            opts.push({ val: sel, label: '<' + el.tagName.toLowerCase() + '> ' + sel });
+          }
+        });
+        customizeTargetSelect.innerHTML = '';
+        opts.forEach(function (o) {
+          var op = document.createElement('option');
+          op.value = o.val; op.textContent = o.label;
+          customizeTargetSelect.appendChild(op);
+        });
+        customizeTarget = opts.some(function (o) { return o.val === prev; }) ? prev : 'body';
+        customizeTargetSelect.value = customizeTarget;
+      }
+
+      customizeTargetSelect.addEventListener('change', function () {
+        customizeTarget = customizeTargetSelect.value || 'body';
+        renderCustomizePanel();
+      });
+
+      function applySmartPropertiesToCss(skipUndo) {
+        if (!skipUndo) pushUndo();
+        var sel = customizeTarget || 'body';
+        var st = getTargetState(sel);
+        var safeTag = sel.replace(/[^a-zA-Z0-9_-]/g, '_');
+        var startMark = '/* M2DE-SMART:' + safeTag + ' */';
+        var endMark = '/* /M2DE-SMART:' + safeTag + ' */';
+        var css = cssInput.value || '';
+        var re = new RegExp(startMark.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '[\\s\\S]*?' + endMark.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\n?', 'g');
+        css = css.replace(re, '').trim();
+
+        var rules = [
+          '  font-size: ' + st.fontSize + 'px;',
+          '  padding: ' + st.padding + 'px;',
+          '  margin: ' + st.margin + 'px;',
+          '  border-radius: ' + st.radius + 'px;',
+          '  opacity: ' + st.opacity + ';',
+          '  text-align: ' + st.align + ';'
+        ];
+        if (st.bg) rules.push('  background-color: ' + st.bg + ';');
+        if (st.color) rules.push('  color: ' + st.color + ';');
+        if (st.border && st.border !== 'none') rules.push('  border: ' + st.border + ';');
+        if (st.width && st.width !== 'auto') rules.push('  width: ' + st.width + ';');
+        if (st.height && st.height !== 'auto') rules.push('  height: ' + st.height + ';');
+        if (sel === 'body' || st.direction === 'row') {
+          rules.push('  display: flex;', '  flex-direction: ' + st.direction + ';', '  flex-wrap: wrap;', '  gap: ' + st.margin + 'px;');
+        }
+
+        var varBlock = '';
+        if (customizeTier === 'advanced') {
+          varBlock = ':root { --m2de-font-size: ' + st.fontSize + 'px; --m2de-padding: ' + st.padding + 'px; --m2de-margin: ' + st.margin + 'px; --m2de-radius: ' + st.radius + 'px; --m2de-opacity: ' + st.opacity + '; }\n';
+        }
+        var smartBlock = startMark + '\n' + varBlock + sel + ' {\n' + rules.join('\n') + '\n}\n' + endMark;
+        cssInput.value = css ? (css + '\n\n' + smartBlock) : smartBlock;
+        renderPreview('SMART_PROP');
+      }
+
+      function renderCustomizePanel() {
+        document.querySelectorAll('.tier-btn').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-tier') === customizeTier);
+        });
+        var st = getTargetState(customizeTarget || 'body');
+        customizePropsEl.innerHTML = '';
+        smartPropDefs.forEach(function (def) {
+          var row = document.createElement('div');
+          row.className = 'prop-row';
+          var head = document.createElement('div');
+          head.className = 'prop-row-head';
+          var lbl = document.createElement('strong');
+          var curVal = (st[def.key] || 'auto') + (def.unit || '');
+          if (customizeTier === 'easy') lbl.textContent = def.easyLabel;
+          else if (customizeTier === 'intermediate') lbl.textContent = def.interLabel + ': ' + curVal;
+          else lbl.textContent = def.advLabel + ': ' + curVal;
+
+          var expBtn = document.createElement('button');
+          expBtn.type = 'button'; expBtn.className = 'explain-btn'; expBtn.textContent = 'Explain';
+          expBtn.addEventListener('click', function () { showExplainFor(def); });
+          head.appendChild(lbl); head.appendChild(expBtn);
+          row.appendChild(head);
+
+          var ctrlWrap = document.createElement('div');
+          ctrlWrap.className = 'prop-presets';
+          if (def.type === 'color') {
+            var cInp = document.createElement('input');
+            cInp.type = 'color';
+            cInp.value = st[def.key] || (def.key === 'bg' ? '#ffffff' : '#111111');
+            cInp.addEventListener('pointerdown', function () { pushUndo(); });
+            cInp.addEventListener('input', function () {
+              st[def.key] = cInp.value;
+              applySmartPropertiesToCss(true);
+            });
+            ctrlWrap.appendChild(cInp);
+            def.presets.forEach(function (pr) {
+              var pb = document.createElement('button');
+              pb.type = 'button';
+              pb.className = 'prop-preset-btn' + (st[def.key] === pr.val ? ' active' : '');
+              pb.textContent = pr.label;
+              pb.addEventListener('click', function () {
+                st[def.key] = pr.val;
+                applySmartPropertiesToCss(false);
+                renderCustomizePanel();
+              });
+              ctrlWrap.appendChild(pb);
+            });
+          } else if (customizeTier === 'easy' || def.type === 'choice') {
+            def.presets.forEach(function (pr) {
+              var pb = document.createElement('button');
+              pb.type = 'button';
+              pb.className = 'prop-preset-btn' + (st[def.key] === pr.val ? ' active' : '');
+              pb.textContent = customizeTier === 'easy' ? pr.label : (pr.label + ' (' + pr.val + (def.unit || '') + ')');
+              pb.addEventListener('click', function () {
+                st[def.key] = pr.val;
+                applySmartPropertiesToCss(false);
+                renderCustomizePanel();
+              });
+              ctrlWrap.appendChild(pb);
+            });
+          } else {
+            var slider = document.createElement('input');
+            slider.type = 'range';
+            slider.min = def.min; slider.max = def.max; slider.step = def.step;
+            slider.value = st[def.key];
+            slider.style.flex = '1';
+            var numInp = document.createElement('input');
+            numInp.type = 'number';
+            numInp.min = def.min; numInp.max = def.max; numInp.step = def.step;
+            numInp.value = st[def.key];
+            numInp.style.width = '64px';
+
+            slider.addEventListener('pointerdown', function () { sliderUndoCaptured = false; });
+            slider.addEventListener('input', function () {
+              if (!sliderUndoCaptured) { pushUndo(); sliderUndoCaptured = true; }
+              st[def.key] = Number(slider.value);
+              numInp.value = slider.value;
+              lbl.textContent = (customizeTier === 'intermediate' ? def.interLabel : def.advLabel) + ': ' + slider.value + (def.unit || '');
+              applySmartPropertiesToCss(true);
+            });
+            slider.addEventListener('change', function () { sliderUndoCaptured = false; });
+
+            numInp.addEventListener('change', function () {
+              st[def.key] = Number(numInp.value);
+              slider.value = numInp.value;
+              lbl.textContent = (customizeTier === 'intermediate' ? def.interLabel : def.advLabel) + ': ' + numInp.value + (def.unit || '');
+              applySmartPropertiesToCss(false);
+            });
+            ctrlWrap.appendChild(slider);
+            if (customizeTier === 'advanced') ctrlWrap.appendChild(numInp);
+          }
+          row.appendChild(ctrlWrap);
+          customizePropsEl.appendChild(row);
+        });
+      }
+
+      document.querySelectorAll('.tier-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          customizeTier = btn.getAttribute('data-tier');
+          safeSet('m2de_custom_tier', customizeTier);
+          renderCustomizePanel();
+        });
+      });
+      renderCustomizePanel();
+
       var inspectorUiMode = safeGet('m2de_inspector_ui', 'simple');
       var activeInspectorTab = 'html';
       var simpleExpanded = { html: false, css: false, js: false };
@@ -2409,10 +2878,10 @@
       var savedEngineCommands = safeGet('m2de_saved_cmds', []);
 
       var cdnMap = {
-        bootstrap: '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">\n<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"><\/script>',
-        tailwind: '<script src="https://cdn.tailwindcss.com/3.4.17"><\/script>',
-        phaser: '<script src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js"><\/script>',
-        three: '<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>'
+        bootstrap: '<style>/* Built-in Offline Bootstrap-style Pack */ .container{max-width:960px;margin:0 auto;padding:0 12px;} .py-4{padding-top:20px;padding-bottom:20px;} .p-3{padding:14px;} .card{border:1px solid #dee2e6;border-radius:8px;background:#fff;color:#111;} .shadow-sm{box-shadow:0 2px 6px rgba(0,0,0,0.08);} .text-primary{color:#0d6efd;} .text-muted{color:#6c757d;} .btn{display:inline-block;padding:7px 14px;border-radius:6px;border:1px solid transparent;cursor:pointer;font-weight:bold;} .btn-primary{background:#0d6efd;color:#fff;} .btn-success{background:#198754;color:#fff;} .btn-danger{background:#dc3545;color:#fff;}</style>',
+        tailwind: '<style>/* Built-in Offline Utility Pack */ .flex{display:flex;} .grid{display:grid;} .gap-2{gap:8px;} .gap-4{gap:16px;} .p-4{padding:16px;} .m-2{margin:8px;} .rounded{border-radius:8px;} .shadow{box-shadow:0 2px 8px rgba(0,0,0,0.12);} .bg-blue-600{background:#2563eb;} .text-white{color:#ffffff;} .font-bold{font-weight:bold;} .text-center{text-align:center;}</style>',
+        phaser: '<script>/* Built-in Offline M2DE 2D Scene Helper */ window.M2DE_Scene = { create: function(w, h) { var c = document.createElement("canvas"); c.width = w || 320; c.height = h || 200; c.style.border = "2px solid #222"; document.body.appendChild(c); return c.getContext("2d"); } };<\/script>',
+        three: '<script>/* Built-in Offline 3D Projection Helper */ window.M2DE_3D = { project: function(x, y, z, w, h) { var f = 220 / (z + 4); return [w / 2 + x * f, h / 2 + y * f]; } };<\/script>'
       };
 
       var presets = {
@@ -2618,7 +3087,7 @@
         });
       });
 
-      function setEditorMode(type) {
+      function setEditorMode(type, skipRender) {
         editorType = type;
         var isVisual = type === 'visual';
         if (isFullPreview) setFullPreview(false);
@@ -2634,7 +3103,7 @@
         if (isVisual && hasActiveWorkspace) {
           visualBlocks = parseHtmlToVisualBlocks(htmlInput.value);
           renderVisualBlocks();
-          renderPreview('MODE_VISUAL');
+          if (!skipRender) renderPreview('MODE_VISUAL');
         }
       }
       setEditorMode(editorType);
@@ -2860,17 +3329,70 @@
 
       var previewLayoutEdit = false;
       var selectedPreviewEl = null;
+      var currentBuildId = 0;
+      var previewEngineMode = safeGet('m2de_preview_engine', 'quick');
+      var previewEngineSelect = document.getElementById('preview-engine-mode');
+      var previewRuntimeMap = {};
+      var activeBlobUrls = [];
 
-      function buildPreviewHtml(title, htmlCode, cssCode, jsCode, cdnKeys, enableLayoutEdit) {
+      if (previewEngineSelect) {
+        previewEngineSelect.value = previewEngineMode;
+        previewEngineSelect.addEventListener('change', function () {
+          previewEngineMode = previewEngineSelect.value;
+          safeSet('m2de_preview_engine', previewEngineMode);
+          renderPreview('ENGINE_' + previewEngineMode.toUpperCase());
+        });
+      }
+
+      function getProjectPreviewFrame(tabId) {
+        var key = String(tabId || 'default');
+        if (previewRuntimeMap[key]) return previewRuntimeMap[key];
+        var ifr = document.createElement('iframe');
+        ifr.className = 'preview-frame';
+        ifr.title = 'Live Preview';
+        ifr.setAttribute('sandbox', 'allow-scripts');
+        previewRuntimeMap[key] = ifr;
+        return ifr;
+      }
+
+      function mountProjectPreviewFrame(tabId) {
+        var target = getProjectPreviewFrame(tabId);
+        Object.keys(previewRuntimeMap).forEach(function (k) {
+          var fr = previewRuntimeMap[k];
+          if (fr !== target && fr.parentNode === previewResizeWrap) {
+            fr.hidden = true;
+          }
+        });
+        if (target.parentNode !== previewResizeWrap) {
+          previewResizeWrap.appendChild(target);
+        }
+        target.hidden = false;
+        if (previewFrame && previewFrame !== target && previewFrame.parentNode === previewResizeWrap) {
+          previewFrame.hidden = true;
+        }
+        previewFrame = target;
+        return target;
+      }
+
+      function revokeActiveBlobs() {
+        while (activeBlobUrls.length) {
+          try { URL.revokeObjectURL(activeBlobUrls.pop()); } catch (e) {}
+        }
+      }
+
+      function buildPreviewHtml(title, htmlCode, cssCode, jsCode, cdnKeys, enableLayoutEdit, buildMeta) {
         var safeTitle = title.replace(/</g, '&lt;').replace(/>/g, '&gt;');
         var cdnTags = getCdnTagsFromKeys(cdnKeys);
+        var metaObj = buildMeta || { projectId: 0, buildId: 0 };
         var wrappedJs =
+          'var __M2DE_META = ' + JSON.stringify(metaObj) + ';\n' +
+          'window.addEventListener("DOMContentLoaded", function(){ window.parent.postMessage({ type: "m2de-preview-ready", projectId: __M2DE_META.projectId, buildId: __M2DE_META.buildId }, "*"); });\n' +
           '(function(){\n' +
           '  var origLog = console.log, origWarn = console.warn, origErr = console.error;\n' +
           '  function sendLog(lvl, args) {\n' +
           '    try {\n' +
           '      var txt = Array.prototype.map.call(args, function(a){ return typeof a === "object" ? JSON.stringify(a) : String(a); }).join(" ");\n' +
-          '      window.parent.postMessage({ type: "m2de-preview-log", level: lvl, message: txt }, "*");\n' +
+          '      window.parent.postMessage({ type: "m2de-preview-log", level: lvl, message: txt, projectId: __M2DE_META.projectId, buildId: __M2DE_META.buildId }, "*");\n' +
           '    } catch(e) {}\n' +
           '  }\n' +
           '  console.log = function(){ sendLog("LOG", arguments); origLog.apply(console, arguments); };\n' +
@@ -2878,11 +3400,11 @@
           '  console.error = function(){ sendLog("ERR", arguments); origErr.apply(console, arguments); };\n' +
           '})();\n' +
           'window.onerror = function(msg, src, line) {\n' +
-          '  window.parent.postMessage({ type: "m2de-preview-error", message: msg + " (line " + line + ")" }, "*");\n' +
+          '  window.parent.postMessage({ type: "m2de-preview-error", message: msg + " (line " + line + ")", projectId: __M2DE_META.projectId, buildId: __M2DE_META.buildId }, "*");\n' +
           '  return true;\n' +
           '};\n' +
           'try {\n' + escapeScriptClose(jsCode) + '\n} catch (err) {\n' +
-          '  window.parent.postMessage({ type: "m2de-preview-error", message: err.message }, "*");\n}\n' +
+          '  window.parent.postMessage({ type: "m2de-preview-error", message: err.message, projectId: __M2DE_META.projectId, buildId: __M2DE_META.buildId }, "*");\n}\n' +
           (enableLayoutEdit ? (
             '(function(){\n' +
             '  var style = document.createElement("style");\n' +
@@ -2950,7 +3472,13 @@
 
       window.addEventListener('message', function (e) {
         if (!e.data || e.source !== previewFrame.contentWindow) return;
-        if (e.data.type === 'm2de-preview-error') {
+        if (typeof e.data.buildId === 'number' && e.data.buildId !== 0 && e.data.buildId !== currentBuildId) return;
+        if (e.data.type === 'm2de-preview-ready') {
+          var pLabel = previewEngineMode === 'liveserver'
+            ? ('Live Server Ready: vfs://' + (projectNameInput.value.trim() || 'project') + '/index.html')
+            : ('Ready (build #' + currentBuildId + ')');
+          setStatus(pLabel, false);
+        } else if (e.data.type === 'm2de-preview-error') {
           setStatus('JS Error: ' + e.data.message, true);
           errJs.hidden = false; fixJsBtn.hidden = false;
           errJs.textContent = '! ' + e.data.message;
@@ -2961,6 +3489,11 @@
         } else if (e.data.type === 'm2de-el-selected') {
           selectedPreviewEl = e.data.data;
           updateTransformBarUI(selectedPreviewEl);
+          if (selectedPreviewEl && selectedPreviewEl.id) {
+            customizeTarget = '#' + selectedPreviewEl.id;
+            refreshCustomizeTargets();
+            renderCustomizePanel();
+          }
         } else if (e.data.type === 'm2de-el-transformed') {
           selectedPreviewEl = e.data.data;
           updateTransformBarUI(selectedPreviewEl);
@@ -3043,9 +3576,34 @@
 
       function renderPreview(reason) {
         syncHighlights();
-        previewFrame.srcdoc = buildPreviewHtml(projectNameInput.value.trim() || 'M2DE Preview', htmlInput.value, cssInput.value, jsInput.value, null, previewLayoutEdit);
-        setStatus('Preview updated.', false);
-        if (reason) logDevDebug(reason, 'html=' + htmlInput.value.length + 'B, css=' + cssInput.value.length + 'B, js=' + jsInput.value.length + 'B');
+        refreshCustomizeTargets();
+        var frame = mountProjectPreviewFrame(activeTabId);
+        currentBuildId++;
+        var meta = { projectId: activeTabId, buildId: currentBuildId };
+        var pName = projectNameInput.value.trim() || 'M2DE Preview';
+        setStatus('Loading preview (build #' + currentBuildId + ')...', false);
+
+        if (previewEngineMode === 'liveserver') {
+          try {
+            revokeActiveBlobs();
+            var cssBlob = new Blob([cssInput.value || ''], { type: 'text/css' });
+            var cssUrl = URL.createObjectURL(cssBlob);
+            activeBlobUrls.push(cssUrl);
+            var vfsHtml = buildPreviewHtml(pName, htmlInput.value, '/* style.css */\n' + cssInput.value, jsInput.value, null, previewLayoutEdit, meta);
+            var htmlBlob = new Blob([vfsHtml], { type: 'text/html;charset=utf-8' });
+            var htmlUrl = URL.createObjectURL(htmlBlob);
+            activeBlobUrls.push(htmlUrl);
+            frame.removeAttribute('srcdoc');
+            frame.src = htmlUrl;
+            setStatus('Live Server (VFS): vfs://' + pName + '/index.html [Loading...]', false);
+          } catch (err) {
+            frame.srcdoc = buildPreviewHtml(pName, htmlInput.value, cssInput.value, jsInput.value, null, previewLayoutEdit, meta);
+          }
+        } else {
+          frame.removeAttribute('src');
+          frame.srcdoc = buildPreviewHtml(pName, htmlInput.value, cssInput.value, jsInput.value, null, previewLayoutEdit, meta);
+        }
+        if (reason) logDevDebug(reason, 'proj=' + activeTabId + ', build=#' + currentBuildId + ', mode=' + previewEngineMode);
       }
 
       function handleCodeInput() {
@@ -3149,7 +3707,7 @@
           createWorkspaceEl.hidden = false;
           setFullPreview(false);
           if (Array.isArray(tab.visualBlocks) && tab.visualBlocks.length) visualBlocks = tab.visualBlocks.slice();
-          setEditorMode(tab.editorType || 'code');
+          setEditorMode(tab.editorType || 'code', true);
           renderSavedAssetsBar();
           renderCustomEngineTools();
           renderPreview('SWITCH_TAB');
@@ -3185,6 +3743,11 @@
           return;
         }
         var idx = projectTabs.findIndex(function (t) { return t.id === tabId; });
+        if (previewRuntimeMap[String(tabId)]) {
+          var oldFr = previewRuntimeMap[String(tabId)];
+          if (oldFr.parentNode) oldFr.parentNode.removeChild(oldFr);
+          delete previewRuntimeMap[String(tabId)];
+        }
         projectTabs = projectTabs.filter(function (t) { return t.id !== tabId; });
         if (activeTabId === tabId) {
           var nextTab = projectTabs[Math.max(0, idx - 1)];
@@ -3228,7 +3791,7 @@
         applyCdnKeys(preset.cdns || []);
         syncQuickColorsFromCss(preset.css || '');
         createSetupEl.hidden = true; createWorkspaceEl.hidden = false;
-        setFullPreview(false); setEditorMode(editorType);
+        setFullPreview(false); setEditorMode(editorType, true);
         saveActiveTabState();
         renderCreateTabs();
         renderSavedAssetsBar();
@@ -3385,10 +3948,8 @@
           ensureHtmlElement('box1', '<div id="box1">Animated Box</div>');
           appendSnippet(cssInput, '@keyframes pulseMove { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }\n#box1 { animation: pulseMove 1.4s infinite ease-in-out; }');
         } else if (tool === 'Cube3D') {
-          var threeChk = document.querySelector('.cdn-chk[value="three"]');
-          if (threeChk) threeChk.checked = true;
-          ensureHtmlElement('scene3d', '<div id="scene3d"></div>');
-          appendSnippet(jsInput, 'if (window.THREE) {\n  var sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(75, 320/220, 0.1, 1000);\n  var ren = new THREE.WebGLRenderer(); ren.setSize(320, 220);\n  document.getElementById("scene3d").appendChild(ren.domElement);\n  var cube = new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshNormalMaterial());\n  sc.add(cube); cam.position.z = 3;\n  (function anim(){ requestAnimationFrame(anim); cube.rotation.x += 0.02; cube.rotation.y += 0.02; ren.render(sc, cam); })();\n}');
+          ensureHtmlElement('gameCanvas', '<canvas id="gameCanvas" width="320" height="200"></canvas>');
+          appendSnippet(jsInput, '(function(){\n  var cv = document.getElementById("gameCanvas"), ctx = cv.getContext("2d"), a = 0;\n  var pts = [[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]];\n  var edges = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];\n  function loop() {\n    a += 0.025; ctx.clearRect(0, 0, 320, 200); ctx.strokeStyle = "#4f46e5"; ctx.lineWidth = 2;\n    var proj = pts.map(function(p) {\n      var x = p[0]*Math.cos(a) - p[2]*Math.sin(a), z = p[0]*Math.sin(a) + p[2]*Math.cos(a);\n      var y = p[1]*Math.cos(a*0.7) - z*Math.sin(a*0.7), z2 = p[1]*Math.sin(a*0.7) + z*Math.cos(a*0.7);\n      var f = 180 / (z2 + 3.5);\n      return [160 + x * f, 100 + y * f];\n    });\n    ctx.beginPath();\n    edges.forEach(function(e){ ctx.moveTo(proj[e[0]][0], proj[e[0]][1]); ctx.lineTo(proj[e[1]][0], proj[e[1]][1]); });\n    ctx.stroke(); requestAnimationFrame(loop);\n  }\n  loop();\n})();');
         } else if (tool === 'Heading') appendSnippet(htmlInput, '<h2 id="title1">Section Title</h2>');
         else if (tool === 'Text') appendSnippet(htmlInput, '<p id="text1">Sample text block.</p>');
         else if (tool === 'Button') appendSnippet(htmlInput, '<button id="btn1" type="button">Click Me</button>');
@@ -4248,8 +4809,6 @@
           m2de_saved_bar: safeGet('m2de_saved_bar', []),
           m2de_saved_cmds: safeGet('m2de_saved_cmds', []),
           m2de_profile: safeGet('m2de_profile', {}),
-          m2de_session: safeGet('m2de_session', null),
-          m2de_users: safeGet('m2de_users', []),
           m2de_course_done: safeGet('m2de_course_done', []),
           m2de_settings: safeGet('m2de_settings', settings),
           m2de_theme: safeGet('m2de_theme', 'light')
@@ -4267,11 +4826,10 @@
         reader.onload = function () {
           try {
             var data = JSON.parse(String(reader.result || '{}'));
-            ['m2de_projects', 'm2de_published', 'm2de_forum', 'm2de_assets', 'm2de_saved_bar', 'm2de_saved_cmds', 'm2de_profile', 'm2de_session', 'm2de_users', 'm2de_course_done', 'm2de_settings', 'm2de_theme'].forEach(function (k) {
+            ['m2de_projects', 'm2de_published', 'm2de_forum', 'm2de_assets', 'm2de_saved_bar', 'm2de_saved_cmds', 'm2de_profile', 'm2de_profiles_by_id', 'm2de_course_done', 'm2de_settings', 'm2de_theme'].forEach(function (k) {
               if (data[k] !== undefined) safeSet(k, data[k]);
             });
-            users = safeGet('m2de_users', defaultUsers);
-            sessionUser = safeGet('m2de_session', null);
+            profilesByGithubId = safeGet('m2de_profiles_by_id', {});
             profile = safeGet('m2de_profile', profile);
             if (!profile.avatar) profile.avatar = avatarPresets[4];
             topics = safeGet('m2de_forum', defaultTopics);
@@ -4306,7 +4864,7 @@
       var messengerTitleEl = document.getElementById('messenger-header-title');
 
       function renderMessenger() {
-        var isAdmin = Boolean(sessionUser && sessionUser.role === 'admin');
+        var isAdmin = Boolean(sessionUser && sessionUser.username === 'Mk59.');
         var threadNames = ['Mk59.'];
         if (isAdmin) {
           chatMessages.forEach(function (m) {
@@ -4373,7 +4931,7 @@
         var text = inp.value.trim();
         if (!text) return;
         var sender = profile.username || 'Guest';
-        var isAdmin = Boolean(sessionUser && sessionUser.role === 'admin');
+        var isAdmin = Boolean(sessionUser && sessionUser.username === 'Mk59.');
         chatMessages.push({
           id: Date.now(),
           thread: isAdmin ? activeChatThread : sender,
@@ -4408,6 +4966,7 @@
         showToast('Sent to Mk59. Inbox!');
       });
 
+      checkGithubSessionFromWorker();
       var initialHash = (window.location.hash || '#home').replace('#', '');
       showView(views[initialHash] ? initialHash : 'home', false);
     })();
