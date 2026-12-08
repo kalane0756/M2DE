@@ -821,6 +821,28 @@
       .project-card { max-width: 100%; }
       .forum-layout { grid-template-columns: 1fr; }
     }
+      .publish-dropdown-wrap { position: relative; display: inline-block; }
+    .publish-dropdown-menu {
+      position: absolute; top: calc(100% + 4px); right: 0; min-width: 235px; max-height: 210px;
+      overflow-y: auto; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 6px; box-shadow: 0 8px 22px rgba(0,0,0,0.16); z-index: 60; padding: 4px;
+    }
+    .publish-opt-btn {
+      display: block; width: 100%; text-align: left; background: transparent; border: none;
+      border-radius: 4px; padding: 8px 10px; cursor: pointer; color: var(--text);
+    }
+    .publish-opt-btn:hover { background: var(--surface-alt); }
+    .publish-opt-btn strong { display: block; font-size: 13px; }
+    .publish-opt-btn span { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .vis-badge { font-size: 10px; padding: 2px 6px; border-radius: 4px; border: 1px solid var(--border); background: var(--surface-alt); margin-left: 4px; }
+    .projects-compact { display: flex; flex-direction: column; gap: 8px; }
+    .projects-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+    .projects-tiles .project-thumb { height: 175px; }
+    .storage-meter-wrap { margin: 8px 0 12px; }
+    .storage-bar-bg { width: 100%; height: 10px; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 5px; overflow: hidden; margin-top: 4px; }
+    .storage-bar-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.2s ease, background 0.2s ease; }
+    .storage-bar-fill.warn { background: #d97706; }
+    .storage-bar-fill.full { background: #dc2626; }
   </style>
 </head>
 <body>
@@ -972,8 +994,15 @@
             <label><input type="checkbox" id="chk-autorun" checked> Auto-Run</label>
             <button type="button" class="btn-prev-vibrant" id="btn-toggle-preview">Preview Mode</button>
             <button type="button" id="btn-copy-code">Copy HTML</button>
-            <button type="button" class="btn-save-vibrant" id="btn-save-project" title="Ctrl+S">Save (Local)</button>
-            <button type="button" class="btn-pub-vibrant" id="btn-publish-project">Publish to Home</button>
+            <button type="button" class="btn-save-vibrant" id="btn-save-project" title="Save to Cloud (Ctrl+S)">Save</button>
+            <div class="publish-dropdown-wrap">
+              <button type="button" class="btn-pub-vibrant" id="btn-publish-project" aria-expanded="false">Publish &#9662;</button>
+              <div id="publish-dropdown-menu" class="publish-dropdown-menu" hidden>
+                <button type="button" class="publish-opt-btn" data-vis="public"><strong>Public (Publish)</strong><span>Show on Home &amp; User Works</span></button>
+                <button type="button" class="publish-opt-btn" data-vis="unlisted"><strong>Unlisted (Hidden)</strong><span>Hidden from feed; shareable via link or exact name</span></button>
+                <button type="button" class="publish-opt-btn" data-vis="private"><strong>Private</strong><span>Only visible to you when signed in</span></button>
+              </div>
+            </div>
             <button type="button" class="btn-primary" id="btn-export-html">Export .html</button>
           </div>
         </div>
@@ -1397,8 +1426,9 @@
           </div>
           <!-- ALL USER WORKS GALLERY (GRID CARDS) -->
           <div id="forum-works-gallery-panel" hidden>
-            <div class="toolbar" style="margin-bottom: 10px;">
-              <strong>All User Works Gallery</strong>
+            <div class="toolbar" style="margin-bottom: 10px; gap: 8px; flex-wrap: wrap;">
+              <strong>User Works</strong>
+              <input type="text" id="works-gallery-search" class="inline-input" style="flex: 1 1 200px;" placeholder="Search works or exact name for Unlisted...">
               <button type="button" id="btn-back-from-works">Back to Feed</button>
             </div>
             <div class="projects" id="forum-works-gallery-grid"></div>
@@ -1549,10 +1579,17 @@
             <button type="button" id="btn-profile-logout">Log Out</button>
             <button type="button" class="btn-danger" id="btn-delete-account">Delete Account</button>
           </p>
-          <p><strong>Plan:</strong> Free (Build &amp; Export)</p>
-          <p><strong>Cloud Storage (Rent):</strong> Coming Soon</p>
-          <p><strong>Active Server:</strong> <span id="profile-server">Detecting...</span></p>
-          <p><strong>Local Saved Projects:</strong> <span id="profile-project-count">0</span></p>
+          <p><strong>Plan:</strong> <span id="profile-plan-label">Guest (Export to Device Only)</span></p>
+          <p id="profile-storage-guest" class="hint">Sign in with GitHub to unlock 2.50 MB Free Cloud Storage.</p>
+          <div class="storage-meter-wrap" id="profile-storage-wrap" hidden>
+            <div style="display:flex; justify-content:space-between; font-size:13px;">
+              <strong>Cloud Storage:</strong>
+              <span id="profile-storage-text">0.00 MB / 2.50 MB (2.50 MB left)</span>
+            </div>
+            <div class="storage-bar-bg"><div class="storage-bar-fill" id="profile-storage-bar"></div></div>
+            <div class="hint status-error" id="profile-storage-warn" hidden>Storage limit reached (2.50 MB). Delete old projects to save new ones.</div>
+          </div>
+          <p><strong>Saved Projects:</strong> <span id="profile-project-count">0</span></p>
           <p class="toolbar-group">
             <button type="button" id="btn-backup-data">Backup Data (.json)</button>
             <button type="button" id="btn-restore-trigger">Restore Data (.json)</button>
@@ -1562,8 +1599,15 @@
         </div>
       </div>
 
-      <h2>Saved Projects (Local)</h2>
-      <div id="saved-projects-list"></div>
+      <div class="toolbar" style="margin: 14px 0 10px; justify-content: space-between; align-items: center;">
+        <h2 style="margin: 0;">Saved Projects</h2>
+        <select id="saved-ui-style" class="inline-input" title="Saved Projects Layout">
+          <option value="grid">Grid Windows</option>
+          <option value="tiles">Large Showcase Tiles</option>
+          <option value="compact">Compact List</option>
+        </select>
+      </div>
+      <div id="saved-projects-list" class="projects"></div>
     </section>
 
     <!-- SETTINGS VIEW -->
@@ -1577,14 +1621,12 @@
           <div class="setting-row">
             <div>
               <strong>Dark Mode</strong>
-              <div class="hint">Switch between light and dark theme</div>
             </div>
             <label><input type="checkbox" id="set-dark-mode"> Enable Dark Mode</label>
           </div>
           <div class="setting-row">
             <div>
               <strong>Accent Color</strong>
-              <div class="hint">Primary buttons and highlights</div>
             </div>
             <select id="set-accent-color" class="inline-input">
               <option value="blue">Classic Blue</option>
@@ -1596,7 +1638,6 @@
           <div class="setting-row">
             <div>
               <strong>Code Font Size</strong>
-              <div class="hint">Size for HTML, CSS, and JS editors</div>
             </div>
             <select id="set-font-size" class="inline-input">
               <option value="12px">12px (Compact)</option>
@@ -1627,7 +1668,6 @@
           <div class="setting-row">
             <div>
               <strong>Default Editor Mode</strong>
-              <div class="hint">Starting mode when opening Create</div>
             </div>
             <select id="set-default-mode" class="inline-input">
               <option value="code">Code Mode (HTML/CSS/JS)</option>
@@ -1637,7 +1677,6 @@
           <div class="setting-row">
             <div>
               <strong>Auto-Run Delay</strong>
-              <div class="hint">Delay before live preview refreshes</div>
             </div>
             <select id="set-debounce" class="inline-input">
               <option value="200">Fast (200ms)</option>
@@ -1648,7 +1687,6 @@
           <div class="setting-row">
             <div>
               <strong>Tab Key Indentation</strong>
-              <div class="hint">Insert 2 spaces when pressing Tab in code</div>
             </div>
             <label><input type="checkbox" id="set-tab-indent" checked> Enable Tab Indent</label>
           </div>
@@ -1659,13 +1697,7 @@
             </div>
             <label><input type="checkbox" id="set-dev-debug"> Show Debug Panel</label>
           </div>
-          <div class="setting-row">
-            <div>
-              <strong>GitHub Auth Worker URL</strong>
-              <div class="hint">Cloudflare Worker URL for GitHub OAuth (optional; leave blank for Offline)</div>
-            </div>
-            <input type="text" id="set-auth-worker-url" class="inline-input" placeholder="https://m2de-auth.xxx.workers.dev">
-          </div>
+
         </div>
       </div>
 
@@ -1685,7 +1717,7 @@
     <section id="view-about" hidden>
       <h1>About us</h1>
       <p>M2DE (Mango's 2D Engine) Beta v1.2.85 (Junior Update) is a free web and game design tool created by Mk59.</p>
-      <p>Active Server: <strong id="about-server">Detecting...</strong> | Status: Free</p>
+
     </section>
 
     <!-- CONTACT VIEW -->
@@ -1707,8 +1739,8 @@
 
     <!-- RENT VIEW -->
     <section id="view-rent" hidden>
-      <h1>Rent (Coming Soon)</h1>
-      <p>Currently running on <strong id="rent-server">Detecting...</strong>. The M2DE editor and .html export are free; Rent plans cover cloud storage, multi-file project ZIP export, and extra features.</p>
+      <h1>Plans &amp; Cloud Storage</h1>
+      <p class="hint">Compare Guest, Free (GitHub Account), and upcoming Rent storage plans.</p>
       <div class="table-wrap">
         <table>
           <tr>
@@ -1718,20 +1750,26 @@
             <th>Status</th>
           </tr>
           <tr>
-            <td>Free</td>
-            <td>Full editor, local browser save, unlimited .html export</td>
+            <td>Guest</td>
+            <td>Editor &amp; unlimited .html export to device; view public/unlisted works (no cloud save, no forum comments)</td>
+            <td>$0</td>
+            <td>Active</td>
+          </tr>
+          <tr>
+            <td>Free (GitHub)</td>
+            <td>2.50 MB private Cloud Storage, Public / Unlisted / Private publish, Forum posts &amp; comments, Private Chat</td>
             <td>$0 / month</td>
             <td>Active</td>
           </tr>
           <tr>
             <td>Basic</td>
-            <td>1 GB cloud storage, public project link, multi-file export</td>
+            <td>1 GB Cloud Storage, extended asset hosting, multi-file ZIP export</td>
             <td>$5 / month</td>
             <td>Coming Soon</td>
           </tr>
           <tr>
             <td>Pro + Extra</td>
-            <td>3 GB cloud storage, custom domain, extra AI &amp; asset hosting</td>
+            <td>3 GB Cloud Storage, custom domain, priority AI &amp; community perks</td>
             <td>$10 / month</td>
             <td>Coming Soon</td>
           </tr>
@@ -2014,11 +2052,11 @@
         if (updateHash !== false) {
           try { history.replaceState(null, '', '#' + name); } catch (e) {}
         }
-        if (name === 'home') renderPublishedProjects();
+        if (name === 'home') { renderPublishedProjects(); if (typeof syncRemoteProjects === 'function') syncRemoteProjects(); }
         if (name === 'profile') renderSavedProjects();
         if (name === 'create') { renderSetupSavedList(); renderSavedAssetsBar(); renderCustomEngineTools(); }
         if (name === 'learn') renderCourse();
-        if (name === 'forum') { renderForumProjectSelect(); renderForumSidebars(); }
+        if (name === 'forum') { renderForumProjectSelect(); renderForumSidebars(); if (typeof syncRemoteForum === 'function') syncRemoteForum(); if (typeof syncRemoteProjects === 'function') syncRemoteProjects(); if (sessionUser && typeof syncRemoteMessages === 'function') syncRemoteMessages(); }
         if (name === 'settings') syncSettingsUI();
       }
 
@@ -2180,8 +2218,10 @@
           var data = await res.json();
           if (data && data.authenticated && data.user && data.user.githubId && data.user.email) {
             sessionUser = data.user;
+            if (data.storage) cloudStorageStats = data.storage;
             upsertProfileForGithubUser(sessionUser);
             syncProfileUI();
+            if (typeof syncUserCloudProjects === 'function') syncUserCloudProjects();
             renderForum();
             renderPublishedProjects();
             if (typeof syncRemoteMessages === 'function') syncRemoteMessages();
@@ -2344,6 +2384,7 @@
         signOutBtn.style.display = isSignedIn ? '' : 'none';
         if (profileAuthActions) profileAuthActions.hidden = !isSignedIn;
         if (deleteAccountBtn) deleteAccountBtn.hidden = !isSignedIn;
+        if (typeof updateStorageUI === 'function') updateStorageUI();
         if (profileGithubIdRow) profileGithubIdRow.hidden = !isSignedIn;
         if (profileGithubIdEl) profileGithubIdEl.textContent = isSignedIn ? String(sessionUser.githubId) : '';
         if (isSignedIn) authModal.hidden = true;
@@ -2376,7 +2417,7 @@
       var setDebounceEl = document.getElementById('set-debounce');
       var setTabIndentEl = document.getElementById('set-tab-indent');
       var setDevDebugEl = document.getElementById('set-dev-debug');
-      var setAuthWorkerEl = document.getElementById('set-auth-worker-url');
+
       var setBgModeEl = document.getElementById('set-bg-mode');
       var setBgUploadEl = document.getElementById('set-bg-upload');
 
@@ -2389,17 +2430,6 @@
         setDebounceEl.value = String(settings.debounceMs || 350);
         setTabIndentEl.checked = settings.tabIndent !== false;
         setDevDebugEl.checked = Boolean(profile.devDebug);
-        if (setAuthWorkerEl) setAuthWorkerEl.value = settings.authWorkerUrl || '';
-      }
-      if (setAuthWorkerEl) {
-        setAuthWorkerEl.addEventListener('change', function () {
-          settings.authWorkerUrl = setAuthWorkerEl.value.trim().replace(/\/+$/, '');
-          safeSet('m2de_settings', settings);
-          showToast('GitHub Auth Worker URL saved.');
-          checkGithubSessionFromWorker();
-      syncRemoteForum();
-      syncRemoteProjects();
-        });
       }
 
       setBgModeEl.addEventListener('change', function () {
@@ -3805,9 +3835,10 @@
           syncQuickColorsFromCss(tab.css || '');
           createSetupEl.hidden = true;
           createWorkspaceEl.hidden = false;
-          setFullPreview(false);
+          setFullPreview(Boolean(tab.readOnlyGuest));
           if (Array.isArray(tab.visualBlocks) && tab.visualBlocks.length) visualBlocks = tab.visualBlocks.slice();
           setEditorMode(tab.editorType || 'code', true);
+          applyReadOnlyGuestState(tab.readOnlyGuest);
           renderSavedAssetsBar();
           renderCustomEngineTools();
           renderPreview('SWITCH_TAB');
@@ -3868,16 +3899,38 @@
       });
       renderCreateTabs();
 
+      function canDownloadWork(authorName) {
+        return Boolean(sessionUser) || !authorName || authorName === profile.username;
+      }
+      function applyReadOnlyGuestState(isRo) {
+        var ro = Boolean(isRo);
+        var expBtn = document.getElementById('btn-export-html');
+        var savBtn = document.getElementById('btn-save-project');
+        var pubBtn = document.getElementById('btn-publish-project');
+        var inspEl = document.getElementById('code-inspector-panel');
+        var visEl = document.getElementById('visual-builder-panel');
+        if (expBtn) { expBtn.disabled = ro; expBtn.title = ro ? 'Sign in with GitHub to download' : 'Download standalone HTML'; }
+        if (savBtn) { savBtn.disabled = ro; savBtn.title = ro ? 'Sign in with GitHub to save this work' : 'Save locally'; }
+        if (pubBtn) { pubBtn.disabled = ro; }
+        if (inspEl) { inspEl.style.display = ro ? 'none' : ''; }
+        if (visEl && ro) { visEl.hidden = true; }
+        if (ro) {
+          setStatus('Guest Preview Only (Sign in with GitHub to download or remix).', false);
+        }
+      }
+
       function openWorkspace(preset, modeLabel) {
+        var isRo = Boolean(preset && preset._readOnlyGuest);
         var tab = getActiveTab();
         if (!tab || (!tab.isSetup && createSetupEl.hidden)) {
           saveActiveTabState();
           var nid = Date.now() + Math.floor(Math.random() * 1000);
-          tab = { id: nid, name: preset.name, isSetup: false, mode: modeLabel || 'template', editorType: editorType, html: preset.html, css: preset.css, js: preset.js, cdns: preset.cdns || [], undoStack: [] };
+          tab = { id: nid, name: preset.name, isSetup: false, readOnlyGuest: isRo, mode: modeLabel || 'template', editorType: editorType, html: preset.html, css: preset.css, js: preset.js, cdns: preset.cdns || [], undoStack: [] };
           projectTabs.push(tab);
           activeTabId = nid;
         } else {
           tab.isSetup = false;
+          tab.readOnlyGuest = isRo;
           tab.name = preset.name;
           tab.mode = modeLabel || 'template';
         }
@@ -3891,7 +3944,8 @@
         applyCdnKeys(preset.cdns || []);
         syncQuickColorsFromCss(preset.css || '');
         createSetupEl.hidden = true; createWorkspaceEl.hidden = false;
-        setFullPreview(false); setEditorMode(editorType, true);
+        setFullPreview(isRo); setEditorMode(editorType, true);
+        applyReadOnlyGuestState(isRo);
         saveActiveTabState();
         renderCreateTabs();
         renderSavedAssetsBar();
@@ -4365,16 +4419,117 @@
         setStatus('Inserted playSound() for "' + sfxType + '" into JavaScript.', false);
       });
 
-      function saveCurrentProject() {
+      var FREE_QUOTA_BYTES = Math.floor(2.5 * 1024 * 1024);
+      var cloudStorageStats = { usedBytes: 0, limitBytes: FREE_QUOTA_BYTES };
+
+      function calcBytes(obj) {
+        try { return new Blob([JSON.stringify(obj)]).size; } catch (e) { return JSON.stringify(obj).length; }
+      }
+      function updateStorageUI(stats) {
+        if (stats && typeof stats.usedBytes === 'number') cloudStorageStats = stats;
+        var planEl = document.getElementById('profile-plan-label');
+        var guestNote = document.getElementById('profile-storage-guest');
+        var wrapEl = document.getElementById('profile-storage-wrap');
+        if (!sessionUser) {
+          if (planEl) planEl.textContent = 'Guest (Export to Device Only)';
+          if (guestNote) guestNote.hidden = false;
+          if (wrapEl) wrapEl.hidden = true;
+          return;
+        }
+        if (planEl) planEl.textContent = 'Free (2.50 MB Cloud Storage)';
+        if (guestNote) guestNote.hidden = true;
+        if (wrapEl) wrapEl.hidden = false;
+        var used = cloudStorageStats.usedBytes || 0;
+        var limit = cloudStorageStats.limitBytes || FREE_QUOTA_BYTES;
+        var left = Math.max(0, limit - used);
+        var pct = Math.min(100, Math.round((used / limit) * 100));
+        var txtEl = document.getElementById('profile-storage-text');
+        var barEl = document.getElementById('profile-storage-bar');
+        var warnEl = document.getElementById('profile-storage-warn');
+        if (txtEl) txtEl.textContent = (used / (1024 * 1024)).toFixed(2) + ' MB / 2.50 MB (' + (left / (1024 * 1024)).toFixed(2) + ' MB left)';
+        if (barEl) {
+          barEl.style.width = pct + '%';
+          barEl.className = 'storage-bar-fill' + (used >= limit ? ' full' : (pct >= 80 ? ' warn' : ''));
+        }
+        if (warnEl) warnEl.hidden = used < limit;
+      }
+
+      async function syncUserCloudProjects() {
+        var wUrl = getAuthWorkerUrl(), token = getSessionToken();
+        if (!wUrl || !token) { updateStorageUI(); return; }
+        try {
+          var r = await fetch(wUrl + '/api/user-projects', { headers: { 'Authorization': 'Bearer ' + token } });
+          if (!r.ok) return;
+          var d = await r.json();
+          if (d.storage) updateStorageUI(d.storage);
+          if (Array.isArray(d.projects)) {
+            safeSet('m2de_projects', d.projects);
+            renderSavedProjects();
+            renderSetupSavedList();
+          }
+        } catch (e) {}
+      }
+
+      async function saveCurrentProject() {
+        if (!sessionUser) {
+          showToast('Guests cannot save to Cloud. Use Export .html to download to your device, or Sign in with GitHub!', true);
+          authModal.hidden = false;
+          return;
+        }
+        var curT = getActiveTab();
+        if (curT && curT.readOnlyGuest) { showToast('Cannot save another user\'s work. Sign in & Remix if allowed!', true); return; }
         var name = projectNameInput.value.trim() || 'untitled-project'; projectNameInput.value = name;
         var projects = getSavedProjects();
-        var item = { id: Date.now(), name: name, mode: currentMode, cdns: getSelectedCdnKeys(), html: htmlInput.value, css: cssInput.value, js: jsInput.value, updatedAt: new Date().toLocaleString() };
-        var idx = projects.findIndex(function (p) { return p.name === name; });
-        if (idx >= 0) projects[idx] = item; else projects.unshift(item);
-        var ok = safeSet('m2de_projects', projects);
+        var item = { id: Date.now(), name: name, mode: currentMode, visibility: 'saved', cdns: getSelectedCdnKeys(), html: htmlInput.value, css: cssInput.value, js: jsInput.value, updatedAt: new Date().toLocaleString() };
+        var simList = projects.slice();
+        var idx = simList.findIndex(function (p) { return p.name === name; });
+        if (idx >= 0) simList[idx] = item; else simList.unshift(item);
+
+        var wUrl = getAuthWorkerUrl(), token = getSessionToken();
+        if (wUrl && token) {
+          var estUsed = calcBytes(simList) + calcBytes(getPublishedProjects().filter(function (p) { return sessionUser && p.author === sessionUser.username; }));
+          if (estUsed > FREE_QUOTA_BYTES) {
+            updateStorageUI({ usedBytes: estUsed, limitBytes: FREE_QUOTA_BYTES });
+            showToast('Cloud storage full (2.50 MB limit)! Delete old projects to save.', true);
+            setStatus('Cloud storage full (2.50 MB limit). Not saved.', true);
+            return;
+          }
+          try {
+            var res = await fetch(wUrl + '/api/user-projects', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+              body: JSON.stringify({ action: 'save', project: item })
+            });
+            var data = await res.json().catch(function () { return {}; });
+            if (data.storage) updateStorageUI(data.storage);
+            if (!res.ok) {
+              showToast(data.error || ('Cloud save failed (' + res.status + ')'), true);
+              setStatus(data.error || 'Cloud save failed.', true);
+              return;
+            }
+            if (Array.isArray(data.projects)) safeSet('m2de_projects', data.projects);
+            else safeSet('m2de_projects', simList);
+            saveHistorySnapshot('Saved ' + name);
+            renderSavedProjects(); renderSetupSavedList();
+            setStatus('Saved "' + name + '" to Cloud.', false);
+            showToast('Saved "' + name + '" to Cloud!');
+            return;
+          } catch (e) {
+            showToast('Cloud unreachable; cannot save to Cloud.', true);
+            return;
+          }
+        }
+        var guestUsed = calcBytes(simList);
+        if (guestUsed > FREE_QUOTA_BYTES) {
+          updateStorageUI({ usedBytes: guestUsed, limitBytes: FREE_QUOTA_BYTES });
+          showToast('Storage full (2.50 MB limit)! Delete old projects first.', true);
+          return;
+        }
+        var ok = safeSet('m2de_projects', simList);
+        updateStorageUI({ usedBytes: guestUsed, limitBytes: FREE_QUOTA_BYTES });
         saveHistorySnapshot('Saved ' + name);
-        logDevDebug('SAVE', 'name="' + name + '" status=' + (ok ? 'OK' : 'QUOTA_ERR'));
-        setStatus(ok ? 'Saved "' + name + '" locally.' : 'Storage full; use Export .html.', !ok);
+        renderSavedProjects(); renderSetupSavedList();
+        setStatus(ok ? 'Saved "' + name + '" (Sign in with GitHub for Cloud sync).' : 'Storage full; use Export .html.', !ok);
         if (ok) showToast('Saved "' + name + '"');
       }
 
@@ -4382,21 +4537,35 @@
         var wUrl = getAuthWorkerUrl();
         if (!wUrl) return;
         try {
-          var r = await fetch(wUrl + '/api/projects');
+          var token = getSessionToken();
+          var hdrs = token ? { 'Authorization': 'Bearer ' + token } : {};
+          var r = await fetch(wUrl + '/api/projects', { headers: hdrs });
           if (!r.ok) return;
           var d = await r.json();
           if (Array.isArray(d.projects)) {
-            safeSet('m2de_published', d.projects);
-            renderPublishedProjects();
-            if (typeof renderWorksGallery === 'function') renderWorksGallery();
+            var prev = safeGet('m2de_published', []);
+            if (JSON.stringify(d.projects) !== JSON.stringify(prev)) {
+              safeSet('m2de_published', d.projects);
+              renderPublishedProjects();
+              renderForumSidebars();
+              if (typeof renderWorksGallery === 'function') renderWorksGallery();
+            }
           }
         } catch (e) {}
       }
 
-      async function publishCurrentProject() {
+      async function publishCurrentProject(visMode) {
+        if (!sessionUser) {
+          showToast('Sign in with GitHub to publish works.', true);
+          authModal.hidden = false;
+          return;
+        }
+        var curT = getActiveTab();
+        if (curT && curT.readOnlyGuest) { showToast('Cannot re-publish another user\'s work.', true); return; }
+        var visibility = (visMode === 'unlisted' || visMode === 'private') ? visMode : 'public';
         var name = projectNameInput.value.trim() || 'untitled-project'; projectNameInput.value = name;
         var published = getPublishedProjects();
-        var entry = { id: Date.now(), name: name, mode: currentMode, cdns: getSelectedCdnKeys(), author: profile.username, avatar: profile.avatar, html: htmlInput.value, css: cssInput.value, js: jsInput.value, publishedAt: new Date().toISOString().slice(0, 10) };
+        var entry = { id: Date.now(), name: name, visibility: visibility, mode: currentMode, cdns: getSelectedCdnKeys(), author: profile.username, avatar: profile.avatar, html: htmlInput.value, css: cssInput.value, js: jsInput.value, publishedAt: new Date().toISOString().slice(0, 10) };
         var idx = published.findIndex(function (p) { return p.name === name && p.author === profile.username; });
         if (idx >= 0) published[idx] = entry; else published.unshift(entry);
         var ok = safeSet('m2de_published', published);
@@ -4413,10 +4582,25 @@
               body: JSON.stringify({ action: 'publish', project: entry })
             });
             var data = await res.json().catch(function () { return {}; });
+            if (data.storage) updateStorageUI(data.storage);
+            if (res.status === 413) {
+              showToast(data.error || 'Cloud storage full (2.50 MB limit)! Delete old projects first.', true);
+              setStatus('Cloud storage full (2.50 MB limit). Not published.', true);
+              return;
+            }
             if (res.ok) {
               if (Array.isArray(data.projects)) { safeSet('m2de_published', data.projects); renderPublishedProjects(); if (typeof renderWorksGallery === 'function') renderWorksGallery(); }
-              showToast('Published "' + name + '" to Cloud!');
-              setStatus('Published "' + name + '" to Cloud & Home.', false);
+              var shareUrl = window.location.origin + window.location.pathname + '?work=' + encodeURIComponent(entry.id);
+              if (visibility === 'unlisted') {
+                copyToClipboard(shareUrl, 'Unlisted link copied! Share link or exact name "' + name + '".');
+                setStatus('Published "' + name + '" as Unlisted (link copied).', false);
+              } else if (visibility === 'private') {
+                showToast('Saved "' + name + '" as Private!');
+                setStatus('Saved "' + name + '" as Private.', false);
+              } else {
+                showToast('Published "' + name + '" to Public!');
+                setStatus('Published "' + name + '" publicly.', false);
+              }
               return;
             }
             showToast('Cloud save failed (' + res.status + '): ' + (data.error || 'Check Cloudflare KV binding'), true);
@@ -4435,7 +4619,10 @@
       function renderPublishedProjects() {
         var sectionEl = document.getElementById('published-section');
         var listEl = document.getElementById('published-projects-list');
-        var published = getPublishedProjects();
+        var published = getPublishedProjects().filter(function (proj) {
+          var vis = proj.visibility || 'public';
+          return vis === 'public';
+        });
         listEl.innerHTML = '';
         if (published.length === 0) { sectionEl.hidden = true; return; }
         sectionEl.hidden = false;
@@ -4451,10 +4638,13 @@
           creator.appendChild(av); creator.appendChild(authorSpan);
           var actions = document.createElement('div'); actions.className = 'toolbar-group';
           var openBtn = document.createElement('button'); openBtn.type = 'button'; openBtn.textContent = 'Play / Open';
-          openBtn.addEventListener('click', function () { showView('create'); openWorkspace(proj, proj.mode || 'template'); setFullPreview(true); });
-          var remixBtn = document.createElement('button'); remixBtn.type = 'button'; remixBtn.textContent = 'Remix';
-          remixBtn.addEventListener('click', function () { showView('create'); openWorkspace(proj, proj.mode || 'template'); });
-          actions.appendChild(openBtn); actions.appendChild(remixBtn);
+          openBtn.addEventListener('click', function () { showView('create'); openWorkspace(Object.assign({}, proj, { _readOnlyGuest: !canDownloadWork(proj.author) }), proj.mode || 'template'); setFullPreview(true); });
+          actions.appendChild(openBtn);
+          if (canDownloadWork(proj.author)) {
+            var remixBtn = document.createElement('button'); remixBtn.type = 'button'; remixBtn.textContent = 'Remix';
+            remixBtn.addEventListener('click', function () { showView('create'); openWorkspace(proj, proj.mode || 'template'); });
+            actions.appendChild(remixBtn);
+          }
           if (proj.author === profile.username) {
             var removeBtn = document.createElement('button'); removeBtn.type = 'button'; removeBtn.textContent = 'Unpublish';
             removeBtn.addEventListener('click', async function () {
@@ -4488,54 +4678,147 @@
         showToast('Exported ' + a.download);
       }
       document.getElementById('btn-save-project').addEventListener('click', saveCurrentProject);
-      document.getElementById('btn-publish-project').addEventListener('click', publishCurrentProject);
+      var pubBtnEl = document.getElementById('btn-publish-project');
+      var pubMenuEl = document.getElementById('publish-dropdown-menu');
+      pubBtnEl.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var willOpen = pubMenuEl.hidden;
+        pubMenuEl.hidden = !willOpen;
+        pubBtnEl.setAttribute('aria-expanded', String(willOpen));
+      });
+      document.querySelectorAll('.publish-opt-btn').forEach(function (optBtn) {
+        optBtn.addEventListener('click', function () {
+          pubMenuEl.hidden = true;
+          pubBtnEl.setAttribute('aria-expanded', 'false');
+          publishCurrentProject(optBtn.getAttribute('data-vis'));
+        });
+      });
+      document.addEventListener('click', function (e) {
+        if (pubMenuEl && !pubMenuEl.hidden && !e.target.closest('.publish-dropdown-wrap')) {
+          pubMenuEl.hidden = true;
+          pubBtnEl.setAttribute('aria-expanded', 'false');
+        }
+      });
       document.getElementById('btn-export-html').addEventListener('click', function () {
+        var curT = getActiveTab();
+        if (curT && curT.readOnlyGuest) { showToast('Guest cannot download another user\'s work. Sign in with GitHub!', true); return; }
         exportHtmlFile(projectNameInput.value.trim() || 'm2de-project', htmlInput.value, cssInput.value, jsInput.value);
       });
+
+      function getCombinedOwnProjects() {
+        var list = getSavedProjects().map(function (p) { return Object.assign({}, p, { _source: 'saved' }); });
+        var myName = (sessionUser && sessionUser.username) || profile.username;
+        getPublishedProjects().forEach(function (pub) {
+          var isMine = myName && myName !== 'Guest' ? pub.author === myName : pub.author === 'Guest';
+          if (!isMine) return;
+          var existingIdx = list.findIndex(function (x) { return x.name === pub.name; });
+          if (existingIdx >= 0) {
+            list[existingIdx].visibility = pub.visibility || 'public';
+            list[existingIdx]._pubId = pub.id;
+          } else {
+            list.push(Object.assign({}, pub, { _source: 'published', _pubId: pub.id, updatedAt: pub.publishedAt || '' }));
+          }
+        });
+        return list;
+      }
+
+      var savedUiStyleEl = document.getElementById('saved-ui-style');
+      if (savedUiStyleEl) {
+        savedUiStyleEl.value = safeGet('m2de_saved_ui_style', 'grid');
+        savedUiStyleEl.addEventListener('change', function () {
+          safeSet('m2de_saved_ui_style', savedUiStyleEl.value);
+          renderSavedProjects();
+        });
+      }
 
       function renderSetupSavedList() {
         var wrap = document.getElementById('setup-saved-wrap');
         var list = document.getElementById('setup-saved-list');
-        var projects = getSavedProjects();
+        var projects = getCombinedOwnProjects();
         resumeCurrentWrap.hidden = !hasActiveWorkspace;
         list.innerHTML = '';
+        list.className = 'projects';
         if (projects.length === 0) { wrap.hidden = true; return; }
         wrap.hidden = false;
         projects.forEach(function (proj) {
-          var row = document.createElement('div'); row.className = 'saved-item';
-          var label = document.createElement('span'); label.textContent = proj.name + ' (' + proj.updatedAt + ')';
-          var openBtn = document.createElement('button'); openBtn.type = 'button'; openBtn.textContent = 'Open';
+          var card = document.createElement('div'); card.className = 'project-card';
+          var thumb = document.createElement('iframe'); thumb.className = 'project-thumb';
+          thumb.setAttribute('sandbox', 'allow-scripts'); thumb.title = proj.name;
+          thumb.srcdoc = buildPreviewHtml(proj.name, proj.html, proj.css, proj.js, proj.cdns || []);
+          var title = document.createElement('strong'); title.textContent = proj.name;
+          if (proj.visibility && proj.visibility !== 'saved') {
+            var vb = document.createElement('span'); vb.className = 'vis-badge';
+            vb.textContent = proj.visibility === 'unlisted' ? 'Unlisted' : (proj.visibility === 'private' ? 'Private' : 'Public');
+            title.appendChild(vb);
+          }
+          var openBtn = document.createElement('button'); openBtn.type = 'button'; openBtn.className = 'btn-primary'; openBtn.textContent = 'Open';
           openBtn.addEventListener('click', function () { openWorkspace(proj, proj.mode || 'template'); });
-          row.appendChild(label); row.appendChild(openBtn); list.appendChild(row);
+          card.appendChild(thumb); card.appendChild(title); card.appendChild(openBtn);
+          list.appendChild(card);
         });
       }
 
       function renderSavedProjects() {
         var listEl = document.getElementById('saved-projects-list');
         var countEl = document.getElementById('profile-project-count');
-        var projects = getSavedProjects();
+        var projects = getCombinedOwnProjects();
         countEl.textContent = String(projects.length);
+        updateStorageUI();
         listEl.innerHTML = '';
+        var layout = (savedUiStyleEl && savedUiStyleEl.value) || safeGet('m2de_saved_ui_style', 'grid');
+        listEl.className = layout === 'compact' ? 'projects-compact' : (layout === 'tiles' ? 'projects-tiles' : 'projects');
         if (projects.length === 0) {
           var empty = document.createElement('p'); empty.className = 'hint';
-          empty.textContent = 'No local saved projects yet. Open Create and click Save (Local).';
+          empty.textContent = 'No saved projects yet. Open Create and click Save or Publish.';
           listEl.appendChild(empty); return;
         }
         projects.forEach(function (proj) {
-          var row = document.createElement('div'); row.className = 'saved-item';
+          var isCompact = layout === 'compact';
+          var card = document.createElement('div'); card.className = isCompact ? 'saved-item' : 'project-card';
+          if (!isCompact) {
+            var thumb = document.createElement('iframe'); thumb.className = 'project-thumb';
+            thumb.setAttribute('sandbox', 'allow-scripts'); thumb.title = proj.name;
+            thumb.srcdoc = buildPreviewHtml(proj.name, proj.html, proj.css, proj.js, proj.cdns || []);
+            card.appendChild(thumb);
+          }
           var info = document.createElement('div');
           var title = document.createElement('strong'); title.textContent = proj.name;
-          var meta = document.createElement('div'); meta.className = 'hint'; meta.textContent = 'Updated: ' + proj.updatedAt;
+          if (proj.visibility && proj.visibility !== 'saved') {
+            var vb = document.createElement('span'); vb.className = 'vis-badge';
+            vb.textContent = proj.visibility === 'unlisted' ? 'Unlisted' : (proj.visibility === 'private' ? 'Private' : 'Public');
+            title.appendChild(vb);
+          }
+          var meta = document.createElement('div'); meta.className = 'hint';
+          meta.textContent = (proj.updatedAt ? 'Updated: ' + proj.updatedAt : 'Cloud Project') + ' (' + (calcBytes(proj) / 1024).toFixed(1) + ' KB)';
           info.appendChild(title); info.appendChild(meta);
           var actions = document.createElement('div'); actions.className = 'toolbar-group';
-          var openBtn = document.createElement('button'); openBtn.type = 'button'; openBtn.textContent = 'Open in Editor';
+          var openBtn = document.createElement('button'); openBtn.type = 'button'; openBtn.className = 'btn-primary'; openBtn.textContent = 'Open';
           openBtn.addEventListener('click', function () { showView('create'); openWorkspace(proj, proj.mode || 'template'); });
-          var exportBtn = document.createElement('button'); exportBtn.type = 'button'; exportBtn.textContent = 'Export .html';
+          var exportBtn = document.createElement('button'); exportBtn.type = 'button'; exportBtn.textContent = 'Export';
           exportBtn.addEventListener('click', function () { exportHtmlFile(proj.name, proj.html, proj.css, proj.js, proj.cdns || []); });
           var delBtn = document.createElement('button'); delBtn.type = 'button'; delBtn.textContent = 'Delete';
-          delBtn.addEventListener('click', function () { safeSet('m2de_projects', getSavedProjects().filter(function (p) { return p.id !== proj.id; })); renderSavedProjects(); });
+          delBtn.addEventListener('click', async function () {
+            safeSet('m2de_projects', getSavedProjects().filter(function (p) { return p.id !== proj.id && p.name !== proj.name; }));
+            if (proj._pubId) {
+              safeSet('m2de_published', getPublishedProjects().filter(function (p) { return p.id !== proj._pubId; }));
+            }
+            renderSavedProjects(); renderSetupSavedList(); renderPublishedProjects();
+            var wUrl = getAuthWorkerUrl(), token = getSessionToken();
+            if (wUrl && token) {
+              try {
+                var r1 = await fetch(wUrl + '/api/user-projects', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token }, body: JSON.stringify({ action: 'delete', projectId: proj.id, projectName: proj.name }) });
+                var d1 = await r1.json().catch(function () { return {}; });
+                if (d1.storage) updateStorageUI(d1.storage);
+                if (proj._pubId) {
+                  var r2 = await fetch(wUrl + '/api/projects', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token }, body: JSON.stringify({ action: 'unpublish', projectId: proj._pubId }) });
+                  var d2 = await r2.json().catch(function () { return {}; });
+                  if (d2.storage) updateStorageUI(d2.storage);
+                }
+              } catch (e) {}
+            }
+          });
           actions.appendChild(openBtn); actions.appendChild(exportBtn); actions.appendChild(delBtn);
-          row.appendChild(info); row.appendChild(actions); listEl.appendChild(row);
+          card.appendChild(info); card.appendChild(actions); listEl.appendChild(card);
         });
       }
 
@@ -4754,12 +5037,11 @@
       renderCommandGuide();
 
       // 9. Forum
-      var defaultTopics = [
-        { id: 1, category: '2D Games', author: 'noone', avatar: avatarPresets[2], createdAt: '2026-12-05', votes: 3, title: 'Latest Projects showcase', body: 'First test build uploaded using M2DE template.', replies: [{ author: 'Mk59.', avatar: avatarPresets[0], text: 'Clean layout! Try adding an onclick score counter.' }] },
-        { id: 2, category: 'Help & Bugs', author: 'aiihoi', avatar: avatarPresets[3], createdAt: '2026-12-06', votes: 5, title: 'How to fix image border in CSS?', body: 'I wrote IMG1 { color: blue; } and nothing changed.', replies: [{ author: 'Mk59.', avatar: avatarPresets[0], text: 'Use #img1 { border: 2px solid blue; } with a # for ID.' }] },
-        { id: 3, category: 'Scripts & Snippets', author: 'Mk59.', avatar: avatarPresets[0], createdAt: '2026-12-06', votes: 2, title: 'Connecting your own AI API key', body: 'Go to Profile -> Account to store your Gemini API key locally.', replies: [] }
-      ];
-      var topics = safeGet('m2de_forum', defaultTopics);
+      var defaultTopics = [];
+      var topics = safeGet('m2de_forum', []).filter(function (t) {
+        return !(t && (t.id === 1 || t.id === 2 || t.id === 3) && (t.author === 'noone' || t.author === 'aiihoi' || (t.author === 'Mk59.' && t.title === 'Connecting your own AI API key')));
+      });
+      safeSet('m2de_forum', topics);
       var forumFilterEl = document.getElementById('forum-filter'), forumSearchEl = document.getElementById('forum-search'), forumSortEl = document.getElementById('forum-sort'), forumListEl = document.getElementById('forum-list');
 
       var postProjectEl = document.getElementById('post-project');
@@ -4805,16 +5087,21 @@
           var body = document.createElement('p'); body.textContent = topic.body;
           var actions = document.createElement('div'); actions.className = 'forum-actions';
           var voteBtn = document.createElement('button'); voteBtn.type = 'button'; voteBtn.textContent = 'Helpful (' + (topic.votes || 0) + ')';
-          voteBtn.addEventListener('click', async function () {
-            topic.votes = (topic.votes || 0) + 1; safeSet('m2de_forum', topics); renderForum();
-            var wUrl = getAuthWorkerUrl(), token = getSessionToken();
-            if (wUrl && token) {
-              try {
-                var r = await fetch(wUrl + '/api/forum', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token }, body: JSON.stringify({ action: 'vote', postId: topic.id }) });
-                if (r.ok) { var d = await r.json(); if (Array.isArray(d.posts)) { topics = d.posts; safeSet('m2de_forum', topics); renderForum(); } }
-              } catch (e) {}
-            }
-          });
+          if (!sessionUser) {
+            voteBtn.disabled = true;
+            voteBtn.title = 'Sign in with GitHub to vote';
+          } else {
+            voteBtn.addEventListener('click', async function () {
+              topic.votes = (topic.votes || 0) + 1; safeSet('m2de_forum', topics); renderForum();
+              var wUrl = getAuthWorkerUrl(), token = getSessionToken();
+              if (wUrl && token) {
+                try {
+                  var r = await fetch(wUrl + '/api/forum', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token }, body: JSON.stringify({ action: 'vote', postId: topic.id }) });
+                  if (r.ok) { var d = await r.json(); if (Array.isArray(d.posts)) { topics = d.posts; safeSet('m2de_forum', topics); renderForum(); } }
+                } catch (e) {}
+              }
+            });
+          }
           actions.appendChild(voteBtn);
           if (topic.author === profile.username) {
             var delBtn = document.createElement('button'); delBtn.type = 'button'; delBtn.textContent = 'Delete';
@@ -4881,9 +5168,9 @@
             pBar.className = 'toolbar-group';
             var playBtn = document.createElement('button');
             playBtn.type = 'button'; playBtn.className = 'btn-primary'; playBtn.textContent = 'Open / Run "' + topic.project.name + '"';
-            playBtn.addEventListener('click', function () { showView('create'); openWorkspace(topic.project, topic.project.mode || 'template'); setFullPreview(true); });
+            playBtn.addEventListener('click', function () { showView('create'); openWorkspace(Object.assign({}, topic.project, { _readOnlyGuest: !canDownloadWork(topic.author) }), topic.project.mode || 'template'); setFullPreview(true); });
             pBar.appendChild(playBtn);
-            if (license !== 'All Rights Reserved' || topic.author === profile.username) {
+            if (canDownloadWork(topic.author) && (license !== 'All Rights Reserved' || topic.author === profile.username)) {
               var remixBtn = document.createElement('button');
               remixBtn.type = 'button'; remixBtn.textContent = 'Remix (With Credit)';
               remixBtn.addEventListener('click', function () {
@@ -4907,7 +5194,14 @@
           }
           card.appendChild(actions);
           if (replies.length > 0) card.appendChild(repliesWrap);
-          card.appendChild(replyForm); forumListEl.appendChild(card);
+          if (sessionUser) {
+            card.appendChild(replyForm);
+          } else {
+            var gHint = document.createElement('div'); gHint.className = 'hint'; gHint.style.marginTop = '6px';
+            gHint.textContent = 'Sign in with GitHub to comment.';
+            card.appendChild(gHint);
+          }
+          forumListEl.appendChild(card);
         });
       }
       function renderForumSidebars() {
@@ -4934,7 +5228,7 @@
 
         var storiesWrap = document.getElementById('forum-stories-wrap');
         var storiesStrip = document.getElementById('forum-stories-strip');
-        var pubs = getPublishedProjects();
+        var pubs = getPublishedProjects().filter(function (p) { return (p.visibility || 'public') === 'public'; });
         if (storiesWrap && storiesStrip) {
           storiesStrip.innerHTML = '';
           if (pubs.length === 0) { storiesWrap.hidden = true; }
@@ -4954,7 +5248,7 @@
               au.className = 'hint';
               au.textContent = 'by ' + proj.author;
               sc.appendChild(ifr); sc.appendChild(nm); sc.appendChild(au);
-              sc.addEventListener('click', function () { showView('create'); openWorkspace(proj, proj.mode || 'template'); setFullPreview(true); });
+              sc.addEventListener('click', function () { showView('create'); openWorkspace(Object.assign({}, proj, { _readOnlyGuest: !canDownloadWork(proj.author) }), proj.mode || 'template'); setFullPreview(true); });
               storiesStrip.appendChild(sc);
             });
           }
@@ -4975,6 +5269,11 @@
       var toggleNewPostBtn = document.getElementById('btn-toggle-new-post');
       if (toggleNewPostBtn && forumFormEl) {
         toggleNewPostBtn.addEventListener('click', function () {
+          if (!sessionUser) {
+            showToast('Sign in with GitHub to create a post.', true);
+            authModal.hidden = false;
+            return;
+          }
           worksGalleryPanel.hidden = true;
           if (typeof setMessengerView === 'function') setMessengerView(false);
           forumFeedArea.hidden = false;
@@ -5006,11 +5305,13 @@
           var r = await fetch(wUrl + '/api/forum');
           if (!r.ok) return;
           var d = await r.json();
-          if (Array.isArray(d.posts) && d.posts.length > 0) {
-            topics = d.posts;
-            safeSet('m2de_forum', topics);
-            renderForum();
-            renderForumSidebars();
+          if (Array.isArray(d.posts)) {
+            if (JSON.stringify(d.posts) !== JSON.stringify(topics)) {
+              topics = d.posts;
+              safeSet('m2de_forum', topics);
+              renderForum();
+              renderForumSidebars();
+            }
           }
         } catch (e) {}
       }
@@ -5073,18 +5374,33 @@
       var worksGalleryGrid = document.getElementById('forum-works-gallery-grid');
       var toggleWorksBtn = document.getElementById('btn-toggle-works-gallery');
 
+      var worksSearchEl = document.getElementById('works-gallery-search');
+      if (worksSearchEl) worksSearchEl.addEventListener('input', function () { renderWorksGallery(); });
+
       function renderWorksGallery() {
         if (!worksGalleryGrid) return;
         worksGalleryGrid.innerHTML = '';
+        var qRaw = (worksSearchEl && worksSearchEl.value || '').trim();
+        var qLower = qRaw.toLowerCase();
         var allWorks = [];
-        getPublishedProjects().forEach(function (p) { allWorks.push({ proj: p, author: p.author, avatar: p.avatar, license: p.license || 'All Rights Reserved' }); });
+        getPublishedProjects().forEach(function (p) {
+          var vis = p.visibility || 'public';
+          var isMine = Boolean(sessionUser && sessionUser.username === p.author) || (p.author === profile.username && profile.username !== 'Guest');
+          var exactMatch = qLower && String(p.name || '').toLowerCase() === qLower;
+          if (vis === 'private' && !isMine) return;
+          if (vis === 'unlisted' && !isMine && !exactMatch) return;
+          if (qLower && vis === 'public' && String(p.name || '').toLowerCase().indexOf(qLower) < 0 && String(p.author || '').toLowerCase().indexOf(qLower) < 0) return;
+          allWorks.push({ proj: p, visibility: vis, author: p.author, avatar: p.avatar, license: p.license || 'All Rights Reserved' });
+        });
         topics.forEach(function (t) {
           if (t.project && !allWorks.some(function (w) { return w.proj.name === t.project.name && w.author === t.author; })) {
-            allWorks.push({ proj: t.project, author: t.author, avatar: t.avatar, license: t.license || 'All Rights Reserved' });
+            if (qLower && String(t.project.name || '').toLowerCase().indexOf(qLower) < 0 && String(t.author || '').toLowerCase().indexOf(qLower) < 0) return;
+            allWorks.push({ proj: t.project, visibility: 'public', author: t.author, avatar: t.avatar, license: t.license || 'All Rights Reserved' });
           }
         });
         if (allWorks.length === 0) {
-          var emp = document.createElement('p'); emp.className = 'hint'; emp.textContent = 'No user works published yet.';
+          var emp = document.createElement('p'); emp.className = 'hint';
+          emp.textContent = qRaw ? 'No matching works found.' : 'No user works published yet.';
           worksGalleryGrid.appendChild(emp);
           return;
         }
@@ -5094,6 +5410,11 @@
           thumb.setAttribute('sandbox', 'allow-scripts'); thumb.title = item.proj.name;
           thumb.srcdoc = buildPreviewHtml(item.proj.name, item.proj.html, item.proj.css, item.proj.js, item.proj.cdns || []);
           var title = document.createElement('strong'); title.textContent = item.proj.name;
+          if (item.visibility && item.visibility !== 'public') {
+            var vb = document.createElement('span'); vb.className = 'vis-badge';
+            vb.textContent = item.visibility === 'unlisted' ? 'Unlisted' : 'Private';
+            title.appendChild(vb);
+          }
           var creator = document.createElement('div'); creator.className = 'project-creator';
           var av = document.createElement('img'); av.className = 'avatar-sm'; av.alt = item.author;
           av.src = item.author === profile.username ? profile.avatar : (item.avatar || avatarPresets[4]);
@@ -5101,9 +5422,17 @@
           creator.appendChild(av); creator.appendChild(auSpan);
           var bar = document.createElement('div'); bar.className = 'toolbar-group';
           var playBtn = document.createElement('button'); playBtn.type = 'button'; playBtn.className = 'btn-primary'; playBtn.textContent = 'Play';
-          playBtn.addEventListener('click', function () { showView('create'); openWorkspace(item.proj, item.proj.mode || 'template'); setFullPreview(true); });
+          playBtn.addEventListener('click', function () { showView('create'); openWorkspace(Object.assign({}, item.proj, { _readOnlyGuest: !canDownloadWork(item.author) }), item.proj.mode || 'template'); setFullPreview(true); });
           bar.appendChild(playBtn);
-          if (item.license !== 'All Rights Reserved' || item.author === profile.username) {
+          if (item.visibility !== 'private') {
+            var shareBtn = document.createElement('button'); shareBtn.type = 'button'; shareBtn.textContent = 'Share';
+            shareBtn.addEventListener('click', function () {
+              var u = window.location.origin + window.location.pathname + '?work=' + encodeURIComponent(item.proj.id || item.proj.name);
+              copyToClipboard(u, 'Copied share link for "' + item.proj.name + '"');
+            });
+            bar.appendChild(shareBtn);
+          }
+          if (canDownloadWork(item.author) && (item.license !== 'All Rights Reserved' || item.author === profile.username)) {
             var remBtn = document.createElement('button'); remBtn.type = 'button'; remBtn.textContent = 'Remix';
             remBtn.addEventListener('click', function () { showView('create'); openWorkspace(item.proj, item.proj.mode || 'template'); });
             bar.appendChild(remBtn);
@@ -5124,6 +5453,8 @@
         worksGalleryPanel.hidden = true;
         if (typeof setMessengerView === 'function') setMessengerView(false);
         forumFeedArea.hidden = false;
+        if (toggleNewPostBtn) toggleNewPostBtn.hidden = false;
+        if (forumViewStyleEl) forumViewStyleEl.hidden = false;
         clearAllForumModeActive();
         var target = document.querySelector('.forum-feed-tab[data-fcat="' + (cat || 'All') + '"]') || document.querySelector('.forum-feed-tab[data-fcat="All"]');
         if (target) {
@@ -5138,6 +5469,9 @@
           if (typeof setMessengerView === 'function') setMessengerView(false);
           worksGalleryPanel.hidden = false;
           forumFeedArea.hidden = true;
+          if (forumFormEl) forumFormEl.hidden = true;
+          if (toggleNewPostBtn) { toggleNewPostBtn.hidden = true; toggleNewPostBtn.textContent = '+ New Post'; }
+          if (forumViewStyleEl) forumViewStyleEl.hidden = true;
           clearAllForumModeActive();
           toggleWorksBtn.classList.add('active');
           toggleWorksBtn.setAttribute('aria-pressed', 'true');
@@ -5212,10 +5546,16 @@
       });
 
       // Mini Messenger & Admin Contact Inbox
-      var chatMessages = safeGet('m2de_messages', [
-        { id: 1, thread: 'Mk59.', from: 'Mk59.', to: 'all', text: 'Welcome! Send bug reports or Contact messages here.', time: '20:00', source: 'System' }
-      ]);
+      function isAdminUser(u) {
+        var name = String(u || '').toLowerCase();
+        return name === 'kalane0756' || name === 'mk59' || name === 'mk59.';
+      }
+      var chatMessages = safeGet('m2de_messages', []).filter(function (m) {
+        return !(m && m.id === 1 && m.source === 'System');
+      });
+      safeSet('m2de_messages', chatMessages);
       var activeChatThread = 'Mk59.';
+      var customDmThreads = [];
       var isMessengerOpen = false;
       var toggleMsgBtn = document.getElementById('btn-toggle-messenger');
       var messengerPanel = document.getElementById('forum-messenger-panel');
@@ -5223,20 +5563,47 @@
       var messengerThreadsEl = document.getElementById('messenger-threads');
       var messengerMsgsEl = document.getElementById('messenger-messages');
       var messengerTitleEl = document.getElementById('messenger-header-title');
+      var messengerSendForm = document.getElementById('messenger-send-form');
+      var messengerInputEl = document.getElementById('messenger-input');
 
       function renderMessenger() {
-        var isAdmin = Boolean(sessionUser && sessionUser.username === 'Mk59.');
-        var threadNames = ['Mk59.'];
+        var isLogged = Boolean(sessionUser && sessionUser.username);
+        var isAdmin = isLogged && isAdminUser(sessionUser.username);
+        if (messengerSendForm) messengerSendForm.hidden = !isLogged;
+        if (!isLogged) {
+          messengerTitleEl.textContent = 'Private Chat (Sign in with GitHub required)';
+          messengerThreadsEl.innerHTML = '';
+          messengerMsgsEl.innerHTML = '';
+          var p = document.createElement('p');
+          p.className = 'hint';
+          p.textContent = 'Sign in with GitHub to send & sync Private Chat messages.';
+          var loginB = document.createElement('button');
+          loginB.type = 'button'; loginB.className = 'btn-primary'; loginB.textContent = 'Sign in with GitHub';
+          loginB.addEventListener('click', function () { authModal.hidden = false; });
+          messengerMsgsEl.appendChild(p);
+          messengerMsgsEl.appendChild(loginB);
+          return;
+        }
+
+        var me = sessionUser.username;
+        var threadNames = [];
         if (isAdmin) {
           chatMessages.forEach(function (m) {
             if (m.thread && threadNames.indexOf(m.thread) === -1) threadNames.push(m.thread);
           });
-          messengerTitleEl.textContent = 'Admin Inbox (Mk59.) - Contact & Direct Messages';
+          if (threadNames.length === 0) threadNames = ['Mk59.'];
+          if (threadNames.indexOf(activeChatThread) === -1) activeChatThread = threadNames[0];
+          messengerTitleEl.textContent = 'Admin Inbox (' + me + ') - Contact & Direct Messages';
         } else {
-          var myKey = profile.username || 'Guest';
-          if (myKey !== 'Mk59.' && threadNames.indexOf(myKey) === -1) activeChatThread = myKey;
-          threadNames = [activeChatThread];
-          messengerTitleEl.textContent = 'Mini Messenger - Direct Chat with Mk59. (Admin)';
+          threadNames = [me];
+          chatMessages.forEach(function (m) {
+            if (m.thread && threadNames.indexOf(m.thread) === -1) threadNames.push(m.thread);
+          });
+          customDmThreads.forEach(function (t) {
+            if (threadNames.indexOf(t) === -1) threadNames.push(t);
+          });
+          if (threadNames.indexOf(activeChatThread) === -1) activeChatThread = me;
+          messengerTitleEl.textContent = 'Private Chat (' + me + ')';
         }
 
         messengerThreadsEl.innerHTML = '';
@@ -5245,29 +5612,48 @@
           btn.type = 'button';
           btn.className = 'messenger-thread-btn' + (th === activeChatThread ? ' active' : '');
           var cnt = chatMessages.filter(function (m) { return m.thread === th; }).length;
-          btn.textContent = (th === 'Mk59.' ? 'Mk59. (Admin)' : th) + ' (' + cnt + ')';
+          btn.textContent = (th === me ? 'Mk59. (Admin)' : th) + ' (' + cnt + ')';
           btn.addEventListener('click', function () { activeChatThread = th; renderMessenger(); });
           messengerThreadsEl.appendChild(btn);
         });
 
+        var dmForm = document.createElement('form');
+        dmForm.style.marginTop = '8px';
+        dmForm.style.display = 'flex';
+        dmForm.style.gap = '4px';
+        var dmInp = document.createElement('input');
+        dmInp.type = 'text'; dmInp.placeholder = 'New DM @user'; dmInp.style.minWidth = '0'; dmInp.style.flex = '1'; dmInp.style.padding = '5px 6px'; dmInp.style.fontSize = '12px';
+        var dmBtn = document.createElement('button');
+        dmBtn.type = 'submit'; dmBtn.textContent = '+'; dmBtn.style.padding = '4px 8px';
+        dmForm.appendChild(dmInp); dmForm.appendChild(dmBtn);
+        dmForm.addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          var target = dmInp.value.trim().replace(/^@/, '');
+          if (!target || target.toLowerCase() === me.toLowerCase()) return;
+          var key = isAdmin ? target : [me, target].sort(function (a, b) { return a.toLowerCase().localeCompare(b.toLowerCase()); }).join(' <-> ');
+          if (customDmThreads.indexOf(key) === -1) customDmThreads.push(key);
+          activeChatThread = key;
+          renderMessenger();
+        });
+        messengerThreadsEl.appendChild(dmForm);
+
         messengerMsgsEl.innerHTML = '';
         var visible = chatMessages.filter(function (m) {
-          if (isAdmin) return m.thread === activeChatThread;
-          return m.thread === activeChatThread || m.thread === 'Mk59.';
+          return m.thread === activeChatThread;
         });
         if (visible.length === 0) {
           var empty = document.createElement('p');
           empty.className = 'hint';
-          empty.textContent = 'No messages yet. Say hello to Mk59.!';
+          empty.textContent = 'No messages in this conversation yet.';
           messengerMsgsEl.appendChild(empty);
         } else {
           visible.forEach(function (m) {
             var b = document.createElement('div');
-            var isMine = m.from === (profile.username || 'Guest');
+            var isMine = String(m.from || '').toLowerCase() === me.toLowerCase();
             b.className = 'msg-bubble' + (isMine ? ' mine' : '') + (m.source === 'Contact' ? ' contact-src' : '');
             var meta = document.createElement('div');
             meta.className = 'hint';
-            meta.textContent = m.from + (m.source === 'Contact' ? ' [Contact Form]' : '') + ' - ' + m.time;
+            meta.textContent = m.from + (m.source === 'Contact' ? ' [Contact]' : '') + ' - ' + m.time;
             var txt = document.createElement('div');
             txt.textContent = m.text;
             b.appendChild(meta); b.appendChild(txt);
@@ -5283,12 +5669,18 @@
         if (open) {
           worksGalleryPanel.hidden = true;
           forumFeedArea.hidden = true;
+          if (forumFormEl) forumFormEl.hidden = true;
+          if (toggleNewPostBtn) { toggleNewPostBtn.hidden = true; toggleNewPostBtn.textContent = '+ New Post'; }
+          if (forumViewStyleEl) forumViewStyleEl.hidden = true;
           clearAllForumModeActive();
           toggleMsgBtn.classList.add('active');
           toggleMsgBtn.setAttribute('aria-pressed', 'true');
           renderMessenger();
+          if (typeof syncRemoteMessages === 'function') syncRemoteMessages();
         } else {
           forumFeedArea.hidden = false;
+          if (toggleNewPostBtn) toggleNewPostBtn.hidden = false;
+          if (forumViewStyleEl) forumViewStyleEl.hidden = false;
           toggleMsgBtn.classList.remove('active');
           toggleMsgBtn.setAttribute('aria-pressed', 'false');
         }
@@ -5308,26 +5700,36 @@
           var r = await fetch(wUrl + '/api/messages', { headers: { 'Authorization': 'Bearer ' + token } });
           if (!r.ok) return;
           var d = await r.json();
-          if (Array.isArray(d.messages) && d.messages.length > 0) {
-            chatMessages = d.messages;
-            safeSet('m2de_messages', chatMessages);
-            renderMessenger();
+          if (Array.isArray(d.messages)) {
+            if (JSON.stringify(d.messages) !== JSON.stringify(chatMessages)) {
+              chatMessages = d.messages;
+              safeSet('m2de_messages', chatMessages);
+              renderMessenger();
+            }
           }
         } catch (e) {}
       }
 
       document.getElementById('messenger-send-form').addEventListener('submit', async function (e) {
         e.preventDefault();
+        if (!sessionUser || !sessionUser.username) { showToast('Sign in with GitHub to send messages.', true); return; }
         var inp = document.getElementById('messenger-input');
         var text = inp.value.trim();
         if (!text) return;
-        var sender = profile.username || 'Guest';
-        var isAdmin = Boolean(sessionUser && sessionUser.username === 'Mk59.');
+        var sender = sessionUser.username;
+        var isAdmin = isAdminUser(sender);
+        var toTarget = 'Mk59.';
+        if (isAdmin) {
+          toTarget = activeChatThread;
+        } else if (activeChatThread.indexOf(' <-> ') >= 0) {
+          var parts = activeChatThread.split(' <-> ');
+          toTarget = parts[0].toLowerCase() === sender.toLowerCase() ? parts[1] : parts[0];
+        }
         var msgObj = {
           id: Date.now(),
-          thread: isAdmin ? activeChatThread : sender,
+          thread: activeChatThread,
           from: sender,
-          to: isAdmin ? activeChatThread : 'Mk59.',
+          to: toTarget,
           text: text,
           time: new Date().toTimeString().slice(0, 5),
           source: 'Chat'
@@ -5378,6 +5780,34 @@
       });
 
       checkGithubSessionFromWorker();
+      var sharedWorkParam = new URLSearchParams(window.location.search || '').get('work');
+      function tryOpenSharedWork() {
+        if (!sharedWorkParam) return;
+        var found = getPublishedProjects().find(function (p) {
+          return String(p.id) === sharedWorkParam || String(p.name || '').toLowerCase() === sharedWorkParam.toLowerCase();
+        });
+        if (found) {
+          sharedWorkParam = '';
+          showView('create');
+          openWorkspace(Object.assign({}, found, { _readOnlyGuest: !canDownloadWork(found.author) }), found.mode || 'template');
+          setFullPreview(true);
+        }
+      }
+      syncRemoteForum();
+      syncRemoteProjects().then(tryOpenSharedWork);
+      setInterval(function () {
+        if (document.hidden) return;
+        syncRemoteForum();
+        syncRemoteProjects();
+        if (sessionUser) syncRemoteMessages();
+      }, 8000);
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) {
+          syncRemoteForum();
+          syncRemoteProjects();
+          if (sessionUser) syncRemoteMessages();
+        }
+      });
       var initialHash = (window.location.hash || '#home').replace('#', '');
       showView(views[initialHash] ? initialHash : 'home', false);
     })();
