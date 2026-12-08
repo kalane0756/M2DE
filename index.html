@@ -845,6 +845,24 @@
     .storage-bar-fill.full { background: #dc2626; }
     .admin-badge { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px; background: #dc2626; color: #ffffff; margin-left: 6px; vertical-align: middle; letter-spacing: 0.4px; }
     .admin-panel-card { border: 2px solid #dc2626; background: var(--surface); border-radius: 6px; padding: 14px; margin-top: 16px; }
+    .chatteb-logo { height: 20px; width: auto; display: inline-block; vertical-align: middle; object-fit: contain; }
+    body.dark .chatteb-logo { filter: invert(1); }
+    .forum-mode-btn.active .chatteb-logo { filter: invert(1); }
+    .showcase-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 18px; align-items: start; }
+    @media (max-width: 760px) { .showcase-grid { grid-template-columns: 1fr; } }
+    .showcase-stage { width: 100%; height: 340px; border: 1px solid var(--border); border-radius: 8px; background: #fff; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    body.dark .showcase-stage { background: #0f172a; }
+    .showcase-thumbs { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .showcase-thumb-btn { font-size: 12px; padding: 4px 10px; border: 1px solid var(--border); border-radius: 5px; background: var(--surface-alt); cursor: pointer; }
+    .showcase-thumb-btn.active { border-color: var(--accent); background: var(--accent); color: #fff; }
+    .showcase-specs { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 10px 0; margin: 10px 0; font-size: 13px; display: grid; gap: 6px; }
+    .showcase-spec-row { display: flex; justify-content: space-between; gap: 10px; }
+    .showcase-opts { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0 14px; }
+    .showcase-opt-btn { padding: 5px 12px; border: 1px solid var(--border); border-radius: 5px; background: var(--surface); cursor: pointer; font-size: 12px; }
+    .showcase-opt-btn.active { border-color: #dc2626; color: #dc2626; font-weight: 700; }
+    .chatteb-reply-bar { background: var(--surface-alt); border-left: 3px solid var(--accent); padding: 5px 8px; font-size: 12px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; border-radius: 4px; }
+    .msg-actions { display: flex; gap: 6px; margin-top: 3px; font-size: 11px; }
+    .msg-actions button { padding: 1px 6px; font-size: 11px; }
     .admin-console-log { background: #0f172a; color: #e2e8f0; font-family: monospace; font-size: 12px; padding: 10px; border-radius: 5px; max-height: 180px; overflow-y: auto; white-space: pre-wrap; margin-top: 8px; }
     .home-promo-bar {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
@@ -1397,7 +1415,6 @@
     <nav>
       <a href="#home" data-view="home" class="active">Home</a>
       <a href="#create" data-view="create">Project</a>
-      <a href="#learn" data-view="learn">Learn</a>
       <a href="#assets" data-view="assets">Assets</a>
       <a href="#forum" data-view="forum">Forum</a>
       <a href="#profile" data-view="profile">Profile</a>
@@ -2146,23 +2163,35 @@
         <div class="forum-topic" style="margin-bottom: 16px;">
           <div style="margin-bottom: 10px;">
             <h2 style="margin: 0;">Complete Handbooks (16&ndash;18 Pages &bull; Table of Contents &bull; Basic to Advanced)</h2>
-            <p class="hint" style="margin: 4px 0 0;">Full-length M2DE Beta V1.3 textbooks with Table of Contents, progressive Basic &rarr; Intermediate &rarr; Advanced chapters, capstones, and references. Copyright &copy; 2026 Mk59. &bull; Open Template &amp; Educational License (Free to Customize) (<a href="https://github.com/kalane0756" target="_blank" rel="noopener">https://github.com/kalane0756</a>).</p>
+            <p class="hint" style="margin: 4px 0 0;">Full-length M2DE Beta V1.3 textbooks with Table of Contents, progressive Basic &rarr; Intermediate &rarr; Advanced chapters, capstones, and references. Copyright &copy; 2026 Mk59. &bull; Open Template &amp; Educational License (<a href="https://github.com/kalane0756" target="_blank" rel="noopener">https://github.com/kalane0756</a>).</p>
           </div>
           <div class="card-grid">
             <div class="card">
               <h3 style="margin-top:0;">Complete HTML5 Handbook (16 Pages)</h3>
               <p class="hint">14 chapters + Table of Contents: M2DE 3 modes, HTML5 skeleton, semantic landmarks, tables, forms, multi-page <code>m2de://</code> linking, ARIA, SVG/Canvas, and capstone portal.</p>
-              <a class="btn-primary" href="docs/M2DE_HTML_Complete_Handbook.pdf" download="M2DE_HTML_Complete_Handbook.pdf" target="_blank" rel="noopener" style="display:inline-block; text-decoration:none; margin-top:6px;">Download HTML Handbook</a>
+              <div class="toolbar-group" style="margin-top:8px; gap:6px; flex-wrap:wrap;">
+                <a class="btn-primary" href="docs/M2DE_HTML_Complete_Handbook.pdf" download="M2DE_HTML_Complete_Handbook.pdf" target="_blank" rel="noopener" style="text-decoration:none; padding:6px 10px; font-size:12px;">Download</a>
+                <button type="button" class="btn-learning-preview" data-pdf="docs/M2DE_HTML_Complete_Handbook.pdf" data-title="Complete HTML5 Handbook (16 Pages)" data-tpl="html">Preview</button>
+                <button type="button" class="btn-learning-insert" data-tpl="html" data-title="HTML5 Portal Starter">Insert to Project</button>
+              </div>
             </div>
             <div class="card">
               <h3 style="margin-top:0;">Complete CSS3 Handbook (16 Pages)</h3>
               <p class="hint">14 chapters + Table of Contents: Selectors &amp; specificity, Box Model, Positioning, Flexbox, CSS Grid, <code>:root</code> dark/light theming, <code>@keyframes</code>, and responsive <code>clamp()</code>.</p>
-              <a class="btn-primary" href="docs/M2DE_CSS_Complete_Handbook.pdf" download="M2DE_CSS_Complete_Handbook.pdf" target="_blank" rel="noopener" style="display:inline-block; text-decoration:none; margin-top:6px;">Download CSS Handbook</a>
+              <div class="toolbar-group" style="margin-top:8px; gap:6px; flex-wrap:wrap;">
+                <a class="btn-primary" href="docs/M2DE_CSS_Complete_Handbook.pdf" download="M2DE_CSS_Complete_Handbook.pdf" target="_blank" rel="noopener" style="text-decoration:none; padding:6px 10px; font-size:12px;">Download</a>
+                <button type="button" class="btn-learning-preview" data-pdf="docs/M2DE_CSS_Complete_Handbook.pdf" data-title="Complete CSS3 Handbook (16 Pages)" data-tpl="css">Preview</button>
+                <button type="button" class="btn-learning-insert" data-tpl="css" data-title="CSS3 Responsive UI Theme">Insert to Project</button>
+              </div>
             </div>
             <div class="card">
               <h3 style="margin-top:0;">Complete JS &amp; 2D Game Handbook (18 Pages)</h3>
               <p class="hint">14 chapters + Table of Contents: Core JS, DOM events, <code>localStorage</code>, Delta-Time 2D Canvas loops, AABB collision, 8-Bit Sound Lab, <code>fetch()</code>, and Star Dodger game.</p>
-              <a class="btn-primary" href="docs/M2DE_JavaScript_Complete_Handbook.pdf" download="M2DE_JavaScript_Complete_Handbook.pdf" target="_blank" rel="noopener" style="display:inline-block; text-decoration:none; margin-top:6px;">Download JS Handbook</a>
+              <div class="toolbar-group" style="margin-top:8px; gap:6px; flex-wrap:wrap;">
+                <a class="btn-primary" href="docs/M2DE_JavaScript_Complete_Handbook.pdf" download="M2DE_JavaScript_Complete_Handbook.pdf" target="_blank" rel="noopener" style="text-decoration:none; padding:6px 10px; font-size:12px;">Download</a>
+                <button type="button" class="btn-learning-preview" data-pdf="docs/M2DE_JavaScript_Complete_Handbook.pdf" data-title="Complete JS &amp; 2D Game Handbook (18 Pages)" data-tpl="js">Preview</button>
+                <button type="button" class="btn-learning-insert" data-tpl="js" data-title="Star Dodger 2D Game">Insert to Project</button>
+              </div>
             </div>
           </div>
         </div>
@@ -2170,23 +2199,35 @@
         <div class="forum-topic" style="margin-bottom: 16px;">
           <div style="margin-bottom: 10px;">
             <h2 style="margin: 0;">Short Study Guides (Quick Reference &bull; 3 Pages Each)</h2>
-            <p class="hint" style="margin: 4px 0 0;">Compact 3-page cheat sheets for fast lookup while coding in M2DE. Copyright &copy; 2026 Mk59. &bull; Open Template &amp; Educational License (Free to Customize).</p>
+            <p class="hint" style="margin: 4px 0 0;">Compact 3-page cheat sheets for fast lookup while coding in M2DE. Copyright &copy; 2026 Mk59. &bull; Open Template &amp; Educational License.</p>
           </div>
           <div class="card-grid">
             <div class="card">
               <h3 style="margin-top:0;">Short Guide: HTML5 (3 Pages)</h3>
               <p class="hint">Quick-reference tags, semantic layout, multi-page linking, and <code>[!]</code> syntax checklist.</p>
-              <a class="btn-primary" href="docs/M2DE_HTML_Guide.pdf" download="M2DE_HTML_Guide.pdf" target="_blank" rel="noopener" style="display:inline-block; text-decoration:none; margin-top:6px;">Download Short HTML PDF</a>
+              <div class="toolbar-group" style="margin-top:8px; gap:6px; flex-wrap:wrap;">
+                <a class="btn-primary" href="docs/M2DE_HTML_Guide.pdf" download="M2DE_HTML_Guide.pdf" target="_blank" rel="noopener" style="text-decoration:none; padding:6px 10px; font-size:12px;">Download</a>
+                <button type="button" class="btn-learning-preview" data-pdf="docs/M2DE_HTML_Guide.pdf" data-title="Short Guide: HTML5 (3 Pages)" data-tpl="html">Preview</button>
+                <button type="button" class="btn-learning-insert" data-tpl="html" data-title="HTML5 Portal Starter">Insert to Project</button>
+              </div>
             </div>
             <div class="card">
               <h3 style="margin-top:0;">Short Guide: CSS3 (3 Pages)</h3>
               <p class="hint">Quick-reference selectors, Box Model diagram, Flexbox/Grid snippets, and <code>:root</code> theme tokens.</p>
-              <a class="btn-primary" href="docs/M2DE_CSS_Guide.pdf" download="M2DE_CSS_Guide.pdf" target="_blank" rel="noopener" style="display:inline-block; text-decoration:none; margin-top:6px;">Download Short CSS PDF</a>
+              <div class="toolbar-group" style="margin-top:8px; gap:6px; flex-wrap:wrap;">
+                <a class="btn-primary" href="docs/M2DE_CSS_Guide.pdf" download="M2DE_CSS_Guide.pdf" target="_blank" rel="noopener" style="text-decoration:none; padding:6px 10px; font-size:12px;">Download</a>
+                <button type="button" class="btn-learning-preview" data-pdf="docs/M2DE_CSS_Guide.pdf" data-title="Short Guide: CSS3 (3 Pages)" data-tpl="css">Preview</button>
+                <button type="button" class="btn-learning-insert" data-tpl="css" data-title="CSS3 Responsive UI Theme">Insert to Project</button>
+              </div>
             </div>
             <div class="card">
               <h3 style="margin-top:0;">Short Guide: JavaScript (3 Pages)</h3>
               <p class="hint">Quick-reference DOM events, <code>localStorage</code>, AABB + 8-Bit beep, and Delta-Time game loop.</p>
-              <a class="btn-primary" href="docs/M2DE_JavaScript_Guide.pdf" download="M2DE_JavaScript_Guide.pdf" target="_blank" rel="noopener" style="display:inline-block; text-decoration:none; margin-top:6px;">Download Short JS PDF</a>
+              <div class="toolbar-group" style="margin-top:8px; gap:6px; flex-wrap:wrap;">
+                <a class="btn-primary" href="docs/M2DE_JavaScript_Guide.pdf" download="M2DE_JavaScript_Guide.pdf" target="_blank" rel="noopener" style="text-decoration:none; padding:6px 10px; font-size:12px;">Download</a>
+                <button type="button" class="btn-learning-preview" data-pdf="docs/M2DE_JavaScript_Guide.pdf" data-title="Short Guide: JavaScript (3 Pages)" data-tpl="js">Preview</button>
+                <button type="button" class="btn-learning-insert" data-tpl="js" data-title="Star Dodger 2D Game">Insert to Project</button>
+              </div>
             </div>
           </div>
         </div>
@@ -2320,7 +2361,7 @@
             <span class="forum-tab-sep">|</span>
             <button type="button" class="forum-mode-btn" id="btn-toggle-works-gallery" aria-pressed="false">User Works</button>
             <span class="forum-tab-sep">|</span>
-            <button type="button" class="forum-mode-btn" id="btn-toggle-messenger" aria-pressed="false">Private Chat</button>
+            <button type="button" class="forum-mode-btn" id="btn-toggle-messenger" aria-pressed="false" title="Chatteb (Private &amp; Group Chat)" aria-label="Chatteb"><img src="data:image/png;base64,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" alt="Chatteb" class="chatteb-logo"></button>
             <button type="button" class="btn-primary" id="btn-toggle-new-post" style="margin-left: auto;">+ New Post</button>
             <select id="forum-view-style" class="inline-input" title="Feed Layout Style">
               <option value="list">List</option>
@@ -2331,14 +2372,23 @@
 
           <!-- MINI MESSENGER (PRIVATE CHAT & ADMIN CONTACT INBOX) -->
           <div id="forum-messenger-panel" hidden>
-            <div class="toolbar" style="margin-bottom: 8px;">
-              <strong id="messenger-header-title">Mini Messenger - Chat with Mk59. (Admin)</strong>
+            <div class="toolbar" style="margin-bottom: 8px; gap: 8px; flex-wrap: wrap;">
+              <span style="display:inline-flex; align-items:center; gap:8px;">
+                <img src="data:image/png;base64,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" alt="Chatteb" class="chatteb-logo">
+                <strong id="messenger-header-title">Direct &amp; Group Chat</strong>
+              </span>
+              <input type="search" id="chatteb-search" class="inline-input" style="max-width: 200px;" placeholder="Search messages...">
               <button type="button" id="btn-back-forum-feed">Back to Feed</button>
             </div>
             <div class="messenger-box">
               <div class="messenger-threads" id="messenger-threads"></div>
               <div class="messenger-chat">
+                <div id="chatteb-room-bar" class="hint" style="padding: 4px 8px; border-bottom: 1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;"></div>
                 <div class="messenger-messages" id="messenger-messages"></div>
+                <div id="chatteb-reply-preview" class="chatteb-reply-bar" hidden>
+                  <span id="chatteb-reply-text"></span>
+                  <button type="button" id="btn-chatteb-cancel-reply" style="padding:1px 6px; font-size:11px;">&times;</button>
+                </div>
                 <form id="messenger-send-form" class="toolbar-group">
                   <input type="text" id="messenger-input" style="flex: 1;" placeholder="Write a message..." required>
                   <button type="submit" class="btn-primary">Send</button>
@@ -2823,6 +2873,46 @@
     </section>
   </main>
 
+  <div id="learning-preview-modal" class="modal-backdrop" hidden>
+    <div class="modal-box" style="max-width: 820px; width: 92vw;">
+      <div class="toolbar" style="justify-content: space-between; margin-bottom: 10px;">
+        <strong id="lp-modal-title">Study Guide Preview</strong>
+        <button type="button" id="btn-lp-close">Close</button>
+      </div>
+      <div id="lp-modal-body"></div>
+      <div id="lp-modal-actions" class="toolbar-group" style="justify-content: flex-end; gap: 8px; margin-top: 10px;"></div>
+    </div>
+  </div>
+
+  <div id="showcase-detail-modal" class="modal-backdrop" hidden>
+    <div class="modal-box" style="max-width: 920px; width: 94vw;">
+      <div class="toolbar" style="justify-content: space-between; margin-bottom: 12px;">
+        <strong id="sc-modal-kicker">Project &amp; Asset Details</strong>
+        <button type="button" id="btn-sc-close">Close</button>
+      </div>
+      <div class="showcase-grid">
+        <div>
+          <div id="sc-stage" class="showcase-stage"></div>
+          <div id="sc-thumbs" class="showcase-thumbs"></div>
+        </div>
+        <div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+            <span id="sc-badge" class="soon-pill">WORK</span>
+            <span id="sc-vis-badge" class="vis-badge" hidden></span>
+          </div>
+          <h2 id="sc-title" style="margin:0 0 6px;">Title</h2>
+          <div id="sc-stats" class="hint" style="margin-bottom:8px;"></div>
+          <div id="sc-price-box" style="background:var(--surface-alt); padding:10px 12px; border-radius:6px; font-size:15px; font-weight:700; color:#dc2626; margin-bottom:8px;">Free</div>
+          <div id="sc-specs" class="showcase-specs"></div>
+          <div class="hint" style="font-size:12px;">Options:</div>
+          <div id="sc-options" class="showcase-opts"></div>
+          <p id="sc-desc" class="hint" style="margin:0 0 12px;"></p>
+          <div id="sc-actions" class="toolbar-group" style="gap:8px; flex-wrap:wrap;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <footer>
     <div>
       <a href="#about" data-view="about">About us</a>
@@ -3083,7 +3173,7 @@
         });
       });
       document.getElementById('btn-try').addEventListener('click', function (e) { e.stopPropagation(); showView('create'); });
-      document.getElementById('btn-learn').addEventListener('click', function () { showView('learn'); });
+      document.getElementById('btn-learn').addEventListener('click', function () { showView('assets'); openAssetsHub('learning'); });
       document.getElementById('btn-home-assets').addEventListener('click', function () { showView('assets'); });
       document.querySelectorAll('.why-flow-step[data-why-view]').forEach(function (stepBtn) {
         stepBtn.addEventListener('click', function () { showView(stepBtn.getAttribute('data-why-view')); });
@@ -3290,7 +3380,8 @@
             if (typeof syncUserCloudProjects === 'function') syncUserCloudProjects();
             renderForum();
             renderPublishedProjects();
-            if (typeof syncRemoteMessages === 'function') syncRemoteMessages();
+            if (typeof syncChatGroups === 'function') syncChatGroups();
+          if (typeof syncRemoteMessages === 'function') syncRemoteMessages();
             if (sessionTokenParam) showToast('Signed in via GitHub as ' + sessionUser.username);
           }
         } catch (e) {
@@ -6558,51 +6649,24 @@
       }
 
       function openAssetInfoModal(asset) {
-        if (!assetInfoModal) return;
-        if (assetInfoTitle) assetInfoTitle.textContent = asset.name;
-        if (assetInfoMeta) assetInfoMeta.textContent = asset.category + ' | ' + asset.price + ' | by ' + asset.author;
-        if (assetInfoDesc) assetInfoDesc.textContent = asset.description ? asset.description : 'No description provided.';
-        if (assetInfoActions) {
-          assetInfoActions.innerHTML = '';
-          if (asset.price === 'Free') {
-            var addB = document.createElement('button'); addB.type = 'button'; addB.className = 'btn-primary'; addB.textContent = 'Add to Engine';
-            addB.addEventListener('click', function () { saveAssetToWorkspace(asset); assetInfoModal.hidden = true; });
-            var insB = document.createElement('button'); insB.type = 'button'; insB.textContent = 'Insert to Project';
-            insB.addEventListener('click', function () { assetInfoModal.hidden = true; importAssetToCreate(asset); });
-            var cpB = document.createElement('button'); cpB.type = 'button'; cpB.textContent = 'Copy Code';
-            cpB.addEventListener('click', function () {
-              var snippet = asset.type === 'html_css' ? (asset.htmlCode + '\n' + asset.cssCode) : (asset.code || '');
-              copyToClipboard(snippet, 'Copied ' + asset.name);
-            });
-            assetInfoActions.appendChild(addB); assetInfoActions.appendChild(insB); assetInfoActions.appendChild(cpB);
-          } else {
-            var soonB = document.createElement('button'); soonB.type = 'button'; soonB.textContent = 'Coming Soon (' + asset.price + ')'; soonB.disabled = true;
-            assetInfoActions.appendChild(soonB);
-          }
-        }
-        assetInfoModal.hidden = false;
+        openShowcaseDetail({ kind: 'asset', asset: asset });
       }
 
       function makeMarketCard(asset) {
-        var card = document.createElement('div'); card.className = 'project-card';
+        var card = document.createElement('div'); card.className = 'project-card'; card.style.cursor = 'pointer';
         var img = document.createElement('img'); img.className = 'asset-thumb'; img.src = asset.preview; img.alt = asset.name;
         var title = document.createElement('strong'); title.textContent = asset.name;
         var meta = document.createElement('div'); meta.className = 'hint'; meta.textContent = asset.category + ' | ' + asset.price + ' | by ' + asset.author;
         var actions = document.createElement('div'); actions.className = 'toolbar-group'; actions.style.marginTop = '8px';
+        var openBtn = document.createElement('button'); openBtn.type = 'button'; openBtn.className = 'btn-primary'; openBtn.textContent = 'Open';
+        openBtn.addEventListener('click', function (ev) { ev.stopPropagation(); openShowcaseDetail({ kind: 'asset', asset: asset }); });
+        actions.appendChild(openBtn);
         if (asset.price === 'Free') {
-          var addBtn = document.createElement('button'); addBtn.type = 'button'; addBtn.className = 'btn-primary'; addBtn.textContent = 'Add';
-          addBtn.title = 'Add to M2DE Engine / Bar';
-          addBtn.addEventListener('click', function () { saveAssetToWorkspace(asset); });
+          var addBtn = document.createElement('button'); addBtn.type = 'button'; addBtn.textContent = 'Add';
+          addBtn.addEventListener('click', function (ev) { ev.stopPropagation(); saveAssetToWorkspace(asset); });
           actions.appendChild(addBtn);
-        } else {
-          var soonBtn = document.createElement('button'); soonBtn.type = 'button'; soonBtn.textContent = asset.price; soonBtn.disabled = true;
-          actions.appendChild(soonBtn);
         }
-        var infoBtn = document.createElement('button'); infoBtn.type = 'button'; infoBtn.textContent = 'ⓘ';
-        infoBtn.title = 'Description & Options';
-        infoBtn.setAttribute('aria-label', 'Info and options for ' + asset.name);
-        infoBtn.addEventListener('click', function () { openAssetInfoModal(asset); });
-        actions.appendChild(infoBtn);
+        card.addEventListener('click', function () { openShowcaseDetail({ kind: 'asset', asset: asset }); });
         card.appendChild(img); card.appendChild(title); card.appendChild(meta); card.appendChild(actions);
         return card;
       }
@@ -7207,22 +7271,20 @@
           av.src = item.author === profile.username ? profile.avatar : (item.avatar || avatarPresets[4]);
           var auSpan = document.createElement('span'); auSpan.textContent = item.author + ' | ' + item.license;
           creator.appendChild(av); creator.appendChild(auSpan);
+          card.style.cursor = 'pointer';
+          card.addEventListener('click', function () { openShowcaseDetail({ kind: 'work', item: item }); });
           var bar = document.createElement('div'); bar.className = 'toolbar-group';
-          var playBtn = document.createElement('button'); playBtn.type = 'button'; playBtn.className = 'btn-primary'; playBtn.textContent = 'Play';
-          playBtn.addEventListener('click', function () { showView('create'); openWorkspace(Object.assign({}, item.proj, { _readOnlyGuest: !canDownloadWork(item.author) }), item.proj.mode || 'template'); setFullPreview(true); });
-          bar.appendChild(playBtn);
+          var openBtn = document.createElement('button'); openBtn.type = 'button'; openBtn.className = 'btn-primary'; openBtn.textContent = 'Open / Access';
+          openBtn.addEventListener('click', function (ev) { ev.stopPropagation(); openShowcaseDetail({ kind: 'work', item: item }); });
+          bar.appendChild(openBtn);
           if (item.visibility !== 'private') {
             var shareBtn = document.createElement('button'); shareBtn.type = 'button'; shareBtn.textContent = 'Share';
-            shareBtn.addEventListener('click', function () {
+            shareBtn.addEventListener('click', function (ev) {
+              ev.stopPropagation();
               var u = window.location.origin + window.location.pathname + '?work=' + encodeURIComponent(item.proj.id || item.proj.name);
               copyToClipboard(u, 'Copied share link for "' + item.proj.name + '"');
             });
             bar.appendChild(shareBtn);
-          }
-          if (canDownloadWork(item.author) && (item.license !== 'All Rights Reserved' || item.author === profile.username)) {
-            var remBtn = document.createElement('button'); remBtn.type = 'button'; remBtn.textContent = 'Remix';
-            remBtn.addEventListener('click', function () { showView('create'); openWorkspace(item.proj, item.proj.mode || 'template'); });
-            bar.appendChild(remBtn);
           }
           card.appendChild(thumb); card.appendChild(title); card.appendChild(creator); card.appendChild(bar);
           worksGalleryGrid.appendChild(card);
@@ -7349,18 +7411,51 @@
       var messengerTitleEl = document.getElementById('messenger-header-title');
       var messengerSendForm = document.getElementById('messenger-send-form');
       var messengerInputEl = document.getElementById('messenger-input');
+      var chattebSearchEl = document.getElementById('chatteb-search');
+      var chattebRoomBarEl = document.getElementById('chatteb-room-bar');
+      var chattebReplyBarEl = document.getElementById('chatteb-reply-preview');
+      var chattebReplyTextEl = document.getElementById('chatteb-reply-text');
+      var chattebCancelReplyBtn = document.getElementById('btn-chatteb-cancel-reply');
+      var chatGroups = safeGet('m2de_chat_groups', []);
+      var activeReplyTo = null;
+
+      if (chattebSearchEl) chattebSearchEl.addEventListener('input', function () { renderMessenger(); });
+      if (chattebCancelReplyBtn) chattebCancelReplyBtn.addEventListener('click', function () { activeReplyTo = null; if (chattebReplyBarEl) chattebReplyBarEl.hidden = true; });
+
+      async function syncChatGroups() {
+        var wUrl = getAuthWorkerUrl(), token = getSessionToken();
+        if (!wUrl || !token) return;
+        try {
+          var r = await fetch(wUrl + '/api/groups', { headers: { 'Authorization': 'Bearer ' + token } });
+          var d = await r.json().catch(function () { return {}; });
+          if (r.ok && Array.isArray(d.groups)) { chatGroups = d.groups; safeSet('m2de_chat_groups', chatGroups); renderMessenger(); }
+        } catch (e) {}
+      }
+
+      async function postGroupAction(payload) {
+        var wUrl = getAuthWorkerUrl(), token = getSessionToken();
+        if (wUrl && token) {
+          var r = await fetch(wUrl + '/api/groups', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token }, body: JSON.stringify(payload) });
+          var d = await r.json().catch(function () { return {}; });
+          if (!r.ok) { showToast(d.error || 'Group action failed.'); return false; }
+          if (Array.isArray(d.groups)) { chatGroups = d.groups; safeSet('m2de_chat_groups', chatGroups); }
+          return true;
+        }
+        return false;
+      }
 
       function renderMessenger() {
         var isLogged = Boolean(sessionUser && sessionUser.username);
         var isAdmin = isLogged && isAdminUser();
         if (messengerSendForm) messengerSendForm.hidden = !isLogged;
         if (!isLogged) {
-          messengerTitleEl.textContent = 'Private Chat (Sign in with GitHub required)';
+          messengerTitleEl.textContent = 'Sign in with GitHub required';
           messengerThreadsEl.innerHTML = '';
           messengerMsgsEl.innerHTML = '';
+          if (chattebRoomBarEl) chattebRoomBarEl.innerHTML = '';
           var p = document.createElement('p');
           p.className = 'hint';
-          p.textContent = 'Sign in with GitHub to send & sync Private Chat messages.';
+          p.textContent = 'Sign in with GitHub to send DMs and join Group Chats.';
           var loginB = document.createElement('button');
           loginB.type = 'button'; loginB.className = 'btn-primary'; loginB.textContent = 'Sign in with GitHub';
           loginB.addEventListener('click', function () { authModal.hidden = false; });
@@ -7376,8 +7471,6 @@
             if (m.thread && threadNames.indexOf(m.thread) === -1) threadNames.push(m.thread);
           });
           if (threadNames.length === 0) threadNames = ['Mk59.'];
-          if (threadNames.indexOf(activeChatThread) === -1) activeChatThread = threadNames[0];
-          messengerTitleEl.textContent = 'Admin Inbox (' + me + ') - Contact & Direct Messages';
         } else {
           threadNames = [me];
           chatMessages.forEach(function (m) {
@@ -7386,9 +7479,13 @@
           customDmThreads.forEach(function (t) {
             if (threadNames.indexOf(t) === -1) threadNames.push(t);
           });
-          if (threadNames.indexOf(activeChatThread) === -1) activeChatThread = me;
-          messengerTitleEl.textContent = 'Private Chat (' + me + ')';
         }
+        chatGroups.forEach(function (g) {
+          var gk = 'group:' + g.code;
+          if (threadNames.indexOf(gk) === -1) threadNames.push(gk);
+        });
+        if (threadNames.indexOf(activeChatThread) === -1) activeChatThread = threadNames[0] || me;
+        messengerTitleEl.textContent = isAdmin ? ('Admin Inbox (' + me + ')') : ('Signed in as ' + me);
 
         messengerThreadsEl.innerHTML = '';
         threadNames.forEach(function (th) {
@@ -7396,17 +7493,22 @@
           btn.type = 'button';
           btn.className = 'messenger-thread-btn' + (th === activeChatThread ? ' active' : '');
           var cnt = chatMessages.filter(function (m) { return m.thread === th; }).length;
-          btn.textContent = (th === me ? 'Mk59. (Admin)' : th) + ' (' + cnt + ')';
+          var label = th;
+          if (th === me) label = 'Mk59. (Admin)';
+          else if (th.indexOf('group:') === 0) {
+            var code = th.slice(6);
+            var gObj = chatGroups.find(function (x) { return String(x.code).toLowerCase() === code.toLowerCase(); });
+            label = '[Group] ' + (gObj ? gObj.name : code);
+          }
+          btn.textContent = label + ' (' + cnt + ')';
           btn.addEventListener('click', function () { activeChatThread = th; renderMessenger(); });
           messengerThreadsEl.appendChild(btn);
         });
 
         var dmForm = document.createElement('form');
-        dmForm.style.marginTop = '8px';
-        dmForm.style.display = 'flex';
-        dmForm.style.gap = '4px';
+        dmForm.style.cssText = 'margin-top:8px; display:flex; gap:4px;';
         var dmInp = document.createElement('input');
-        dmInp.type = 'text'; dmInp.placeholder = 'New DM @user'; dmInp.style.minWidth = '0'; dmInp.style.flex = '1'; dmInp.style.padding = '5px 6px'; dmInp.style.fontSize = '12px';
+        dmInp.type = 'text'; dmInp.placeholder = 'DM @user'; dmInp.style.cssText = 'min-width:0; flex:1; padding:5px 6px; font-size:12px;';
         var dmBtn = document.createElement('button');
         dmBtn.type = 'submit'; dmBtn.textContent = '+'; dmBtn.style.padding = '4px 8px';
         dmForm.appendChild(dmInp); dmForm.appendChild(dmBtn);
@@ -7421,26 +7523,105 @@
         });
         messengerThreadsEl.appendChild(dmForm);
 
+        var grpBar = document.createElement('div');
+        grpBar.style.cssText = 'margin-top:6px; display:flex; gap:4px; flex-wrap:wrap;';
+        var mkGrpBtn = document.createElement('button'); mkGrpBtn.type = 'button'; mkGrpBtn.textContent = '+ Group'; mkGrpBtn.style.cssText = 'flex:1; font-size:11px; padding:4px 6px;';
+        mkGrpBtn.onclick = async function () {
+          var gName = prompt('New Group Chat name:');
+          if (!gName || !gName.trim()) return;
+          var gCode = prompt('Optional Room Code (4-12 chars, leave blank for auto):', '');
+          if (await postGroupAction({ action: 'create', name: gName.trim(), code: (gCode || '').trim() })) {
+            if (chatGroups[0]) activeChatThread = 'group:' + chatGroups[0].code;
+            renderMessenger();
+          }
+        };
+        var joinGrpBtn = document.createElement('button'); joinGrpBtn.type = 'button'; joinGrpBtn.textContent = 'Join Code'; joinGrpBtn.style.cssText = 'flex:1; font-size:11px; padding:4px 6px;';
+        joinGrpBtn.onclick = async function () {
+          var gCode = prompt('Enter Group Room Code to join:');
+          if (!gCode || !gCode.trim()) return;
+          if (await postGroupAction({ action: 'join', code: gCode.trim() })) {
+            activeChatThread = 'group:' + gCode.trim();
+            renderMessenger();
+            syncRemoteMessages();
+          }
+        };
+        grpBar.appendChild(mkGrpBtn); grpBar.appendChild(joinGrpBtn);
+        messengerThreadsEl.appendChild(grpBar);
+
+        if (chattebRoomBarEl) {
+          chattebRoomBarEl.innerHTML = '';
+          if (activeChatThread.indexOf('group:') === 0) {
+            var code = activeChatThread.slice(6);
+            var gObj = chatGroups.find(function (x) { return String(x.code).toLowerCase() === code.toLowerCase(); });
+            var infoSpan = document.createElement('span');
+            infoSpan.textContent = 'Room: ' + (gObj ? gObj.name : code) + ' | Code: ' + code + ' | Members: ' + (gObj && gObj.members ? gObj.members.join(', ') : me);
+            chattebRoomBarEl.appendChild(infoSpan);
+            var actSpan = document.createElement('span'); actSpan.style.cssText = 'display:flex; gap:4px;';
+            var leaveB = document.createElement('button'); leaveB.type = 'button'; leaveB.textContent = 'Leave'; leaveB.style.cssText = 'font-size:11px; padding:2px 6px;';
+            leaveB.onclick = async function () { await postGroupAction({ action: 'leave', code: code }); activeChatThread = me; renderMessenger(); };
+            actSpan.appendChild(leaveB);
+            if (gObj && (String(gObj.ownerId) === String(sessionUser.githubId) || isAdmin)) {
+              var delGB = document.createElement('button'); delGB.type = 'button'; delGB.className = 'btn-danger'; delGB.textContent = 'Delete Group'; delGB.style.cssText = 'font-size:11px; padding:2px 6px;';
+              delGB.onclick = async function () { await postGroupAction({ action: 'delete', code: code }); activeChatThread = me; renderMessenger(); };
+              actSpan.appendChild(delGB);
+            }
+            chattebRoomBarEl.appendChild(actSpan);
+          } else {
+            chattebRoomBarEl.textContent = 'Direct Conversation: ' + (activeChatThread === me ? 'Mk59. (Admin)' : activeChatThread);
+          }
+        }
+
         messengerMsgsEl.innerHTML = '';
+        var qSearch = (chattebSearchEl && chattebSearchEl.value || '').trim().toLowerCase();
         var visible = chatMessages.filter(function (m) {
-          return m.thread === activeChatThread;
+          if (m.thread !== activeChatThread) return false;
+          if (qSearch && String(m.text || '').toLowerCase().indexOf(qSearch) < 0 && String(m.from || '').toLowerCase().indexOf(qSearch) < 0) return false;
+          return true;
         });
         if (visible.length === 0) {
           var empty = document.createElement('p');
           empty.className = 'hint';
-          empty.textContent = 'No messages in this conversation yet.';
+          empty.textContent = qSearch ? 'No matching messages.' : 'No messages in this conversation yet.';
           messengerMsgsEl.appendChild(empty);
         } else {
           visible.forEach(function (m) {
             var b = document.createElement('div');
             var isMine = String(m.from || '').toLowerCase() === me.toLowerCase();
             b.className = 'msg-bubble' + (isMine ? ' mine' : '') + (m.source === 'Contact' ? ' contact-src' : '');
+            if (m.replyTo && m.replyTo.text) {
+              var rq = document.createElement('div');
+              rq.style.cssText = 'font-size:11px; opacity:0.8; border-left:2px solid currentColor; padding-left:6px; margin-bottom:4px;';
+              rq.textContent = '@' + (m.replyTo.author || 'user') + ': ' + m.replyTo.text;
+              b.appendChild(rq);
+            }
             var meta = document.createElement('div');
             meta.className = 'hint';
             meta.textContent = m.from + (m.source === 'Contact' ? ' [Contact]' : '') + ' - ' + m.time;
             var txt = document.createElement('div');
             txt.textContent = m.text;
-            b.appendChild(meta); b.appendChild(txt);
+            var mActs = document.createElement('div');
+            mActs.className = 'msg-actions';
+            var repB = document.createElement('button'); repB.type = 'button'; repB.textContent = 'Reply';
+            repB.onclick = function () {
+              activeReplyTo = { author: m.from, text: String(m.text || '').slice(0, 120) };
+              if (chattebReplyTextEl) chattebReplyTextEl.textContent = 'Replying to @' + m.from + ': ' + activeReplyTo.text;
+              if (chattebReplyBarEl) chattebReplyBarEl.hidden = false;
+              if (messengerInputEl) messengerInputEl.focus();
+            };
+            mActs.appendChild(repB);
+            if ((isMine || isAdmin) && m.id) {
+              var delMB = document.createElement('button'); delMB.type = 'button'; delMB.textContent = 'Delete';
+              delMB.onclick = async function () {
+                var wUrl = getAuthWorkerUrl(), token = getSessionToken();
+                if (wUrl && token) {
+                  var r = await fetch(wUrl + '/api/messages', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token }, body: JSON.stringify({ action: 'delete_msg', msgId: m.id }) });
+                  var d = await r.json().catch(function () { return {}; });
+                  if (r.ok && Array.isArray(d.messages)) { chatMessages = d.messages; safeSet('m2de_messages', chatMessages); renderMessenger(); }
+                }
+              };
+              mActs.appendChild(delMB);
+            }
+            b.appendChild(meta); b.appendChild(txt); b.appendChild(mActs);
             messengerMsgsEl.appendChild(b);
           });
           messengerMsgsEl.scrollTop = messengerMsgsEl.scrollHeight;
@@ -7460,6 +7641,7 @@
           toggleMsgBtn.classList.add('active');
           toggleMsgBtn.setAttribute('aria-pressed', 'true');
           renderMessenger();
+          if (typeof syncChatGroups === 'function') syncChatGroups();
           if (typeof syncRemoteMessages === 'function') syncRemoteMessages();
         } else {
           forumFeedArea.hidden = false;
@@ -7816,7 +7998,7 @@
       var bDashProf = document.getElementById('btn-dash-profile');
       if (bDashProf) bDashProf.addEventListener('click', function () { showView('profile'); });
       var bDashLearn = document.getElementById('btn-dash-learn');
-      if (bDashLearn) bDashLearn.addEventListener('click', function () { showView('learn'); });
+      if (bDashLearn) bDashLearn.addEventListener('click', function () { showView('assets'); openAssetsHub('learning'); });
       var bDashForum = document.getElementById('btn-dash-forum');
       if (bDashForum) bDashForum.addEventListener('click', function () { showView('forum'); });
 
@@ -7986,23 +8168,35 @@
             '<p style="font-size:13px; margin:0 0 8px;">' + escapeHtml(g.summary || '') + '</p>';
 
           var btns = document.createElement('div');
-          btns.style.cssText = 'display:flex; gap:6px; flex-wrap:wrap;';
+          btns.className = 'toolbar-group';
+          btns.style.cssText = 'margin-top:8px; gap:6px; flex-wrap:wrap;';
           if (g.content) {
-            var bRead = document.createElement('button');
-            bRead.type = 'button'; bRead.className = 'btn-primary'; bRead.textContent = 'Read / Download';
-            bRead.onclick = function () {
+            var bDl = document.createElement('button');
+            bDl.type = 'button'; bDl.className = 'btn-primary'; bDl.textContent = 'Download';
+            bDl.onclick = function () {
               var blob = new Blob(['<!DOCTYPE html><html><head><meta charset="utf-8"><title>' + (g.title || 'Guide') + '</title></head><body style="font-family:sans-serif;max-width:800px;margin:30px auto;line-height:1.6;"><h1>' + (g.title || '') + '</h1><p><em>By ' + (g.author || 'Creator') + ' (' + (g.track || '') + ' - ' + (g.level || '') + ')</em></p><p>' + (g.summary || '') + '</p><pre style="background:#f5f5f5;padding:14px;border-radius:6px;white-space:pre-wrap;">' + String(g.content || '').replace(/</g, '&lt;') + '</pre></body></html>'], { type: 'text/html' });
               var a = document.createElement('a');
               a.href = URL.createObjectURL(blob);
               a.download = String(g.title || 'guide').replace(/[^a-z0-9_-]+/gi, '_') + '.html';
               a.click();
             };
-            btns.appendChild(bRead);
+            btns.appendChild(bDl);
+            var bPrev = document.createElement('button');
+            bPrev.type = 'button'; bPrev.textContent = 'Preview';
+            bPrev.onclick = function () { openLearningPreview({ title: g.title, author: g.author, summary: g.summary, content: g.content, url: g.url, track: g.track }); };
+            btns.appendChild(bPrev);
+            var bIns = document.createElement('button');
+            bIns.type = 'button'; bIns.textContent = 'Insert to Project';
+            bIns.onclick = function () {
+              var tgt = (g.track || '').toLowerCase() === 'css' ? 'css' : ((g.track || '').toLowerCase() === 'javascript' ? 'js' : 'html');
+              importAssetToCreate({ name: g.title || 'Community Guide', target: tgt, code: g.content });
+            };
+            btns.appendChild(bIns);
           }
           if (g.url) {
             var aExt = document.createElement('a');
             aExt.className = 'btn-primary'; aExt.href = g.url; aExt.target = '_blank'; aExt.rel = 'noopener';
-            aExt.style.textDecoration = 'none'; aExt.textContent = 'Open Link';
+            aExt.style.cssText = 'text-decoration:none; padding:6px 10px; font-size:12px;'; aExt.textContent = 'Open PDF / Link';
             btns.appendChild(aExt);
           }
           var canManage = sessionUser && (String(g.githubId) === String(sessionUser.githubId) || isAdminUser());
@@ -8081,6 +8275,252 @@
         });
       }
       fetchCommunityGuides();
+
+
+      var LEARNING_STARTERS = {
+        html: {
+          name: 'HTML5 Portal Starter',
+          target: 'html',
+          code: '<header class="top-nav">\n  <h1>My M2DE Studio</h1>\n  <nav aria-label="Primary">\n    <a href="index.html">Home</a>\n    <a href="about.html">About</a>\n  </nav>\n</header>\n<main>\n  <section class="hero">\n    <h2>Welcome</h2>\n    <p>Built from the M2DE HTML5 Handbook template.</p>\n  </section>\n</main>'
+        },
+        css: {
+          name: 'CSS3 Responsive UI Theme',
+          type: 'css',
+          code: ':root { --primary: #0f766e; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; }\n.top-nav { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; background: var(--primary); color: #fff; }\n.hero { padding: 24px; background: var(--card); border-radius: 10px; margin: 16px; border: 1px solid #cbd5e1; }'
+        },
+        js: {
+          name: 'Star Dodger 2D Game',
+          target: 'html',
+          code: '<canvas id="game" width="440" height="240" style="border:2px solid #4c1d95;"></canvas>\n<script>\nconst c=document.getElementById("game"),ctx=c.getContext("2d"),k={};\nwindow.addEventListener("keydown",e=>k[e.key.toLowerCase()]=true);\nwindow.addEventListener("keyup",e=>k[e.key.toLowerCase()]=false);\nlet s=0,p={x:200,y:180,w:24,h:24},coin={x:90,y:70,w:16,h:16};\nfunction loop(){if(k.w||k.arrowup)p.y-=3;if(k.s||k.arrowdown)p.y+=3;if(k.a||k.arrowleft)p.x-=3;if(k.d||k.arrowright)p.x+=3;if(p.x<coin.x+coin.w&&p.x+p.w>coin.x&&p.y<coin.y+coin.h&&p.y+p.h>coin.y){s++;coin.x=Math.random()*400;coin.y=Math.random()*200;}ctx.clearRect(0,0,440,240);ctx.fillStyle="#f59e0b";ctx.fillRect(coin.x,coin.y,16,16);ctx.fillStyle="#4c1d95";ctx.fillRect(p.x,p.y,24,24);ctx.fillStyle="#111";ctx.fillText("Score: "+s,10,18);requestAnimationFrame(loop);}\nloop();\n<\/script>'
+        }
+      };
+
+      var lpModal = document.getElementById('learning-preview-modal');
+      var lpTitle = document.getElementById('lp-modal-title');
+      var lpBody = document.getElementById('lp-modal-body');
+      var lpActions = document.getElementById('lp-modal-actions');
+      var lpClose = document.getElementById('btn-lp-close');
+      if (lpClose && lpModal) lpClose.addEventListener('click', function () { lpModal.hidden = true; if (lpBody) lpBody.innerHTML = ''; });
+
+      function openLearningPreview(opts) {
+        if (!lpModal || !lpBody || !lpActions) return;
+        lpTitle.textContent = opts.title || 'Study Guide Preview';
+        lpBody.innerHTML = '';
+        lpActions.innerHTML = '';
+        if (opts.pdf) {
+          var ifr = document.createElement('iframe');
+          ifr.src = opts.pdf;
+          ifr.style.cssText = 'width:100%; height:65vh; border:1px solid var(--border); border-radius:6px; background:#fff;';
+          lpBody.appendChild(ifr);
+          var dlA = document.createElement('a');
+          dlA.className = 'btn-primary'; dlA.href = opts.pdf; dlA.download = opts.pdf.split('/').pop();
+          dlA.style.cssText = 'text-decoration:none; padding:6px 12px; font-size:13px;'; dlA.textContent = 'Download PDF';
+          lpActions.appendChild(dlA);
+        } else {
+          var box = document.createElement('div');
+          box.innerHTML = '<p class="hint" style="margin-top:0;">By <strong>' + escapeHtml(opts.author || 'Creator') + '</strong></p><p>' + escapeHtml(opts.summary || '') + '</p>';
+          var pre = document.createElement('pre');
+          pre.style.cssText = 'background:var(--surface-alt); border:1px solid var(--border); padding:12px; border-radius:6px; max-height:48vh; overflow:auto; white-space:pre-wrap; font-size:12px;';
+          pre.textContent = opts.content || '';
+          box.appendChild(pre);
+          lpBody.appendChild(box);
+        }
+        if (opts.tpl && LEARNING_STARTERS[opts.tpl]) {
+          var insM = document.createElement('button');
+          insM.type = 'button'; insM.textContent = 'Insert to Project';
+          insM.onclick = function () { lpModal.hidden = true; importAssetToCreate(LEARNING_STARTERS[opts.tpl]); };
+          lpActions.appendChild(insM);
+        } else if (opts.content) {
+          var insC = document.createElement('button');
+          insC.type = 'button'; insC.textContent = 'Insert to Project';
+          insC.onclick = function () {
+            lpModal.hidden = true;
+            var tgt = (opts.track || '').toLowerCase() === 'css' ? 'css' : ((opts.track || '').toLowerCase() === 'javascript' ? 'js' : 'html');
+            importAssetToCreate({ name: opts.title || 'Community Guide', target: tgt, code: opts.content });
+          };
+          lpActions.appendChild(insC);
+        }
+        lpModal.hidden = false;
+      }
+
+      document.querySelectorAll('.btn-learning-preview').forEach(function (b) {
+        b.addEventListener('click', function () {
+          openLearningPreview({ pdf: b.getAttribute('data-pdf'), title: b.getAttribute('data-title'), tpl: b.getAttribute('data-tpl') });
+        });
+      });
+      document.querySelectorAll('.btn-learning-insert').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var tplKey = b.getAttribute('data-tpl');
+          if (LEARNING_STARTERS[tplKey]) importAssetToCreate(LEARNING_STARTERS[tplKey]);
+        });
+      });
+
+
+      // --- 2-Column Showcase Detail Modal (Works & Marketplace) ---
+      var scModal = document.getElementById('showcase-detail-modal');
+      var scCloseBtn = document.getElementById('btn-sc-close');
+      var scStage = document.getElementById('sc-stage');
+      var scThumbs = document.getElementById('sc-thumbs');
+      var scBadge = document.getElementById('sc-badge');
+      var scVisBadge = document.getElementById('sc-vis-badge');
+      var scTitle = document.getElementById('sc-title');
+      var scStats = document.getElementById('sc-stats');
+      var scPriceBox = document.getElementById('sc-price-box');
+      var scSpecs = document.getElementById('sc-specs');
+      var scOptions = document.getElementById('sc-options');
+      var scDesc = document.getElementById('sc-desc');
+      var scActions = document.getElementById('sc-actions');
+      if (scCloseBtn && scModal) scCloseBtn.addEventListener('click', function () { scModal.hidden = true; if (scStage) scStage.innerHTML = ''; });
+
+      function openShowcaseDetail(cfg) {
+        if (!scModal || !scStage) return;
+        scThumbs.innerHTML = '';
+        scSpecs.innerHTML = '';
+        scOptions.innerHTML = '';
+        scActions.innerHTML = '';
+        scStage.innerHTML = '';
+
+        if (cfg.kind === 'work') {
+          var item = cfg.item, proj = item.proj;
+          scBadge.textContent = 'USER WORK';
+          if (item.visibility && item.visibility !== 'public') {
+            scVisBadge.textContent = item.visibility === 'unlisted' ? 'Unlisted' : 'Private';
+            scVisBadge.hidden = false;
+          } else {
+            scVisBadge.hidden = true;
+          }
+          scTitle.textContent = proj.name || 'Untitled Project';
+          scStats.textContent = 'By ' + (item.author || 'Creator') + ' | License: ' + (item.license || 'All Rights Reserved');
+          scPriceBox.textContent = 'Free to Play (Preview)' + (canDownloadWork(item.author) ? ' • Remixable' : '');
+          scDesc.textContent = 'Click Play (Preview) to run this project interactively right here, or switch tabs below to inspect HTML/CSS/JS.';
+
+          var specs = [
+            ['Author', item.author || 'Creator'],
+            ['Mode', proj.mode || 'template'],
+            ['Visibility', item.visibility || 'public'],
+            ['License', item.license || 'All Rights Reserved']
+          ];
+          specs.forEach(function (r) {
+            var row = document.createElement('div'); row.className = 'showcase-spec-row';
+            row.innerHTML = '<span class="hint">' + escapeHtml(r[0]) + '</span><strong>' + escapeHtml(r[1]) + '</strong>';
+            scSpecs.appendChild(row);
+          });
+
+          function showWorkTab(tab) {
+            scStage.innerHTML = '';
+            scThumbs.querySelectorAll('.showcase-thumb-btn').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-tab') === tab); });
+            if (tab === 'preview') {
+              var ifr = document.createElement('iframe');
+              ifr.setAttribute('sandbox', 'allow-scripts');
+              ifr.style.cssText = 'width:100%; height:100%; border:0; background:#fff;';
+              ifr.srcdoc = buildPreviewHtml(proj.name, proj.html, proj.css, proj.js, proj.cdns || []);
+              scStage.appendChild(ifr);
+            } else {
+              var pre = document.createElement('pre');
+              pre.style.cssText = 'width:100%; height:100%; margin:0; padding:12px; overflow:auto; font-size:12px; white-space:pre-wrap;';
+              pre.textContent = (tab === 'html' ? proj.html : (tab === 'css' ? proj.css : proj.js)) || '// Empty';
+              scStage.appendChild(pre);
+            }
+          }
+          [['preview', 'Play (Preview)'], ['html', 'HTML'], ['css', 'CSS'], ['js', 'JS']].forEach(function (t) {
+            var tb = document.createElement('button'); tb.type = 'button'; tb.className = 'showcase-thumb-btn'; tb.setAttribute('data-tab', t[0]); tb.textContent = t[1];
+            tb.onclick = function () { showWorkTab(t[0]); };
+            scThumbs.appendChild(tb);
+          });
+          showWorkTab('preview');
+
+          [['Desktop (100%)', '100%'], ['Mobile (375px)', '375px']].forEach(function (opt, idx) {
+            var ob = document.createElement('button'); ob.type = 'button'; ob.className = 'showcase-opt-btn' + (idx === 0 ? ' active' : ''); ob.textContent = opt[0];
+            ob.onclick = function () {
+              scOptions.querySelectorAll('.showcase-opt-btn').forEach(function (x) { x.classList.remove('active'); });
+              ob.classList.add('active');
+              var ifr = scStage.querySelector('iframe');
+              if (ifr) ifr.style.width = opt[1];
+            };
+            scOptions.appendChild(ob);
+          });
+
+          var playBtn = document.createElement('button'); playBtn.type = 'button'; playBtn.className = 'btn-primary'; playBtn.textContent = 'Play (Preview)';
+          playBtn.onclick = function () { showWorkTab('preview'); };
+          scActions.appendChild(playBtn);
+
+          if (canDownloadWork(item.author) && (item.license !== 'All Rights Reserved' || item.author === profile.username)) {
+            var remBtn = document.createElement('button'); remBtn.type = 'button'; remBtn.textContent = 'Remix in Editor';
+            remBtn.onclick = function () { scModal.hidden = true; showView('create'); openWorkspace(proj, proj.mode || 'template'); };
+            scActions.appendChild(remBtn);
+          }
+          if (item.visibility !== 'private') {
+            var shBtn = document.createElement('button'); shBtn.type = 'button'; shBtn.textContent = 'Copy Share Link';
+            shBtn.onclick = function () {
+              var u = window.location.origin + window.location.pathname + '?work=' + encodeURIComponent(proj.id || proj.name);
+              copyToClipboard(u, 'Copied share link for "' + proj.name + '"');
+            };
+            scActions.appendChild(shBtn);
+          }
+        } else {
+          var asset = cfg.asset;
+          scBadge.textContent = 'MARKETPLACE';
+          scVisBadge.hidden = true;
+          scTitle.textContent = asset.name;
+          scStats.textContent = asset.category + ' | by ' + asset.author;
+          scPriceBox.textContent = asset.price || 'Free';
+          scDesc.textContent = asset.description || 'Reusable M2DE block/template ready to insert into your project.';
+
+          [['Author', asset.author], ['Category', asset.category], ['Type', asset.type || 'snippet'], ['Price', asset.price || 'Free']].forEach(function (r) {
+            var row = document.createElement('div'); row.className = 'showcase-spec-row';
+            row.innerHTML = '<span class="hint">' + escapeHtml(r[0]) + '</span><strong>' + escapeHtml(r[1]) + '</strong>';
+            scSpecs.appendChild(row);
+          });
+
+          function showAssetTab(tab) {
+            scStage.innerHTML = '';
+            scThumbs.querySelectorAll('.showcase-thumb-btn').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-tab') === tab); });
+            if (tab === 'thumb') {
+              var im = document.createElement('img'); im.src = asset.preview; im.alt = asset.name; im.style.cssText = 'max-width:100%; max-height:100%; object-fit:contain;';
+              scStage.appendChild(im);
+            } else if (tab === 'preview') {
+              var ifr = document.createElement('iframe');
+              ifr.setAttribute('sandbox', 'allow-scripts');
+              ifr.style.cssText = 'width:100%; height:100%; border:0; background:#fff;';
+              var h = asset.type === 'html_css' ? asset.htmlCode : (asset.target === 'html' || !asset.target ? (asset.code || '') : '<div class="demo-box">Preview</div>');
+              var c = asset.type === 'html_css' ? asset.cssCode : (asset.type === 'css' || asset.target === 'css' ? (asset.code || '') : '');
+              var j = asset.target === 'js' ? (asset.code || '') : '';
+              ifr.srcdoc = buildPreviewHtml(asset.name, h, c, j, []);
+              scStage.appendChild(ifr);
+            } else {
+              var pre = document.createElement('pre');
+              pre.style.cssText = 'width:100%; height:100%; margin:0; padding:12px; overflow:auto; font-size:12px; white-space:pre-wrap;';
+              pre.textContent = asset.type === 'html_css' ? (asset.htmlCode + '\n\n/* CSS */\n' + asset.cssCode) : (asset.code || '// Built-in tool');
+              scStage.appendChild(pre);
+            }
+          }
+          [['thumb', 'Thumbnail'], ['preview', 'Play (Preview)'], ['code', 'Inspect Code']].forEach(function (t) {
+            var tb = document.createElement('button'); tb.type = 'button'; tb.className = 'showcase-thumb-btn'; tb.setAttribute('data-tab', t[0]); tb.textContent = t[1];
+            tb.onclick = function () { showAssetTab(t[0]); };
+            scThumbs.appendChild(tb);
+          });
+          showAssetTab('thumb');
+
+          if (asset.price === 'Free') {
+            var playA = document.createElement('button'); playA.type = 'button'; playA.className = 'btn-primary'; playA.textContent = 'Play (Preview)';
+            playA.onclick = function () { showAssetTab('preview'); };
+            var insA = document.createElement('button'); insA.type = 'button'; insA.textContent = 'Insert to Project';
+            insA.onclick = function () { scModal.hidden = true; importAssetToCreate(asset); };
+            var addA = document.createElement('button'); addA.type = 'button'; addA.textContent = 'Add to Engine';
+            addA.onclick = function () { saveAssetToWorkspace(asset); scModal.hidden = true; };
+            var cpA = document.createElement('button'); cpA.type = 'button'; cpA.textContent = 'Copy Code';
+            cpA.onclick = function () {
+              var snip = asset.type === 'html_css' ? (asset.htmlCode + '\n' + asset.cssCode) : (asset.code || '');
+              copyToClipboard(snip, 'Copied ' + asset.name);
+            };
+            scActions.appendChild(playA); scActions.appendChild(insA); scActions.appendChild(addA); scActions.appendChild(cpA);
+          } else {
+            var soonB = document.createElement('button'); soonB.type = 'button'; soonB.textContent = 'Coming Soon (' + asset.price + ')'; soonB.disabled = true;
+            scActions.appendChild(soonB);
+          }
+        }
+        scModal.hidden = false;
+      }
 
     })();
   </script>
